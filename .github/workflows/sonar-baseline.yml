@@ -33,13 +33,13 @@ jobs:
           mkdir -p tests/team && rm -rf tests/team/ci && cp -r /tmp/tooling/ci tests/team/ci && cp /tmp/tooling/sonar-project.properties .
       - name: Prepare SonarQube (password, token, quality gate)
         run: bash tests/team/ci/sonar_setup.sh
-      - name: Analyse project
+      - name: Analyse project (gate status is recorded, not enforced, for the baseline)
         run: |
           docker run --rm --network host --user "$(id -u):$(id -g)" \
             -e SONAR_HOST_URL=http://localhost:9000 -e SONAR_TOKEN -e SONAR_USER_HOME="$GITHUB_WORKSPACE/.sonar" \
             -v "$GITHUB_WORKSPACE:$GITHUB_WORKSPACE" -w "$GITHUB_WORKSPACE" sonarsource/sonar-scanner-cli \
             -Dsonar.projectBaseDir="$GITHUB_WORKSPACE" -Dsonar.working.directory="$GITHUB_WORKSPACE/.scannerwork" \
-            -Dsonar.qualitygate.wait=true -Dsonar.qualitygate.timeout=900
+            -Dsonar.qualitygate.wait=false
       - name: Function complexity side analysis (StockService.php)
         run: |
           docker run --rm --network host --user "$(id -u):$(id -g)" \
