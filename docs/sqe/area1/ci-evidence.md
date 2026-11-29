@@ -1,6 +1,6 @@
 # CI evidence: screenshots of the GitHub pages
 
-These screenshots were captured automatically with Playwright (headless Chromium, not logged in) from the public GitHub pages of the repository, and are unedited. The live pages are linked in each caption. Branch protection settings are not visible to visitors, so they are saved as the raw GitHub API response in [`branch-protection-main.json`](../evidence/ci/branch-protection-main.json): four required checks, `enforce_admins: true`, force-push off.
+These screenshots were captured automatically (GitHub pages) or by the E2E tests themselves (Grocy pages) with Playwright (headless Chromium, not logged in) from the public GitHub pages of the repository, and are unedited. The live pages are linked in each caption. Branch protection settings are not visible to visitors, so they are saved as the raw GitHub API response in [`branch-protection-main.json`](../evidence/ci/branch-protection-main.json): four required checks, `enforce_admins: true`, force-push off.
 
 ## Blocked pull request: PR #1
 
@@ -43,9 +43,13 @@ DEF-01 went through its lifecycle to *closed (verified)*, with the red and green
 
 ## Examples of test-generated screenshots
 
-UC-02-EXC3: after the fix, the undo of a partly consumed purchase is refused in the stock journal (`docs/sqe/evidence/e2e/screenshots/`).
+UC-02-EXC3, **before the fix** (original E2E run, defect DEF-01 / D-UC-01). The undo of a partly consumed purchase was **accepted**. The 10-piece purchase is struck through as "Undone", while its −4 consume booking is still active, so stock and journal disagree.
 
-![UC-02-EXC3](../evidence/e2e/screenshots/UC-02-EXC3_D-UC-01_undo-after-consume.png)
+![UC-02-EXC3 before the fix](../evidence/e2e/screenshots/UC-02-EXC3_D-UC-01_undo-after-consume.png)
+
+UC-02-EXC3, **after the fix** (same test re-run on `main` after PR #2, 2026-11-29). The undo is **refused** with "Booking has subsequent dependent bookings, undo not possible", and the purchase stays active.
+
+![UC-02-EXC3 after the fix](../evidence/e2e/screenshots/UC-02-EXC3_after-fix_undo-refused.png)
 
 UC-04-EXC2 (defect D-UC-04): the page reports "Removed 3" although only 2 were booked.
 
