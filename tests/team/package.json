@@ -1,0 +1,17 @@
+{
+  "name": "grocy-sqe-team-tests",
+  "private": true,
+  "description": "Browser (Playwright), usability/accessibility and security tests for the Grocy SQE project",
+  "scripts": {
+    "test:e2e": "playwright test -c e2e/playwright.config.ts",
+    "test:ux": "playwright test -c usability/playwright.config.ts",
+    "test:sec": "playwright test -c security/playwright.config.ts"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "lighthouse": "^13.6.0",
+    "typescript": "^7.0.2"
+  }
+}
