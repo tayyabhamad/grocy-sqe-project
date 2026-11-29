@@ -1,0 +1,16 @@
+{
+  "id": "AC-08",
+  "role": "manager — Inventory Manager (STOCK)",
+  "action": "Consume 1 x SQE Mouse via /consume form",
+  "channel": "UI",
+  "expected": "Allowed",
+  "expectedDetail": "POST .../consume 200, toast \"Removed …\", stock -1",
+  "observed": "Allowed",
+  "observedDetail": "POST .../consume -> 200; toast \"× Removed 1 Piece of SQE Mouse from stock Undo\"; stock 5 -> 4",
+  "evidence": "browser network response + API stock read",
+  "screenshot": "evidence/area3/security/access-matrix/screenshots/AC-08.png",
+  "linked": "W2, FR-05, FR-10",
+  "verdict": "PASS",
+  "recorded_at": "2026-11-29T10:53:12.565Z",
+  "base_url": "http://127.0.0.1:18084"
+}

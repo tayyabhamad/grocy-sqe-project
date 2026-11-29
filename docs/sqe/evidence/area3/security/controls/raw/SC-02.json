@@ -1,0 +1,13 @@
+{
+  "id": "SC-02",
+  "control": "Session management",
+  "check": "grocy_session_remember_me_token lifetime / Secure",
+  "expected": "Secure flag configurable for HTTPS deployments; long-lived token bounded (e.g. <= 30 days)",
+  "observed": "HttpOnly=true, SameSite=Lax, Secure=false, lifetime ≈ 180 days",
+  "meetsExpectation": false,
+  "evidence": "Playwright context.cookies() after login with \"Remember Me\"",
+  "source": "services/SessionService.php (SESSION_TOKEN_EXPIRATION_SECONDS_REMEMBER_ME = 15552000)",
+  "defect": "D-SEC-06",
+  "recorded_at": "2026-11-29T10:53:39.899Z",
+  "base_url": "http://127.0.0.1:18084"
+}

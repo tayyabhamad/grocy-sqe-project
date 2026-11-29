@@ -1,0 +1,17 @@
+{
+  "id": "AC-12",
+  "role": "clerk — Purchasing Clerk (STOCK_PURCHASE)",
+  "action": "Open consume page /consume",
+  "channel": "UI",
+  "expected": "Denied",
+  "expectedDetail": "HTTP 403 (least privilege, server-side check like /users)",
+  "observed": "Allowed",
+  "observedDetail": "HTTP 200, #consume-form visible=true; menu entry only greyed out client-side (class \"disabled not-allowed\")",
+  "evidence": "page.goto status + DOM",
+  "screenshot": "evidence/area3/security/access-matrix/screenshots/AC-12.png",
+  "linked": "FR-10",
+  "defect": "D-SEC-02",
+  "verdict": "MISMATCH",
+  "recorded_at": "2026-11-29T10:53:23.242Z",
+  "base_url": "http://127.0.0.1:18084"
+}

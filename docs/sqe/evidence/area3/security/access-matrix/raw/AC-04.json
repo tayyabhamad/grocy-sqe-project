@@ -1,0 +1,16 @@
+{
+  "id": "AC-04",
+  "role": "clerk — Purchasing Clerk (STOCK_PURCHASE)",
+  "action": "Open purchase page /purchase",
+  "channel": "UI",
+  "expected": "Allowed",
+  "expectedDetail": "HTTP 200, purchase form shown",
+  "observed": "Allowed",
+  "observedDetail": "HTTP 200, #purchase-form visible=true",
+  "evidence": "page.goto status + DOM",
+  "screenshot": "evidence/area3/security/access-matrix/screenshots/AC-04.png",
+  "linked": "FR-01, FR-10",
+  "verdict": "PASS",
+  "recorded_at": "2026-11-29T10:52:58.096Z",
+  "base_url": "http://127.0.0.1:18084"
+}

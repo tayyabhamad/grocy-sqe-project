@@ -1,0 +1,16 @@
+{
+  "id": "AC-05",
+  "role": "clerk — Purchasing Clerk (STOCK_PURCHASE)",
+  "action": "Purchase 2 x SQE Keyboard via /purchase form",
+  "channel": "UI",
+  "expected": "Allowed",
+  "expectedDetail": "POST .../add 200, toast \"Added …\", stock +2",
+  "observed": "Allowed",
+  "observedDetail": "POST .../add -> 200; toast \"× Added 2 Pieces of SQE Keyboard to stock Undo\"; stock 0 -> 2",
+  "evidence": "browser network response + API stock read",
+  "screenshot": "evidence/area3/security/access-matrix/screenshots/AC-05.png",
+  "linked": "W1, FR-01, FR-10",
+  "verdict": "PASS",
+  "recorded_at": "2026-11-29T10:53:03.974Z",
+  "base_url": "http://127.0.0.1:18084"
+}

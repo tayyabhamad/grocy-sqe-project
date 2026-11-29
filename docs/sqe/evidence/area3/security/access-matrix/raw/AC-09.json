@@ -1,0 +1,15 @@
+{
+  "id": "AC-09",
+  "role": "manager — Inventory Manager (STOCK)",
+  "action": "POST /api/stock/products/2/consume {amount:1}",
+  "channel": "API",
+  "expected": "Allowed",
+  "expectedDetail": "HTTP 200, stock -1",
+  "observed": "Allowed",
+  "observedDetail": "HTTP 200; stock 4 -> 3",
+  "evidence": "body: \"[{\"id\":7,\"product_id\":2,\"amount\":-1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":\"2026-11-2\"",
+  "linked": "W2, FR-05, FR-10",
+  "verdict": "PASS",
+  "recorded_at": "2026-11-29T10:53:13.239Z",
+  "base_url": "http://127.0.0.1:18084"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "AC-16",
+  "role": "clerk — Purchasing Clerk (STOCK_PURCHASE)",
+  "action": "Open user administration /users",
+  "channel": "UI",
+  "expected": "Denied",
+  "expectedDetail": "HTTP 403 (needs USERS_READ)",
+  "observed": "Denied",
+  "observedDetail": "HTTP 403",
+  "evidence": "page text: \" Stock overview Shopping list Recipes Meal plan Chores overview Tasks Batteries overview E\"",
+  "screenshot": "evidence/area3/security/access-matrix/screenshots/AC-16.png",
+  "linked": "Roles table (user admin denied)",
+  "verdict": "PASS",
+  "recorded_at": "2026-11-29T10:53:33.747Z",
+  "base_url": "http://127.0.0.1:18084"
+}

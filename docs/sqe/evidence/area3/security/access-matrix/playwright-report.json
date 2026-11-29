@@ -1,0 +1,971 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "-c",
+      "security/playwright.config.ts",
+      "--project=access-matrix"
+    ],
+    "configFile": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\security\\playwright.config.ts",
+    "rootDir": "E:/Fast_University/Semester 6/SQE/Final_Project/grocy-sqe-project/tests/team/security",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\security\\global-setup.ts",
+    "globalTeardown": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\security\\global-teardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/Fast_University/Semester 6/SQE/Final_Project/grocy-sqe-project/tests/team/security/.test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "access-matrix",
+        "name": "access-matrix",
+        "testDir": "E:/Fast_University/Semester 6/SQE/Final_Project/grocy-sqe-project/tests/team/security",
+        "testIgnore": [],
+        "testMatch": [
+          "/(access-matrix|controls)\\.spec\\.ts/"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "E:/Fast_University/Semester 6/SQE/Final_Project/grocy-sqe-project/tests/team/security/.test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "zap-workflows",
+        "name": "zap-workflows",
+        "testDir": "E:/Fast_University/Semester 6/SQE/Final_Project/grocy-sqe-project/tests/team/security",
+        "testIgnore": [],
+        "testMatch": [
+          "/zap-workflows\\.spec\\.ts/"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\security\\.test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "access-matrix",
+        "testDir": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\security",
+        "snapshotDir": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\security",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 60000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "baseURL": "http://127.0.0.1:18084",
+          "locale": "en-GB",
+          "trace": "off",
+          "screenshot": "off",
+          "ignoreHTTPSErrors": true,
+          "launchOptions": {}
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "access-matrix"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\docs\\sqe\\evidence\\area3\\security\\access-matrix\\playwright-report.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "access-matrix.spec.ts",
+      "file": "access-matrix.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Access matrix — anonymous visitor",
+          "file": "access-matrix.spec.ts",
+          "line": 25,
+          "column": 6,
+          "specs": [
+            {
+              "title": "AC-01 anonymous: open purchase page (UI) is redirected to login",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "access-matrix",
+                  "projectName": "access-matrix",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 193,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:37:24.879Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9dae3063b8352dfd81c6-aa55a92b35abbe44f094",
+              "file": "access-matrix.spec.ts",
+              "line": 26,
+              "column": 3
+            },
+            {
+              "title": "AC-02 anonymous: read shared record via API is rejected with 401",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "access-matrix",
+                  "projectName": "access-matrix",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 23,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:37:25.106Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9dae3063b8352dfd81c6-4cc203ed778acb83b0e6",
+              "file": "access-matrix.spec.ts",
+              "line": 37,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Access matrix — W1 Purchase",
+          "file": "access-matrix.spec.ts",
+          "line": 47,
+          "column": 6,
+          "specs": [
+            {
+              "title": "AC-03 manager: open purchase page (UI) is allowed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "access-matrix",
+                  "projectName": "access-matrix",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9908,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:37:25.137Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9dae3063b8352dfd81c6-0dcc91d6c4710e44566b",
+              "file": "access-matrix.spec.ts",
+              "line": 50,
+              "column": 5
+            },
+            {
+              "title": "AC-04 clerk: open purchase page (UI) is allowed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "access-matrix",
+                  "projectName": "access-matrix",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 933,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:37:35.321Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9dae3063b8352dfd81c6-879e00193b9e7244340e",
+              "file": "access-matrix.spec.ts",
+              "line": 50,
+              "column": 5
+            },
+            {
+              "title": "AC-05 clerk: purchase via UI form (W1) is allowed and stock rises",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "access-matrix",
+                  "projectName": "access-matrix",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 60207,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\security\\access-matrix.spec.ts",
+                            "column": 12,
+                            "line": 72
+                          },
+                          "message": "Error: page.waitForResponse: Test timeout of 60000ms exceeded.\n\n  70 |     await page.locator('#display_amount').press('Tab');\n  71 |     const [post] = await Promise.all([\n> 72 |       page.waitForResponse((r) => r.url().includes(`/api/stock/products/${PRODUCT.keyboard}/add`) && r.request().method() === 'POST'),\n     |            ^\n  73 |       page.locator('#save-purchase-button').click(),\n  74 |     ]);\n  75 |     const toast = await toastText(page, 'success');\n    at E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\security\\access-matrix.spec.ts:72:12"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:37:36.262Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\security\\.test-results\\access-matrix-Access-matri-a2ce3--is-allowed-and-stock-rises-access-matrix\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "9dae3063b8352dfd81c6-60f068e0b6793b2b2624",
+              "file": "access-matrix.spec.ts",
+              "line": 64,
+              "column": 3
+            },
+            {
+              "title": "AC-06 clerk: purchase via API (W1) is allowed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "access-matrix",
+                  "projectName": "access-matrix",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 186,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:38:38.803Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9dae3063b8352dfd81c6-85395b6ad92d000abe3e",
+              "file": "access-matrix.spec.ts",
+              "line": 90,
+              "column": 5
+            },
+            {
+              "title": "AC-07 manager: purchase via API (W1) is allowed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "access-matrix",
+                  "projectName": "access-matrix",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 182,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:38:39.024Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9dae3063b8352dfd81c6-f7db8e2718aed11898bd",
+              "file": "access-matrix.spec.ts",
+              "line": 90,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Access matrix — W2 Consume",
+          "file": "access-matrix.spec.ts",
+          "line": 105,
+          "column": 6,
+          "specs": [
+            {
+              "title": "AC-08 manager: consume via UI form (W2) is allowed and stock falls",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "access-matrix",
+                  "projectName": "access-matrix",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 60303,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\security\\access-matrix.spec.ts",
+                            "column": 12,
+                            "line": 114
+                          },
+                          "message": "Error: page.waitForResponse: Test timeout of 60000ms exceeded.\n\n  112 |     await page.locator('#display_amount').press('Tab');\n  113 |     const [post] = await Promise.all([\n> 114 |       page.waitForResponse((r) => r.url().includes(`/api/stock/products/${PRODUCT.mouse}/consume`) && r.request().method() === 'POST'),\n      |            ^\n  115 |       page.locator('#save-consume-button').click(),\n  116 |     ]);\n  117 |     const toast = await toastText(page, 'success');\n    at E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\security\\access-matrix.spec.ts:114:12"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:38:39.214Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\security\\.test-results\\access-matrix-Access-matri-2d8d4--is-allowed-and-stock-falls-access-matrix\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "9dae3063b8352dfd81c6-89307da208a06f62ee8e",
+              "file": "access-matrix.spec.ts",
+              "line": 106,
+              "column": 3
+            },
+            {
+              "title": "AC-09 manager: consume via API (W2) is allowed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "access-matrix",
+                  "projectName": "access-matrix",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 722,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:39:43.918Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9dae3063b8352dfd81c6-e4cb402ca85d08f494b9",
+              "file": "access-matrix.spec.ts",
+              "line": 130,
+              "column": 3
+            },
+            {
+              "title": "AC-10 clerk: consume via API (W2) is denied with 403 and nothing changes",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "access-matrix",
+                  "projectName": "access-matrix",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 749,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:39:44.692Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9dae3063b8352dfd81c6-fe494ca2db0f639766e8",
+              "file": "access-matrix.spec.ts",
+              "line": 143,
+              "column": 3
+            },
+            {
+              "title": "AC-11 clerk: consume via UI form (W2) is denied by the server and stock is unchanged",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "access-matrix",
+                  "projectName": "access-matrix",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 60095,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\security\\access-matrix.spec.ts",
+                            "column": 12,
+                            "line": 170
+                          },
+                          "message": "Error: page.waitForResponse: Test timeout of 60000ms exceeded.\n\n  168 |     await page.locator('#display_amount').press('Tab');\n  169 |     const [post] = await Promise.all([\n> 170 |       page.waitForResponse((r) => r.url().includes(`/api/stock/products/${PRODUCT.mouse}/consume`) && r.request().method() === 'POST'),\n      |            ^\n  171 |       page.locator('#save-consume-button').click(),\n  172 |     ]);\n  173 |     const toast = await toastText(page, 'error');\n    at E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\security\\access-matrix.spec.ts:170:12"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:39:45.448Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\security\\.test-results\\access-matrix-Access-matri-c6452-rver-and-stock-is-unchanged-access-matrix\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "9dae3063b8352dfd81c6-deeb062cfe42fa114a6d",
+              "file": "access-matrix.spec.ts",
+              "line": 162,
+              "column": 3
+            },
+            {
+              "title": "AC-12 clerk: open consume page (UI) — expected server-side denial [D-SEC-02]",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "fail",
+                      "description": "D-SEC-02: UI pages perform no server-side permission check; /consume is served to a user without STOCK_CONSUME",
+                      "location": {
+                        "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\security\\access-matrix.spec.ts",
+                        "line": 186,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "access-matrix",
+                  "projectName": "access-matrix",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2711,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m403\u001b[39m\nReceived: \u001b[31m200\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m403\u001b[39m\nReceived: \u001b[31m200\u001b[39m\n    at E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\security\\access-matrix.spec.ts:197:28",
+                        "location": {
+                          "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\security\\access-matrix.spec.ts",
+                          "column": 28,
+                          "line": 197
+                        },
+                        "snippet": " \u001b[90m 195 |\u001b[39m       observedDetail\u001b[33m:\u001b[39m \u001b[32m`HTTP ${resp?.status()}, #consume-form visible=${formVisible}; menu entry only greyed out client-side (class \"${(navDisabled || '').includes('disabled') ? 'disabled not-allowed' : navDisabled}\")`\u001b[39m\u001b[33m,\u001b[39m\n \u001b[90m 196 |\u001b[39m       evidence\u001b[33m:\u001b[39m \u001b[32m'page.goto status + DOM'\u001b[39m\u001b[33m,\u001b[39m screenshot\u001b[33m:\u001b[39m png\u001b[33m,\u001b[39m linked\u001b[33m:\u001b[39m \u001b[32m'FR-10'\u001b[39m\u001b[33m,\u001b[39m defect\u001b[33m:\u001b[39m \u001b[32m'D-SEC-02'\u001b[39m })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 197 |\u001b[39m     expect(resp\u001b[33m?.\u001b[39mstatus())\u001b[33m.\u001b[39mtoBe(\u001b[35m403\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 198 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 199 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 200 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\security\\access-matrix.spec.ts",
+                            "column": 28,
+                            "line": 197
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m403\u001b[39m\nReceived: \u001b[31m200\u001b[39m\n\n  195 |       observedDetail: `HTTP ${resp?.status()}, #consume-form visible=${formVisible}; menu entry only greyed out client-side (class \"${(navDisabled || '').includes('disabled') ? 'disabled not-allowed' : navDisabled}\")`,\n  196 |       evidence: 'page.goto status + DOM', screenshot: png, linked: 'FR-10', defect: 'D-SEC-02' });\n> 197 |     expect(resp?.status()).toBe(403);\n      |                            ^\n  198 |   });\n  199 | });\n  200 |\n    at E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\security\\access-matrix.spec.ts:197:28"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:40:47.577Z",
+                      "annotations": [
+                        {
+                          "type": "fail",
+                          "description": "D-SEC-02: UI pages perform no server-side permission check; /consume is served to a user without STOCK_CONSUME",
+                          "location": {
+                            "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\security\\access-matrix.spec.ts",
+                            "line": 186,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\security\\.test-results\\access-matrix-Access-matri-28601-erver-side-denial-D-SEC-02--access-matrix\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\security\\access-matrix.spec.ts",
+                        "column": 28,
+                        "line": 197
+                      }
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9dae3063b8352dfd81c6-1959ab9d4ba30977f3b0",
+              "file": "access-matrix.spec.ts",
+              "line": 185,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Access matrix — undo, journal, administration (W1+W2)",
+          "file": "access-matrix.spec.ts",
+          "line": 201,
+          "column": 6,
+          "specs": [
+            {
+              "title": "AC-13/AC-14 undo booking: clerk denied (403), manager allowed",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "access-matrix",
+                  "projectName": "access-matrix",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1222,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m0\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n    at E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\security\\access-matrix.spec.ts:228:22",
+                        "location": {
+                          "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\security\\access-matrix.spec.ts",
+                          "column": 22,
+                          "line": 228
+                        },
+                        "snippet": " \u001b[90m 226 |\u001b[39m     expect(rm\u001b[33m.\u001b[39mstatus())\u001b[33m.\u001b[39mtoBeLessThan(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 227 |\u001b[39m     expect(\u001b[33mNumber\u001b[39m(booking\u001b[33m.\u001b[39mundone))\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 228 |\u001b[39m     expect(afterMgr)\u001b[33m.\u001b[39mtoBe(before \u001b[33m-\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 229 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 230 |\u001b[39m\n \u001b[90m 231 |\u001b[39m   test(\u001b[32m'AC-15 clerk: view stock journal (UI) is allowed (read-only)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\security\\access-matrix.spec.ts",
+                            "column": 22,
+                            "line": 228
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n\n  226 |     expect(rm.status()).toBeLessThan(300);\n  227 |     expect(Number(booking.undone)).toBe(1);\n> 228 |     expect(afterMgr).toBe(before - 1);\n      |                      ^\n  229 |   });\n  230 |\n  231 |   test('AC-15 clerk: view stock journal (UI) is allowed (read-only)', async ({ page }) => {\n    at E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\security\\access-matrix.spec.ts:228:22"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:40:50.739Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\security\\.test-results\\access-matrix-Access-matri-cdb07--denied-403-manager-allowed-access-matrix\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\security\\access-matrix.spec.ts",
+                        "column": 22,
+                        "line": 228
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "9dae3063b8352dfd81c6-0122c045aa8581859a3b",
+              "file": "access-matrix.spec.ts",
+              "line": 202,
+              "column": 3
+            },
+            {
+              "title": "AC-15 clerk: view stock journal (UI) is allowed (read-only)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "access-matrix",
+                  "projectName": "access-matrix",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2607,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:40:52.916Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9dae3063b8352dfd81c6-d695390ccae64b63e134",
+              "file": "access-matrix.spec.ts",
+              "line": 231,
+              "column": 3
+            },
+            {
+              "title": "AC-16 clerk: user administration page (UI) is denied with 403",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "access-matrix",
+                  "projectName": "access-matrix",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3256,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:40:55.833Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9dae3063b8352dfd81c6-5a0f8145c65b2c5d76b1",
+              "file": "access-matrix.spec.ts",
+              "line": 244,
+              "column": 5
+            },
+            {
+              "title": "AC-17 manager: user administration page (UI) is denied with 403",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "access-matrix",
+                  "projectName": "access-matrix",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2426,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:40:59.116Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9dae3063b8352dfd81c6-092a02eeb07fdb03cd2b",
+              "file": "access-matrix.spec.ts",
+              "line": 244,
+              "column": 5
+            },
+            {
+              "title": "AC-18 clerk: create user via API is denied with 403",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "access-matrix",
+                  "projectName": "access-matrix",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 151,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:41:01.578Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9dae3063b8352dfd81c6-012f6e64db48fd8c1cbc",
+              "file": "access-matrix.spec.ts",
+              "line": 256,
+              "column": 3
+            },
+            {
+              "title": "AC-19 manager: list users via API is denied with 403",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "access-matrix",
+                  "projectName": "access-matrix",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 59,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:41:01.775Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9dae3063b8352dfd81c6-8464df8878bc9c2dff80",
+              "file": "access-matrix.spec.ts",
+              "line": 268,
+              "column": 3
+            },
+            {
+              "title": "AC-20 clerk: list API keys / sessions via generic objects API is refused",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "access-matrix",
+                  "projectName": "access-matrix",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 104,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:41:01.860Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9dae3063b8352dfd81c6-10d01f7b25998b875764",
+              "file": "access-matrix.spec.ts",
+              "line": 276,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-29T09:37:23.902Z",
+    "duration": 219201.851,
+    "expected": 15,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}

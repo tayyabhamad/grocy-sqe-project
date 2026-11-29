@@ -1,0 +1,15 @@
+{
+  "id": "AC-01",
+  "role": "anonymous (no session)",
+  "action": "Open purchase page /purchase",
+  "channel": "UI",
+  "expected": "Denied",
+  "expectedDetail": "302 redirect to /login",
+  "observed": "Denied",
+  "observedDetail": "HTTP 302 Location: http://127.0.0.1:18084/login",
+  "evidence": "GET /purchase -> 302",
+  "linked": "FR-10",
+  "verdict": "PASS",
+  "recorded_at": "2026-11-29T10:52:34.137Z",
+  "base_url": "http://127.0.0.1:18084"
+}

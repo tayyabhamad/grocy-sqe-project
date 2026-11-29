@@ -1,0 +1,16 @@
+{
+  "id": "AC-11",
+  "role": "clerk — Purchasing Clerk (STOCK_PURCHASE)",
+  "action": "Submit /consume form for 1 x SQE Mouse",
+  "channel": "UI",
+  "expected": "Denied",
+  "expectedDetail": "server rejects (403), error shown, stock unchanged",
+  "observed": "Denied",
+  "observedDetail": "POST .../consume -> 403; error toast \"× Error while saving, probably this item already e\"; stock 3 -> 3",
+  "evidence": "browser network response + API stock read",
+  "screenshot": "evidence/area3/security/access-matrix/screenshots/AC-11.png",
+  "linked": "W2, FR-10",
+  "verdict": "PASS",
+  "recorded_at": "2026-11-29T10:53:20.690Z",
+  "base_url": "http://127.0.0.1:18084"
+}

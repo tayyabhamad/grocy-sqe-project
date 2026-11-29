@@ -1,0 +1,13 @@
+{
+  "id": "SC-04",
+  "control": "Error handling / robustness of the API surface",
+  "check": "GET /api/stock/does-not-exist and POST to a mistyped stock endpoint (…/purchase instead of …/add)",
+  "expected": "HTTP 404 with a JSON error_message (client learns the call did nothing)",
+  "observed": "GET -> HTTP 200 body length 0; POST -> HTTP 200 body length 0; keyboard stock afterwards 4",
+  "meetsExpectation": false,
+  "evidence": "content-type: text/html; charset=UTF-8",
+  "source": "routes.php lines 273-277 (CORS preflight catch-all registered with any())",
+  "defect": "D-SEC-07",
+  "recorded_at": "2026-11-29T10:53:40.231Z",
+  "base_url": "http://127.0.0.1:18084"
+}

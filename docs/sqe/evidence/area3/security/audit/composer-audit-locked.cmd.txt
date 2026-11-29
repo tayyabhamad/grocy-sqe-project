@@ -1,0 +1,5 @@
+$ E:\Fast_University\Semester 6\SQE\Final_Project\tools\php\php.exe E:\Fast_University\Semester 6\SQE\Final_Project\tools\composer.phar audit --locked --format=json --no-ansi
+# exit code 0
+
+--- stderr ---
+

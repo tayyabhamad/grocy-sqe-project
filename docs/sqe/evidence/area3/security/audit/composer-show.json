@@ -1,0 +1,1030 @@
+{
+    "installed": [
+        {
+            "name": "brick/math",
+            "direct-dependency": false,
+            "homepage": null,
+            "source": "https://github.com/brick/math/tree/0.18.0",
+            "version": "0.18.0",
+            "description": "Arbitrary-precision arithmetic library",
+            "abandoned": false
+        },
+        {
+            "name": "carbonphp/carbon-doctrine-types",
+            "direct-dependency": false,
+            "homepage": null,
+            "source": "https://github.com/CarbonPHP/carbon-doctrine-types/tree/3.2.0",
+            "version": "3.2.0",
+            "description": "Types to use Carbon in Doctrine",
+            "abandoned": false
+        },
+        {
+            "name": "colinodell/json5",
+            "direct-dependency": false,
+            "homepage": "https://github.com/colinodell/json5",
+            "source": "https://github.com/colinodell/json5/tree/v3.0.0",
+            "version": "v3.0.0",
+            "description": "UTF-8 compatible JSON5 parser for PHP",
+            "abandoned": false
+        },
+        {
+            "name": "composer/pcre",
+            "direct-dependency": false,
+            "homepage": null,
+            "source": "https://github.com/composer/pcre/tree/3.4.0",
+            "version": "3.4.0",
+            "description": "PCRE wrapping library that offers type-safe preg_* replacements.",
+            "abandoned": false
+        },
+        {
+            "name": "composer/xdebug-handler",
+            "direct-dependency": false,
+            "homepage": null,
+            "source": "https://github.com/composer/xdebug-handler/tree/3.1.0",
+            "version": "3.1.0",
+            "description": "Restarts a process without Xdebug.",
+            "abandoned": false
+        },
+        {
+            "name": "doctrine/inflector",
+            "direct-dependency": false,
+            "homepage": "https://www.doctrine-project.org/projects/inflector.html",
+            "source": "https://github.com/doctrine/inflector/tree/2.1.0",
+            "version": "2.1.0",
+            "description": "PHP Doctrine Inflector is a small library that can perform string manipulations with regard to upper/lowercase and singular/plural forms of words.",
+            "abandoned": false
+        },
+        {
+            "name": "eluceo/ical",
+            "direct-dependency": true,
+            "homepage": "https://github.com/markuspoerschke/iCal",
+            "source": "https://github.com/markuspoerschke/iCal",
+            "version": "2.17.0",
+            "description": "The eluceo/iCal package offers an abstraction layer for creating iCalendars. You can easily create iCal files by using PHP objects instead of typing your *.ics file by hand. The output will follow RFC 5545 as best as possible.",
+            "abandoned": false
+        },
+        {
+            "name": "ergebnis/agent-detector",
+            "direct-dependency": false,
+            "homepage": "https://github.com/ergebnis/agent-detector",
+            "source": "https://github.com/ergebnis/agent-detector",
+            "version": "3.0.0",
+            "description": "Provides a detector for detecting the presence of an agent.",
+            "abandoned": false
+        },
+        {
+            "name": "erusev/parsedown",
+            "direct-dependency": true,
+            "homepage": "http://parsedown.org",
+            "source": "https://github.com/erusev/parsedown/tree/1.8.0",
+            "version": "1.8.0",
+            "description": "Parser for Markdown.",
+            "abandoned": false
+        },
+        {
+            "name": "ezyang/htmlpurifier",
+            "direct-dependency": true,
+            "homepage": "http://htmlpurifier.org/",
+            "source": "https://github.com/ezyang/htmlpurifier/tree/v4.19.0",
+            "version": "v4.19.0",
+            "description": "Standards compliant HTML filter written in PHP",
+            "abandoned": false
+        },
+        {
+            "name": "fidry/cpu-core-counter",
+            "direct-dependency": false,
+            "homepage": null,
+            "source": "https://github.com/theofidry/cpu-core-counter/tree/1.4.1",
+            "version": "1.4.1",
+            "description": "Tiny utility to get the number of CPU cores.",
+            "abandoned": false
+        },
+        {
+            "name": "fig/http-message-util",
+            "direct-dependency": false,
+            "homepage": null,
+            "source": "https://github.com/php-fig/http-message-util/tree/1.1.5",
+            "version": "1.1.5",
+            "description": "Utility classes and constants for use with PSR-7 (psr/http-message)",
+            "abandoned": false
+        },
+        {
+            "name": "gettext/gettext",
+            "direct-dependency": true,
+            "homepage": "https://github.com/oscarotero/Gettext",
+            "source": "https://github.com/berrnd/php-gettext/tree/4.x-fork",
+            "version": "dev-4.x-fork 3cafd9f",
+            "description": "PHP gettext manager",
+            "abandoned": false
+        },
+        {
+            "name": "gettext/languages",
+            "direct-dependency": false,
+            "homepage": "https://github.com/php-gettext/Languages",
+            "source": "https://github.com/php-gettext/Languages/tree/2.12.2",
+            "version": "2.12.2",
+            "description": "gettext languages with plural rules",
+            "abandoned": false
+        },
+        {
+            "name": "gumlet/php-image-resize",
+            "direct-dependency": true,
+            "homepage": "https://github.com/gumlet/php-image-resize",
+            "source": "https://github.com/gumlet/php-image-resize/tree/2.1.3",
+            "version": "2.1.3",
+            "description": "PHP class to re-size and scale images",
+            "abandoned": false
+        },
+        {
+            "name": "guzzlehttp/guzzle",
+            "direct-dependency": true,
+            "homepage": null,
+            "source": "https://github.com/guzzle/guzzle/tree/7.15.5",
+            "version": "7.15.5",
+            "description": "Guzzle is a PHP HTTP client library",
+            "abandoned": false
+        },
+        {
+            "name": "guzzlehttp/promises",
+            "direct-dependency": false,
+            "homepage": null,
+            "source": "https://github.com/guzzle/promises/tree/2.5.3",
+            "version": "2.5.3",
+            "description": "Guzzle promises library",
+            "abandoned": false
+        },
+        {
+            "name": "guzzlehttp/psr7",
+            "direct-dependency": false,
+            "homepage": null,
+            "source": "https://github.com/guzzle/psr7/tree/2.13.1",
+            "version": "2.13.1",
+            "description": "PSR-7 message implementation that also provides common utility methods",
+            "abandoned": false
+        },
+        {
+            "name": "illuminate/bus",
+            "direct-dependency": false,
+            "homepage": "https://laravel.com",
+            "source": "https://github.com/laravel/framework",
+            "version": "v12.69.1",
+            "description": "The Illuminate Bus package.",
+            "abandoned": false
+        },
+        {
+            "name": "illuminate/collections",
+            "direct-dependency": false,
+            "homepage": "https://laravel.com",
+            "source": "https://github.com/laravel/framework",
+            "version": "v12.69.1",
+            "description": "The Illuminate Collections package.",
+            "abandoned": false
+        },
+        {
+            "name": "illuminate/conditionable",
+            "direct-dependency": false,
+            "homepage": "https://laravel.com",
+            "source": "https://github.com/laravel/framework",
+            "version": "v12.69.1",
+            "description": "The Illuminate Conditionable package.",
+            "abandoned": false
+        },
+        {
+            "name": "illuminate/container",
+            "direct-dependency": false,
+            "homepage": "https://laravel.com",
+            "source": "https://github.com/laravel/framework",
+            "version": "v12.69.1",
+            "description": "The Illuminate Container package.",
+            "abandoned": false
+        },
+        {
+            "name": "illuminate/contracts",
+            "direct-dependency": false,
+            "homepage": "https://laravel.com",
+            "source": "https://github.com/laravel/framework",
+            "version": "v12.69.1",
+            "description": "The Illuminate Contracts package.",
+            "abandoned": false
+        },
+        {
+            "name": "illuminate/events",
+            "direct-dependency": false,
+            "homepage": "https://laravel.com",
+            "source": "https://github.com/laravel/framework",
+            "version": "v12.69.1",
+            "description": "The Illuminate Events package.",
+            "abandoned": false
+        },
+        {
+            "name": "illuminate/filesystem",
+            "direct-dependency": false,
+            "homepage": "https://laravel.com",
+            "source": "https://github.com/laravel/framework",
+            "version": "v12.69.1",
+            "description": "The Illuminate Filesystem package.",
+            "abandoned": false
+        },
+        {
+            "name": "illuminate/macroable",
+            "direct-dependency": false,
+            "homepage": "https://laravel.com",
+            "source": "https://github.com/laravel/framework",
+            "version": "v12.69.1",
+            "description": "The Illuminate Macroable package.",
+            "abandoned": false
+        },
+        {
+            "name": "illuminate/pipeline",
+            "direct-dependency": false,
+            "homepage": "https://laravel.com",
+            "source": "https://github.com/laravel/framework",
+            "version": "v12.69.1",
+            "description": "The Illuminate Pipeline package.",
+            "abandoned": false
+        },
+        {
+            "name": "illuminate/reflection",
+            "direct-dependency": false,
+            "homepage": "https://laravel.com",
+            "source": "https://github.com/laravel/framework",
+            "version": "v12.69.1",
+            "description": "The Illuminate Reflection package.",
+            "abandoned": false
+        },
+        {
+            "name": "illuminate/support",
+            "direct-dependency": false,
+            "homepage": "https://laravel.com",
+            "source": "https://github.com/laravel/framework",
+            "version": "v12.69.1",
+            "description": "The Illuminate Support package.",
+            "abandoned": false
+        },
+        {
+            "name": "illuminate/view",
+            "direct-dependency": false,
+            "homepage": "https://laravel.com",
+            "source": "https://github.com/laravel/framework",
+            "version": "v12.69.1",
+            "description": "The Illuminate View package.",
+            "abandoned": false
+        },
+        {
+            "name": "infection/abstract-testframework-adapter",
+            "direct-dependency": false,
+            "homepage": null,
+            "source": "https://github.com/infection/abstract-testframework-adapter/tree/0.5.1",
+            "version": "0.5.1",
+            "description": "Abstract Test Framework Adapter for Infection",
+            "abandoned": false
+        },
+        {
+            "name": "infection/extension-installer",
+            "direct-dependency": false,
+            "homepage": null,
+            "source": "https://github.com/infection/extension-installer/tree/0.1.2",
+            "version": "0.1.2",
+            "description": "Infection Extension Installer",
+            "abandoned": false
+        },
+        {
+            "name": "infection/include-interceptor",
+            "direct-dependency": false,
+            "homepage": null,
+            "source": "https://github.com/infection/include-interceptor/tree/1.0.0",
+            "version": "1.0.0",
+            "description": "Stream Wrapper: Include Interceptor. Allows to replace included (autoloaded) file with another one.",
+            "abandoned": false
+        },
+        {
+            "name": "infection/infection",
+            "direct-dependency": true,
+            "homepage": null,
+            "source": "https://github.com/infection/infection/tree/0.35.13",
+            "version": "0.35.13",
+            "description": "Infection is a Mutation Testing framework for PHP. The mutation adequacy score can be used to measure the effectiveness of a test set in terms of its ability to detect faults.",
+            "abandoned": false
+        },
+        {
+            "name": "infection/mutator",
+            "direct-dependency": false,
+            "homepage": null,
+            "source": "https://github.com/infection/mutator/tree/0.4.1",
+            "version": "0.4.1",
+            "description": "Mutator interface to implement custom mutators (mutation operators) for Infection",
+            "abandoned": false
+        },
+        {
+            "name": "interficieis/php-barcode",
+            "direct-dependency": true,
+            "homepage": null,
+            "source": "https://github.com/InterficieIS/php-barcode/tree/v2.0.2",
+            "version": "v2.0.2",
+            "description": "Barcode Generation Package inspired by Nicola Asuni.",
+            "abandoned": false
+        },
+        {
+            "name": "justinrainbow/json-schema",
+            "direct-dependency": false,
+            "homepage": "https://github.com/jsonrainbow/json-schema",
+            "source": "https://github.com/jsonrainbow/json-schema/tree/6.16.0",
+            "version": "6.16.0",
+            "description": "A library to validate a json schema.",
+            "abandoned": false
+        },
+        {
+            "name": "laravel/serializable-closure",
+            "direct-dependency": false,
+            "homepage": null,
+            "source": "https://github.com/laravel/serializable-closure",
+            "version": "v2.0.16",
+            "description": "Laravel Serializable Closure provides an easy and secure way to serialize closures in PHP.",
+            "abandoned": false
+        },
+        {
+            "name": "marc-mabe/php-enum",
+            "direct-dependency": false,
+            "homepage": "https://github.com/marc-mabe/php-enum",
+            "source": "https://github.com/marc-mabe/php-enum/tree/v4.7.2",
+            "version": "v4.7.2",
+            "description": "Simple and fast implementation of enumerations with native PHP",
+            "abandoned": false
+        },
+        {
+            "name": "mike42/escpos-php",
+            "direct-dependency": true,
+            "homepage": "https://github.com/mike42/escpos-php",
+            "source": "https://github.com/mike42/escpos-php/tree/v5.0",
+            "version": "v5.0",
+            "description": "PHP receipt printer library for use with ESC/POS-compatible thermal and impact printers",
+            "abandoned": false
+        },
+        {
+            "name": "mike42/gfx-php",
+            "direct-dependency": false,
+            "homepage": "https://github.com/mike42/gfx-php",
+            "source": "https://github.com/mike42/gfx-php/tree/v1.0",
+            "version": "v1.0",
+            "description": "The pure PHP graphics library",
+            "abandoned": false
+        },
+        {
+            "name": "morris/lessql",
+            "direct-dependency": true,
+            "homepage": "https://github.com/morris/lessql",
+            "source": "https://github.com/berrnd/lessql/tree/master-fork",
+            "version": "dev-master-fork bab1170",
+            "description": "LessQL: A lightweight and performant PHP ORM alternative",
+            "abandoned": false
+        },
+        {
+            "name": "myclabs/deep-copy",
+            "direct-dependency": false,
+            "homepage": null,
+            "source": "https://github.com/myclabs/DeepCopy/tree/1.14.0",
+            "version": "1.14.0",
+            "description": "Create deep copies (clones) of your objects",
+            "abandoned": false
+        },
+        {
+            "name": "nesbot/carbon",
+            "direct-dependency": false,
+            "homepage": "https://carbonphp.github.io/carbon/",
+            "source": "https://github.com/CarbonPHP/carbon",
+            "version": "3.13.2",
+            "description": "An API extension for DateTime that supports 281 different languages.",
+            "abandoned": false
+        },
+        {
+            "name": "nikic/fast-route",
+            "direct-dependency": false,
+            "homepage": null,
+            "source": "https://github.com/nikic/FastRoute/tree/1.3.1",
+            "version": "1.3.1",
+            "description": "Fast request router for PHP",
+            "abandoned": false
+        },
+        {
+            "name": "nikic/php-parser",
+            "direct-dependency": false,
+            "homepage": null,
+            "source": "https://github.com/nikic/PHP-Parser/tree/v5.10.0",
+            "version": "v5.10.0",
+            "description": "A PHP parser written in PHP",
+            "abandoned": false
+        },
+        {
+            "name": "ondram/ci-detector",
+            "direct-dependency": false,
+            "homepage": null,
+            "source": "https://github.com/OndraM/ci-detector/tree/4.2.0",
+            "version": "4.2.0",
+            "description": "Detect continuous integration environment and provide unified access to properties of current build",
+            "abandoned": false
+        },
+        {
+            "name": "phar-io/manifest",
+            "direct-dependency": false,
+            "homepage": null,
+            "source": "https://github.com/phar-io/manifest/tree/2.0.4",
+            "version": "2.0.4",
+            "description": "Component for reading phar.io manifest information from a PHP Archive (PHAR)",
+            "abandoned": false
+        },
+        {
+            "name": "phar-io/version",
+            "direct-dependency": false,
+            "homepage": null,
+            "source": "https://github.com/phar-io/version/tree/3.2.1",
+            "version": "3.2.1",
+            "description": "Library for handling version information and constraints",
+            "abandoned": false
+        },
+        {
+            "name": "php-di/invoker",
+            "direct-dependency": false,
+            "homepage": "https://github.com/PHP-DI/Invoker",
+            "source": "https://github.com/PHP-DI/Invoker/tree/2.3.7",
+            "version": "2.3.7",
+            "description": "Generic and extensible callable invoker",
+            "abandoned": false
+        },
+        {
+            "name": "php-di/php-di",
+            "direct-dependency": true,
+            "homepage": "https://php-di.org/",
+            "source": "https://github.com/PHP-DI/PHP-DI/tree/7.1.1",
+            "version": "7.1.1",
+            "description": "The dependency injection container for humans",
+            "abandoned": false
+        },
+        {
+            "name": "phpunit/php-code-coverage",
+            "direct-dependency": false,
+            "homepage": "https://github.com/sebastianbergmann/php-code-coverage",
+            "source": "https://github.com/sebastianbergmann/php-code-coverage/tree/14.5.2",
+            "version": "14.5.2",
+            "description": "Library that provides collection, processing, and rendering functionality for PHP code coverage information.",
+            "abandoned": false
+        },
+        {
+            "name": "phpunit/php-file-iterator",
+            "direct-dependency": false,
+            "homepage": "https://github.com/sebastianbergmann/php-file-iterator/",
+            "source": "https://github.com/sebastianbergmann/php-file-iterator/tree/7.0.2",
+            "version": "7.0.2",
+            "description": "FilterIterator implementation that filters files based on a list of suffixes.",
+            "abandoned": false
+        },
+        {
+            "name": "phpunit/php-invoker",
+            "direct-dependency": false,
+            "homepage": "https://github.com/sebastianbergmann/php-invoker/",
+            "source": "https://github.com/sebastianbergmann/php-invoker/tree/7.0.0",
+            "version": "7.0.0",
+            "description": "Invoke callables with a timeout",
+            "abandoned": false
+        },
+        {
+            "name": "phpunit/php-text-template",
+            "direct-dependency": false,
+            "homepage": "https://github.com/sebastianbergmann/php-text-template/",
+            "source": "https://github.com/sebastianbergmann/php-text-template/tree/6.0.1",
+            "version": "6.0.1",
+            "description": "Simple template engine.",
+            "abandoned": false
+        },
+        {
+            "name": "phpunit/php-timer",
+            "direct-dependency": false,
+            "homepage": "https://github.com/sebastianbergmann/php-timer/",
+            "source": "https://github.com/sebastianbergmann/php-timer/tree/9.0.0",
+            "version": "9.0.0",
+            "description": "Utility class for timing",
+            "abandoned": false
+        },
+        {
+            "name": "phpunit/phpunit",
+            "direct-dependency": true,
+            "homepage": "https://phpunit.de/",
+            "source": "https://github.com/sebastianbergmann/phpunit/tree/13.4.8",
+            "version": "13.4.8",
+            "description": "The PHP Unit Testing framework.",
+            "abandoned": false
+        },
+        {
+            "name": "psr/clock",
+            "direct-dependency": false,
+            "homepage": "https://github.com/php-fig/clock",
+            "source": "https://github.com/php-fig/clock/tree/1.0.0",
+            "version": "1.0.0",
+            "description": "Common interface for reading the clock.",
+            "abandoned": false
+        },
+        {
+            "name": "psr/container",
+            "direct-dependency": false,
+            "homepage": "https://github.com/php-fig/container",
+            "source": "https://github.com/php-fig/container/tree/2.0.2",
+            "version": "2.0.2",
+            "description": "Common Container Interface (PHP FIG PSR-11)",
+            "abandoned": false
+        },
+        {
+            "name": "psr/http-client",
+            "direct-dependency": false,
+            "homepage": "https://github.com/php-fig/http-client",
+            "source": "https://github.com/php-fig/http-client",
+            "version": "1.0.3",
+            "description": "Common interface for HTTP clients",
+            "abandoned": false
+        },
+        {
+            "name": "psr/http-factory",
+            "direct-dependency": false,
+            "homepage": null,
+            "source": "https://github.com/php-fig/http-factory",
+            "version": "1.1.0",
+            "description": "PSR-17: Common interfaces for PSR-7 HTTP message factories",
+            "abandoned": false
+        },
+        {
+            "name": "psr/http-message",
+            "direct-dependency": false,
+            "homepage": "https://github.com/php-fig/http-message",
+            "source": "https://github.com/php-fig/http-message/tree/2.0",
+            "version": "2.0",
+            "description": "Common interface for HTTP messages",
+            "abandoned": false
+        },
+        {
+            "name": "psr/http-server-handler",
+            "direct-dependency": false,
+            "homepage": null,
+            "source": "https://github.com/php-fig/http-server-handler/tree/1.0.2",
+            "version": "1.0.2",
+            "description": "Common interface for HTTP server-side request handler",
+            "abandoned": false
+        },
+        {
+            "name": "psr/http-server-middleware",
+            "direct-dependency": false,
+            "homepage": null,
+            "source": "https://github.com/php-fig/http-server-middleware/tree/1.0.2",
+            "version": "1.0.2",
+            "description": "Common interface for HTTP server-side middleware",
+            "abandoned": false
+        },
+        {
+            "name": "psr/log",
+            "direct-dependency": false,
+            "homepage": "https://github.com/php-fig/log",
+            "source": "https://github.com/php-fig/log/tree/3.0.2",
+            "version": "3.0.2",
+            "description": "Common interface for logging libraries",
+            "abandoned": false
+        },
+        {
+            "name": "psr/simple-cache",
+            "direct-dependency": false,
+            "homepage": null,
+            "source": "https://github.com/php-fig/simple-cache/tree/3.0.0",
+            "version": "3.0.0",
+            "description": "Common interfaces for simple caching",
+            "abandoned": false
+        },
+        {
+            "name": "ralouphie/getallheaders",
+            "direct-dependency": false,
+            "homepage": null,
+            "source": "https://github.com/ralouphie/getallheaders/tree/develop",
+            "version": "3.0.3",
+            "description": "A polyfill for getallheaders.",
+            "abandoned": false
+        },
+        {
+            "name": "ramsey/collection",
+            "direct-dependency": false,
+            "homepage": null,
+            "source": "https://github.com/ramsey/collection/tree/2.1.1",
+            "version": "2.1.1",
+            "description": "A PHP library for representing and manipulating collections.",
+            "abandoned": false
+        },
+        {
+            "name": "ramsey/uuid",
+            "direct-dependency": true,
+            "homepage": null,
+            "source": "https://github.com/ramsey/uuid/tree/4.9.3",
+            "version": "4.9.3",
+            "description": "A PHP library for generating and working with universally unique identifiers (UUIDs).",
+            "abandoned": false
+        },
+        {
+            "name": "sanmai/di-container",
+            "direct-dependency": false,
+            "homepage": null,
+            "source": "https://github.com/sanmai/di-container/tree/0.2.2",
+            "version": "0.2.2",
+            "description": "dependency injection container with automatic constructor dependency resolution",
+            "abandoned": false
+        },
+        {
+            "name": "sanmai/duoclock",
+            "direct-dependency": false,
+            "homepage": null,
+            "source": "https://github.com/sanmai/DuoClock/tree/0.1.5",
+            "version": "0.1.5",
+            "description": "PHP time mocking for tests - PSR-20 clock with mockable sleep(), time(), and TimeSpy for PHPUnit testing",
+            "abandoned": false
+        },
+        {
+            "name": "sanmai/later",
+            "direct-dependency": false,
+            "homepage": null,
+            "source": "https://github.com/sanmai/later/tree/0.1.8",
+            "version": "0.1.8",
+            "description": "Later: deferred wrapper object",
+            "abandoned": false
+        },
+        {
+            "name": "sanmai/pipeline",
+            "direct-dependency": false,
+            "homepage": null,
+            "source": "https://github.com/sanmai/pipeline/tree/7.12",
+            "version": "7.12",
+            "description": "General-purpose collections pipeline",
+            "abandoned": false
+        },
+        {
+            "name": "sebastian/cli-parser",
+            "direct-dependency": false,
+            "homepage": "https://github.com/sebastianbergmann/cli-parser",
+            "source": "https://github.com/sebastianbergmann/cli-parser/tree/5.0.1",
+            "version": "5.0.1",
+            "description": "Library for parsing CLI options",
+            "abandoned": false
+        },
+        {
+            "name": "sebastian/comparator",
+            "direct-dependency": false,
+            "homepage": "https://github.com/sebastianbergmann/comparator",
+            "source": "https://github.com/sebastianbergmann/comparator/tree/8.4.0",
+            "version": "8.4.0",
+            "description": "Provides the functionality to compare PHP values for equality",
+            "abandoned": false
+        },
+        {
+            "name": "sebastian/complexity",
+            "direct-dependency": false,
+            "homepage": "https://github.com/sebastianbergmann/complexity",
+            "source": "https://github.com/sebastianbergmann/complexity/tree/6.0.0",
+            "version": "6.0.0",
+            "description": "Library for calculating the complexity of PHP code units",
+            "abandoned": false
+        },
+        {
+            "name": "sebastian/diff",
+            "direct-dependency": false,
+            "homepage": "https://github.com/sebastianbergmann/diff",
+            "source": "https://github.com/sebastianbergmann/diff/tree/9.0.1",
+            "version": "9.0.1",
+            "description": "Diff implementation",
+            "abandoned": false
+        },
+        {
+            "name": "sebastian/environment",
+            "direct-dependency": false,
+            "homepage": "https://github.com/sebastianbergmann/environment",
+            "source": "https://github.com/sebastianbergmann/environment/tree/9.3.3",
+            "version": "9.3.3",
+            "description": "Provides functionality to handle HHVM/PHP environments",
+            "abandoned": false
+        },
+        {
+            "name": "sebastian/exporter",
+            "direct-dependency": false,
+            "homepage": "https://www.github.com/sebastianbergmann/exporter",
+            "source": "https://github.com/sebastianbergmann/exporter/tree/8.2.1",
+            "version": "8.2.1",
+            "description": "Provides the functionality to export PHP variables for visualization",
+            "abandoned": false
+        },
+        {
+            "name": "sebastian/file-filter",
+            "direct-dependency": false,
+            "homepage": "https://github.com/sebastianbergmann/file-filter",
+            "source": "https://github.com/sebastianbergmann/file-filter/tree/1.0.0",
+            "version": "1.0.0",
+            "description": "Library for filtering files",
+            "abandoned": false
+        },
+        {
+            "name": "sebastian/git-state",
+            "direct-dependency": false,
+            "homepage": "https://github.com/sebastianbergmann/git-state",
+            "source": "https://github.com/sebastianbergmann/git-state/tree/1.1.0",
+            "version": "1.1.0",
+            "description": "Library for describing the state of a Git checkout",
+            "abandoned": false
+        },
+        {
+            "name": "sebastian/global-state",
+            "direct-dependency": false,
+            "homepage": "https://www.github.com/sebastianbergmann/global-state",
+            "source": "https://github.com/sebastianbergmann/global-state/tree/9.0.1",
+            "version": "9.0.1",
+            "description": "Snapshotting of global state",
+            "abandoned": false
+        },
+        {
+            "name": "sebastian/lines-of-code",
+            "direct-dependency": false,
+            "homepage": "https://github.com/sebastianbergmann/lines-of-code",
+            "source": "https://github.com/sebastianbergmann/lines-of-code/tree/5.0.2",
+            "version": "5.0.2",
+            "description": "Library for counting the lines of code in PHP source code",
+            "abandoned": false
+        },
+        {
+            "name": "sebastian/object-enumerator",
+            "direct-dependency": false,
+            "homepage": "https://github.com/sebastianbergmann/object-enumerator/",
+            "source": "https://github.com/sebastianbergmann/object-enumerator/tree/8.1.0",
+            "version": "8.1.0",
+            "description": "Traverses array structures and object graphs to enumerate all referenced objects",
+            "abandoned": false
+        },
+        {
+            "name": "sebastian/object-reflector",
+            "direct-dependency": false,
+            "homepage": "https://github.com/sebastianbergmann/object-reflector/",
+            "source": "https://github.com/sebastianbergmann/object-reflector/tree/6.1.0",
+            "version": "6.1.0",
+            "description": "Allows reflection of object attributes, including inherited and non-public ones",
+            "abandoned": false
+        },
+        {
+            "name": "sebastian/recursion-context",
+            "direct-dependency": false,
+            "homepage": "https://github.com/sebastianbergmann/recursion-context",
+            "source": "https://github.com/sebastianbergmann/recursion-context/tree/8.0.1",
+            "version": "8.0.1",
+            "description": "Provides functionality to recursively process PHP variables",
+            "abandoned": false
+        },
+        {
+            "name": "sebastian/type",
+            "direct-dependency": false,
+            "homepage": "https://github.com/sebastianbergmann/type",
+            "source": "https://github.com/sebastianbergmann/type/tree/7.0.2",
+            "version": "7.0.2",
+            "description": "Collection of value objects that represent the types of the PHP type system",
+            "abandoned": false
+        },
+        {
+            "name": "sebastian/version",
+            "direct-dependency": false,
+            "homepage": "https://github.com/sebastianbergmann/version",
+            "source": "https://github.com/sebastianbergmann/version/tree/7.1.0",
+            "version": "7.1.0",
+            "description": "Library that helps with managing the version number of Git-hosted PHP projects",
+            "abandoned": false
+        },
+        {
+            "name": "slim/http",
+            "direct-dependency": true,
+            "homepage": "http://slimframework.com",
+            "source": "https://github.com/slimphp/Slim-Http/tree/1.4.0",
+            "version": "1.4.0",
+            "description": "Slim PSR-7 Object Decorators",
+            "abandoned": false
+        },
+        {
+            "name": "slim/psr7",
+            "direct-dependency": true,
+            "homepage": "https://www.slimframework.com",
+            "source": "https://github.com/slimphp/Slim-Psr7/tree/1.8.0",
+            "version": "1.8.0",
+            "description": "Strict PSR-7 implementation",
+            "abandoned": false
+        },
+        {
+            "name": "slim/slim",
+            "direct-dependency": true,
+            "homepage": "https://www.slimframework.com",
+            "source": "https://github.com/slimphp/Slim",
+            "version": "4.15.3",
+            "description": "Slim is a PHP micro framework that helps you quickly write simple yet powerful web applications and APIs",
+            "abandoned": false
+        },
+        {
+            "name": "staabm/side-effects-detector",
+            "direct-dependency": false,
+            "homepage": null,
+            "source": "https://github.com/staabm/side-effects-detector/tree/1.0.5",
+            "version": "1.0.5",
+            "description": "A static analysis tool to detect side effects in PHP code",
+            "abandoned": false
+        },
+        {
+            "name": "symfony/clock",
+            "direct-dependency": false,
+            "homepage": "https://symfony.com",
+            "source": "https://github.com/symfony/clock/tree/v8.1.0",
+            "version": "v8.1.0",
+            "description": "Decouples applications from the system clock",
+            "abandoned": false
+        },
+        {
+            "name": "symfony/console",
+            "direct-dependency": false,
+            "homepage": "https://symfony.com",
+            "source": "https://github.com/symfony/console/tree/v8.2.0",
+            "version": "v8.2.0",
+            "description": "Eases the creation of beautiful and testable command line interfaces",
+            "abandoned": false
+        },
+        {
+            "name": "symfony/deprecation-contracts",
+            "direct-dependency": false,
+            "homepage": "https://symfony.com",
+            "source": "https://github.com/symfony/deprecation-contracts/tree/v3.7.1",
+            "version": "v3.7.1",
+            "description": "A generic function and convention to trigger deprecation notices",
+            "abandoned": false
+        },
+        {
+            "name": "symfony/filesystem",
+            "direct-dependency": false,
+            "homepage": "https://symfony.com",
+            "source": "https://github.com/symfony/filesystem/tree/v8.2.0",
+            "version": "v8.2.0",
+            "description": "Provides basic utilities for the filesystem",
+            "abandoned": false
+        },
+        {
+            "name": "symfony/finder",
+            "direct-dependency": false,
+            "homepage": "https://symfony.com",
+            "source": "https://github.com/symfony/finder/tree/v7.4.17",
+            "version": "v7.4.17",
+            "description": "Finds files and directories via an intuitive fluent interface",
+            "abandoned": false
+        },
+        {
+            "name": "symfony/polyfill-ctype",
+            "direct-dependency": false,
+            "homepage": "https://symfony.com",
+            "source": "https://github.com/symfony/polyfill-ctype/tree/v1.37.0",
+            "version": "v1.37.0",
+            "description": "Symfony polyfill for ctype functions",
+            "abandoned": false
+        },
+        {
+            "name": "symfony/polyfill-intl-grapheme",
+            "direct-dependency": false,
+            "homepage": "https://symfony.com",
+            "source": "https://github.com/symfony/polyfill-intl-grapheme/tree/v1.43.3",
+            "version": "v1.43.3",
+            "description": "Symfony polyfill for intl's grapheme_* functions",
+            "abandoned": false
+        },
+        {
+            "name": "symfony/polyfill-intl-normalizer",
+            "direct-dependency": false,
+            "homepage": "https://symfony.com",
+            "source": "https://github.com/symfony/polyfill-intl-normalizer/tree/v1.43.0",
+            "version": "v1.43.0",
+            "description": "Symfony polyfill for intl's Normalizer class and related functions",
+            "abandoned": false
+        },
+        {
+            "name": "symfony/polyfill-mbstring",
+            "direct-dependency": false,
+            "homepage": "https://symfony.com",
+            "source": "https://github.com/symfony/polyfill-mbstring/tree/v1.38.2",
+            "version": "v1.38.2",
+            "description": "Symfony polyfill for the Mbstring extension",
+            "abandoned": false
+        },
+        {
+            "name": "symfony/polyfill-php80",
+            "direct-dependency": false,
+            "homepage": "https://symfony.com",
+            "source": "https://github.com/symfony/polyfill-php80/tree/v1.37.0",
+            "version": "v1.37.0",
+            "description": "Symfony polyfill backporting some PHP 8.0+ features to lower PHP versions",
+            "abandoned": false
+        },
+        {
+            "name": "symfony/polyfill-php83",
+            "direct-dependency": false,
+            "homepage": "https://symfony.com",
+            "source": "https://github.com/symfony/polyfill-php83/tree/v1.41.0",
+            "version": "v1.41.0",
+            "description": "Symfony polyfill backporting some PHP 8.3+ features to lower PHP versions",
+            "abandoned": false
+        },
+        {
+            "name": "symfony/polyfill-php84",
+            "direct-dependency": false,
+            "homepage": "https://symfony.com",
+            "source": "https://github.com/symfony/polyfill-php84/tree/v1.38.1",
+            "version": "v1.38.1",
+            "description": "Symfony polyfill backporting some PHP 8.4+ features to lower PHP versions",
+            "abandoned": false
+        },
+        {
+            "name": "symfony/polyfill-php85",
+            "direct-dependency": false,
+            "homepage": "https://symfony.com",
+            "source": "https://github.com/symfony/polyfill-php85/tree/v1.41.0",
+            "version": "v1.41.0",
+            "description": "Symfony polyfill backporting some PHP 8.5+ features to lower PHP versions",
+            "abandoned": false
+        },
+        {
+            "name": "symfony/process",
+            "direct-dependency": false,
+            "homepage": "https://symfony.com",
+            "source": "https://github.com/symfony/process/tree/v8.2.0",
+            "version": "v8.2.0",
+            "description": "Executes commands in sub-processes",
+            "abandoned": false
+        },
+        {
+            "name": "symfony/service-contracts",
+            "direct-dependency": false,
+            "homepage": "https://symfony.com",
+            "source": "https://github.com/symfony/service-contracts/tree/v3.8.1",
+            "version": "v3.8.1",
+            "description": "Generic abstractions related to writing services",
+            "abandoned": false
+        },
+        {
+            "name": "symfony/string",
+            "direct-dependency": false,
+            "homepage": "https://symfony.com",
+            "source": "https://github.com/symfony/string/tree/v8.2.0",
+            "version": "v8.2.0",
+            "description": "Provides an object-oriented API to strings and deals with bytes, UTF-8 code points and grapheme clusters in a unified way",
+            "abandoned": false
+        },
+        {
+            "name": "symfony/translation",
+            "direct-dependency": false,
+            "homepage": "https://symfony.com",
+            "source": "https://github.com/symfony/translation/tree/v8.1.5",
+            "version": "v8.1.5",
+            "description": "Provides tools to internationalize your application",
+            "abandoned": false
+        },
+        {
+            "name": "symfony/translation-contracts",
+            "direct-dependency": false,
+            "homepage": "https://symfony.com",
+            "source": "https://github.com/symfony/translation-contracts/tree/v3.7.1",
+            "version": "v3.7.1",
+            "description": "Generic abstractions related to translation",
+            "abandoned": false
+        },
+        {
+            "name": "thecodingmachine/safe",
+            "direct-dependency": false,
+            "homepage": null,
+            "source": "https://github.com/thecodingmachine/safe/tree/v3.4.0",
+            "version": "v3.4.0",
+            "description": "PHP core functions that throw exceptions instead of returning FALSE on error",
+            "abandoned": false
+        },
+        {
+            "name": "voku/portable-ascii",
+            "direct-dependency": false,
+            "homepage": "https://github.com/voku/portable-ascii",
+            "source": "https://github.com/voku/portable-ascii/tree/2.1.1",
+            "version": "2.1.1",
+            "description": "Portable ASCII library - performance optimized (ascii) string functions for php.",
+            "abandoned": false
+        },
+        {
+            "name": "webman/blade",
+            "direct-dependency": true,
+            "homepage": null,
+            "source": "https://github.com/webman-php/blade/tree/v1.5.7",
+            "version": "v1.5.7",
+            "description": "The standalone version of Laravel's Blade templating engine for use outside of Laravel.",
+            "abandoned": false
+        },
+        {
+            "name": "webmozart/assert",
+            "direct-dependency": false,
+            "homepage": null,
+            "source": "https://github.com/webmozarts/assert/tree/2.5.1",
+            "version": "2.5.1",
+            "description": "Assertions to validate method input/output with nice error messages.",
+            "abandoned": false
+        }
+    ]
+}

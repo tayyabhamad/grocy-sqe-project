@@ -1,0 +1,30 @@
+
+Running 3 tests using 1 worker
+
+  ok 1 [zap-workflows] › security\zap-workflows.spec.ts:38:1 › ZAP-W0 anonymous: login page and a rejected login (14.9s)
+  x  2 [zap-workflows] › security\zap-workflows.spec.ts:47:1 › ZAP-W1/W2 manager: purchase and consume through the UI, view journal, logout (1.0m)
+  -  3 [zap-workflows] › security\zap-workflows.spec.ts:56:1 › ZAP-W1/W2 clerk: purchase allowed, consume rejected, view journal, logout
+
+
+  1) [zap-workflows] › security\zap-workflows.spec.ts:47:1 › ZAP-W1/W2 manager: purchase and consume through the UI, view journal, logout 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: page.waitForResponse: Test timeout of 60000ms exceeded.
+
+      14 |   await page.locator('#display_amount').press('Tab');
+      15 |   const [post] = await Promise.all([
+    > 16 |     page.waitForResponse((r) => r.url().includes(`/api/stock/products/${id}/add`) && r.request().method() === 'POST'),
+         |          ^
+      17 |     page.locator('#save-purchase-button').click(),
+      18 |   ]);
+      19 |   await page.locator('#toast-container .toast').first().waitFor({ state: 'visible' });
+        at purchaseViaUi (E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\tests\team\security\zap-workflows.spec.ts:16:10)
+        at E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\tests\team\security\zap-workflows.spec.ts:49:10
+
+    Error Context: security\.test-results\zap-workflows-ZAP-W1-W2-ma-42da7--the-UI-view-journal-logout-zap-workflows\error-context.md
+
+  1 failed
+    [zap-workflows] › security\zap-workflows.spec.ts:47:1 › ZAP-W1/W2 manager: purchase and consume through the UI, view journal, logout 
+  1 did not run
+  1 passed (1.4m)

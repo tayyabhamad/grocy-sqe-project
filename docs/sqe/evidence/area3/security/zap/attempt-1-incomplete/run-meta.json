@@ -1,0 +1,18 @@
+{
+  "started": "2026-11-29T15:02:26",
+  "zap_version": "2.17.0",
+  "mode": "safe",
+  "target": "http://127.0.0.1:18084",
+  "proxy": "http://127.0.0.1:8090",
+  "active_scans_before": {
+    "scans": []
+  },
+  "playwright_exit_code": 1,
+  "records_to_scan_at_export": 0,
+  "messages_for_target": 293,
+  "active_scans_after": {
+    "scans": []
+  },
+  "finished": "2026-11-29T15:05:20",
+  "html_report": "zap-passive-report.html (reports add-on, traditional-html)"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "SC-03",
+  "control": "Error handling / information disclosure (A-03)",
+  "check": "Body of 403 \"Permission missing\" API response (MODE=production)",
+  "expected": "only error_message; no stack trace, file path or line",
+  "observed": "HTTP 403; error_details present=true; file=\"E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\controllers\\Users\\User.php\"; line=59; stack_trace 27 frames, first: \"#0 E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\controllers\\Api\\StockApiController.php(25\"",
+  "meetsExpectation": false,
+  "evidence": "raw body saved in controls/raw/SC-03.json",
+  "source": "app.php line 121, controllers/ExceptionController.php",
+  "defect": "D-SEC-01",
+  "recorded_at": "2026-11-29T10:53:40.064Z",
+  "base_url": "http://127.0.0.1:18084"
+}
