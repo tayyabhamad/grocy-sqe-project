@@ -1,0 +1,60 @@
+# Area 2 (owner 24P-3039): API & integration tests driven by the OpenAPI-based EP/BVA generator.
+# Runs on every pull request to main and on every push to main.
+name: API tests (Area 2)
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: area2-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ secrets.GITHUB_TOKEN }}"}}'
+  PHP_BIN: php
+
+jobs:
+  api-tests:
+    name: api-tests (pytest)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.5"
+          extensions: pdo_sqlite, sqlite3, gd, intl, mbstring, fileinfo, curl, zip
+          coverage: none
+          tools: composer:v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: composer install --no-interaction --no-progress --prefer-dist
+      - name: Install API test dependencies
+        run: |
+          python -m venv tests/team/api/.venv
+          tests/team/api/.venv/bin/python -m pip install -r tests/team/api/requirements.txt
+      - name: Start the api instance (create, seed, golden snapshot)
+        run: python -I tests/team/scripts/grocyctl.py up api 18081
+      - name: Generated test data must match the OpenAPI spec
+        run: tests/team/api/.venv/bin/python tests/team/api/generator/generate.py --check
+      - name: API & integration tests
+        env:
+          GROCY_API_BASE_URL: http://127.0.0.1:18081
+          GROCY_API_INSTANCE: api
+        run: |
+          tests/team/api/.venv/bin/python -m pytest tests/team/api -q -rA -p no:cacheprovider \
+            --junitxml=tests/team/api/test-results/junit.xml \
+            --html=tests/team/api/test-results/report.html --self-contained-html
+      - name: API coverage table
+        if: always()
+        run: tests/team/api/.venv/bin/python tests/team/api/tools/api_coverage.py --out tests/team/api/test-results/api-coverage.md
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: area2-api-results
+          path: |
+            tests/team/api/test-results/
+            instances/api.log
