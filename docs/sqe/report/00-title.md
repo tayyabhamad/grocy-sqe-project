@@ -35,7 +35,7 @@
 | Performance and recovery | k6 p95 13 ms (1 VU) and 59–320 ms (5 VUs), all within limits; recovery test exposes non-atomic writes |
 | CI | GitHub Actions gate (unit, coverage, mutation, SonarQube, E2E). Blocked PR #1; documented fix PR #2 (red before the fix, green after) |
 | Defects | 36 unique defects (2 S1, 11 S2, 15 S3, 8 S4) as GitHub Issues #3–#38; DEF-01 fixed and verified |
-| Decision | See the completion report: **release or hold**, with actual vs target for the three release criteria |
+| Decision | **HOLD (No-go).** S1 defect DEF-02 is open. RC-1 not met (100 % / 100 % coverage, but 5 open S1/S2 defects on BR-01/BR-04). RC-2 partly met (p95 320 ms ≤ 1000 ms target, 0 % failures; stock invariant under load not measured). RC-3 not met (19/20 access decisions as expected). See the completion report |
 
 ## Contents
 
