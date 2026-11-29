@@ -1,0 +1,48 @@
+PHPUnit 13.4.8 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.13
+Configuration: E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\tests\team\unit\phpunit.xml
+
+FFFFE                                                               5 / 5 (100%)
+
+Time: 00:00.451, Memory: 26.00 MB
+
+There was 1 error:
+
+1) Grocy\Tests\Unit\Tests\KnownDefectTest::substitutionMustCountSubProductStock
+Exception: Amount to be consumed cannot be > current unopened stock amount (if supplied, at the desired location)
+
+E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\services\StockService.php:420
+E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\tests\team\unit\tests\KnownDefectTest.php:93
+
+--
+
+There were 4 failures:
+
+1) Grocy\Tests\Unit\Tests\KnownDefectTest::undoPurchaseAfterPartialConsumeMustBeRefused
+stock and journal disagree after undo
+Failed asserting that 0.0 is identical to -4.0.
+
+E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\tests\team\unit\tests\KnownDefectTest.php:43
+
+2) Grocy\Tests\Unit\Tests\KnownDefectTest::consumeMoreThanSpecificEntryMustBeRejected
+Expected exception "Amount to be consumed cannot be > current unopened stock amount (if supplied, at the desired location)" was not thrown
+
+E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\tests\team\unit\src\Support\StockTestCase.php:113
+E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\tests\team\unit\tests\KnownDefectTest.php:56
+
+3) Grocy\Tests\Unit\Tests\KnownDefectTest::purchaseAtUnknownLocationWithDueDateMustBeRejected
+Expected exception "Location does not exist" was not thrown
+
+E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\tests\team\unit\src\Support\StockTestCase.php:113
+E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\tests\team\unit\tests\KnownDefectTest.php:68
+
+4) Grocy\Tests\Unit\Tests\KnownDefectTest::tareConsumeAboveCurrentGrossMustBeRejected
+Expected exception "The amount cannot be higher than the defined tare weight + current stock amount" was not thrown
+
+E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\tests\team\unit\src\Support\StockTestCase.php:113
+E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\tests\team\unit\tests\KnownDefectTest.php:78
+
+ERRORS!
+Tests: 5, Assertions: 4, Errors: 1, Failures: 4.
+exit=2

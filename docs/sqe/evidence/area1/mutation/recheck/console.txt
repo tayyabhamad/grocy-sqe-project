@@ -1,0 +1,76 @@
+
+    ____      ____          __  _
+   /  _/___  / __/__  _____/ /_(_)___  ____
+   / // __ \/ /_/ _ \/ ___/ __/ / __ \/ __ \
+ _/ // / / / __/  __/ /__/ /_/ / /_/ / / / /
+/___/_/ /_/_/  \___/\___/\__/_/\____/_/ /_/
+
+#StandWithUkraine
+
+Infection - PHP Mutation Testing Framework version 0.35.13
+
+[notice] Running Infection with 4 threads.
+
+Running initial tests with PHPUnit version 13.4.8
+
+.: killed by tests, A: killed by SA, M: escaped, U: uncovered
+E: fatal error, X: syntax error, T: timed out, S: skipped, I: ignored
+
+
+Generate mutants...
+
+Processing source code files...
+........M....
+Escaped mutants:
+================
+
+
+1) E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\services\StockService.php:1496    [M] UndoneGuardRemoval [ID] 04a51da0b72f1efcb1f033cb9e22ae0c
+
+@@ @@
+ 		// Undo all correlated bookings first, in order from newest first to the oldest
+ 		if (!$skipCorrelatedBookings && !empty($logRow->correlation_id))
+ 		{
+-			$correlatedBookings = $this->DB->stock_log()->where('undone = 0 AND correlation_id = :1', $logRow->correlation_id)->orderBy('id', 'DESC')->fetchAll();
++			$correlatedBookings = $this->DB->stock_log()->where('correlation_id = :1', $logRow->correlation_id)->orderBy('id', 'DESC')->fetchAll();
+ 			foreach ($correlatedBookings as $correlatedBooking)
+ 			{
+ 				$this->UndoBooking($correlatedBooking->id, true);
+
+
+
+13 mutations were generated:
+      12 mutants were killed by Test Framework
+       1 covered mutants were not detected
+
+Metrics:
+         Mutation Code Coverage: 100%
+         Covered Code MSI: 92%
+
+Please note that some mutants will inevitably be harmless (i.e. false positives).
+
+When dealing with escaped mutations, consider applicable techniques:
+
+Assertion Amplification, Boundary Value Analysis, Equivalence Partitioning, State Verification, Strict Assertions,
+RIPR (Reachability, Infection, Propagation, Revealability), Property-Based Testing, Parameterized Tests, Decision Table
+Testing, MC/DC, Behavioral Contracts, Independent Test Oracles, Invariants, Behavior Verification, Test Seams,
+Test Stubs, Test Spies, Effect Analysis, Metamorphic Testing, State Transition Testing, Exception Verification,
+Delta Assertions, Guard Assertions, Dependency Injection, Fake Objects, Mock Objects, Fault Injection, Extract and
+Override Call, Pinch Points, Combinatorial Testing, Differential Testing, Test Isolation, Humble Object,
+Pure Functions, Functional Core/Imperative Shell.
+
+Prefer minimal, behavior-preserving changes, meaningful behavioral assertions, and strengthening existing tests.
+
+Generated Reports:
+         - E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\build/mutation-recheck/infection.log
+         - E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\build/mutation-recheck/infection.html
+         - E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\build/mutation-recheck/summary.log
+         - E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\build/mutation-recheck/infection.json
+         - E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\build/mutation-recheck/per-mutator.md
+
+Time: 2m 18s. Memory: 0.06GB. Threads: 4
+
+real	2m19.729s
+user	0m0.030s
+sys	0m0.000s
+exit=0

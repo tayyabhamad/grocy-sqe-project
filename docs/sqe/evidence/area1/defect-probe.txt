@@ -1,0 +1,26 @@
+Grocy defect probe - 2026-11-29T09:55:36+00:00 - PHP 8.5.13 - SQLite 3.53.4
+
+D-A1-01 undo purchase after partial consume
+  before: stock=6 journal_balance=6 | journal: #1 purchase 10 undone=0 loc=2; #2 consume -4 undone=0 loc=2
+  UndoBooking(purchase #1): RETURNED NULL
+  after:  stock=0 journal_balance=-4 | journal: #1 purchase 10 undone=1 loc=2; #2 consume -4 undone=0 loc=2
+
+D-A1-02 consume 5 from a specific stock entry holding 2 (total stock 10)
+  before: stock=10 journal_balance=10 | journal: #1 purchase 2 undone=0 loc=2; #2 purchase 8 undone=0 loc=2
+  ConsumeProduct(amount 5, stock_entry 6b0bf6984550d): RETURNED '6b0bf6984e1e2'
+  after:  stock=8 journal_balance=8 | journal: #1 purchase 2 undone=0 loc=2; #2 purchase 8 undone=0 loc=2; #3 consume -2 undone=0 loc=2
+
+D-A1-03 purchase with due date at non-existent location 999999
+  AddProduct(location 999999, due 2030-01-01): RETURNED '6b0bf6985f79f'
+  after:  stock=1 journal_balance=1 | journal: #1 purchase 1 undone=0 loc=999999
+  same without due date: EXCEPTION "Location does not exist"
+
+D-A1-04 tare product (tare 200, net 1000 => gross 1200), consume with gross 1300
+  before: stock=1000 journal_balance=1000 | journal: #1 purchase 1000 undone=0 loc=2
+  ConsumeProduct(amount 1300): RETURNED '6b0bf69873821'
+  after:  stock=900 journal_balance=900 | journal: #1 purchase 1000 undone=0 loc=2; #2 consume -100 undone=0 loc=2
+
+D-A1-05 parent (no own stock) with sub product holding 5; consume 2 of the parent with substitution
+  aggregated stock of parent (GetProductDetails stock_amount_aggregated): 5
+  ConsumeProduct(parent, 2, allowSubproductSubstitution=true): EXCEPTION "Amount to be consumed cannot be > current unopened stock amount (if supplied, at the desired location)"
+  child after: stock=5 journal_balance=5 | journal: #1 purchase 5 undone=0 loc=2

@@ -1,0 +1,11 @@
+Method                     Lines   Line %   min  Branch %   min   CCN  Result
+-----------------------------------------------------------------------------
+AddProduct               90/90    100.00%   100    86.44%    86    29  PASS (excl. 20 lines)
+ConsumeProduct           84/84    100.00%   100   100.00%   100    24  PASS
+UndoBooking             112/112   100.00%   100   100.00%   100    22  PASS
+UndoTransaction           5/5     100.00%   100   100.00%   100     3  PASS
+ProductExists             2/2     100.00%   100   100.00%   100     1  PASS
+LocationExists            2/2     100.00%   100   100.00%   100     1  PASS
+-----------------------------------------------------------------------------
+RESULT: PASS
+exit=0

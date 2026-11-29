@@ -1,0 +1,148 @@
+PHPUnit 13.4.8 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.13
+Configuration: E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\tests\team\unit\phpunit.xml
+
+...............................................................  63 / 118 ( 53%)
+.......................................................         118 / 118 (100%)
+
+Time: 00:12.172, Memory: 26.00 MB
+
+Consume (Grocy\Tests\Unit\Tests\Consume)
+ ✔ UT-FR05-01: worked example - purchase 10, consume 4 => stock 6 and a consume booking of -4
+ ✔ UT-FR05-02: first due first out - the entry due first is used up, then the next one is split
+ ✔ UT-FR05-03: consume smaller than the first entry splits it and leaves later entries untouched (loop break)
+ ✔ UT-FR05-04: ConsumeProduct accepts transaction type inventory-correction (EP valid class)
+ ✔ UT-FR05-05: ConsumeProduct with transaction type "purchase" is rejected, stock unchanged (EP invalid type)
+ ✔ UT-FR05-06: consume of a non-existent product is rejected (EP invalid: unknown id)
+ ✔ UT-FR05-07: consume of an inactive product is rejected, stock unchanged (EP invalid: inactive)
+ ✔ UT-FR05-08: a caller-supplied transaction id is used for the consume booking
+ ✔ UT-FR05-09: with "auto add below min. stock" enabled, consuming below min stock adds the product to shopping list 1
+ ✔ UT-FR05-10: without the auto-add setting nothing is put on the shopping list
+ ✔ UT-FR05-11: opened entries are consumed before unopened ones (opened first rule)
+ ✔ UT-FR06-01: worked example - stock 6, consume 7 is rejected and stock stays 6
+ ✔ UT-FR06-02: consume of a product with no stock at all is rejected (EP invalid: empty stock)
+ ✔ UT-BR01-05: BVA lower limit just above - consume 0.0001 of 10 is accepted
+ ✔ UT-BR01-06: BVA lower limit at - consume 0 is rejected, stock unchanged
+ ✔ UT-BR01-07: BVA lower limit just below - consume -0.0001 is rejected, stock unchanged
+ ✔ UT-BR01-08: BVA upper limit just below - consume 9.9999 of 10 is accepted
+ ✔ UT-BR01-09: BVA upper limit at - consume exactly the stock (10 of 10) is accepted, entry deleted
+ ✔ UT-BR01-10: BVA upper limit just above - consume 10.0001 of 10 is rejected, stock unchanged
+ ✔ UT-BR01-11: BVA location limit just below - consume 3.9999 at a location holding 4 is accepted
+ ✔ UT-BR01-12: BVA location limit at - consume 4 at a location holding 4 is accepted
+ ✔ UT-BR01-13: BVA location limit just above - consume 4.0001 at a location holding 4 is rejected although total stock is 10
+ ✔ UT-FR08-01: consume at a non-existent location is rejected (EP invalid location)
+ ✔ UT-FR08-02: consume of one specific stock entry uses that entry, not the FIFO one
+ ✔ UT-FR07-01: a spoiled consume stores spoiled = 1 on the booking
+
+Due Date Rule (Grocy\Tests\Unit\Tests\DueDateRule)
+ ✔ BR-02 decision table: UT-BR02-01 R1 date given at freezer
+ ✔ BR-02 decision table: UT-BR02-02 R2 freezer, freezing days -1 (BVA at -1)
+ ✔ BR-02 decision table: UT-BR02-03 R3 freezer, freezing days 30
+ ✔ BR-02 decision table: UT-BR02-04 R4 freezer, freezing days -2 (BVA just below -1)
+ ✔ BR-02 decision table: UT-BR02-05 R5 non-freezer location
+ ✔ BR-02 decision table: UT-BR02-06 R6 no location
+ ✔ BR-02 decision table: UT-BR02-08 R8 best-before -1 (BVA at -1)
+ ✔ BR-02 decision table: UT-BR02-09 R9 best-before 1 (BVA just above 0)
+ ✔ BR-02 decision table: UT-BR02-10 R10 best-before 0 (BVA at 0)
+ ✔ BR-02 decision table: UT-BR02-11 freezer, freezing days 0 (BVA just above -1)
+ ✔ BR-02 decision table: UT-BR02-12 best-before -2 (BVA just below -1)
+ ✔ BR-02 decision table: UT-BR02-13 freezer, freezing -2, best-before -1
+
+Freezing Feature Flag Off (Grocy\Tests\Unit\Tests\FreezingFeatureFlagOff)
+ ✔ UT-BR02-07 R7: freezing feature disabled - purchase into a freezer uses best-before days (today + 7), not freezing days
+
+Mutation Killer (Grocy\Tests\Unit\Tests\MutationKiller)
+ ✔ UT-MK-01 (kills L116 Throw_): purchase of an unknown product with amount 0 reports the product error first
+ ✔ UT-MK-02 (kills L369 Throw_): consume of an unknown product with amount 0 reports the product error first
+ ✔ UT-MK-03 (kills L198 Increment/DecrementInteger): label-per-unit purchase writes one booking of exactly 1 per unit; journal = stock
+ ✔ UT-MK-04 (kills L365 FalseValue consumeExactAmount): a tare consume with the default arguments treats the amount as gross
+ ✔ UT-MK-05 (kills L365 FalseValue allowSubproductSubstitution): by default a sub product is never consumed instead of the parent
+ ✔ UT-MK-06 (kills L473 LogicalAnd): a conversion factor of a sub product is not applied to the following parent entries
+ ✔ UT-MK-07 (kills L1556 DecrementInteger): undoing a whole-entry transfer leaves no (zero-amount) stock row at the target
+ ✔ UT-MK-11 (kills custom LocationFilterRemoval at L1577): undoing a transfer puts the amount back at the SOURCE location, not at another row of the same stock entry
+ ✔ UT-MK-08 (kills L1609 IncrementInteger): undo of one "opened" booking re-closes only one of two identical stock rows
+ ✔ UT-MK-09 (kills L1617 MethodCallRemoval/ArrayItemRemoval, L1618 DecrementInteger): an undone "opened" booking is in state UNDONE
+ ✔ UT-MK-10 (kills L1659 MethodCallRemoval/ArrayItemRemoval, L1660 DecrementInteger): both bookings of an undone stock edit are UNDONE
+
+Purchase (Grocy\Tests\Unit\Tests\Purchase)
+ ✔ UT-FR01-01: purchase of 10 creates one stock entry and one purchase booking; stock 0 -> 10 (worked example)
+ ✔ UT-FR01-02: a caller-supplied transaction id is kept and returned
+ ✔ UT-FR01-03..05: AddProduct accepts transaction type purchase (EP valid class)
+ ✔ UT-FR01-03..05: AddProduct accepts transaction type inventory-correction (EP valid class)
+ ✔ UT-FR01-03..05: AddProduct accepts transaction type self-production (EP valid class)
+ ✔ UT-FR01-06: stock label type 2 (label per unit) creates one stock entry of 1 per unit
+ ✔ UT-FR01-07: stock label type 1 (single label) with label printer disabled creates one entry
+ ✔ UT-FR01-08: note and shopping location are stored on booking and stock entry
+ ✔ UT-FR03-01: purchase of a non-existent product is rejected (EP invalid: unknown id)
+ ✔ UT-FR03-02: purchase of an inactive product is rejected, no stock change (EP invalid: inactive)
+ ✔ UT-FR03-03: AddProduct with transaction type "consume" is rejected (EP invalid type)
+ ✔ UT-FR03-04: purchase without due date at a non-existent location is rejected
+ ✔ UT-FR03-05: purchase without due date at an inactive location is rejected
+ ✔ UT-BR01-01: BVA just above the limit - purchase amount 0.0001 is accepted
+ ✔ UT-BR01-02: BVA at the limit - purchase amount 0 is rejected, stock unchanged
+ ✔ UT-BR01-03: BVA just below the limit - purchase amount -0.0001 is rejected, stock unchanged
+ ✔ UT-BR01-04: EP invalid class (amount < 0) - purchase amount -5 is rejected
+ ✔ UT-FR01-09: two identical purchases are compacted into one stock entry of 2 (CompactStockEntries)
+
+Sub Product Substitution (Grocy\Tests\Unit\Tests\SubProductSubstitution)
+ ✔ UT-FR05-12: sub product in another unit (1 Piece = 2 Pack) is used first (due earlier) and the rest comes from the parent
+ ✔ UT-FR05-13: sub product in another unit WITHOUT a conversion is consumed 1:1
+ ✔ UT-FR05-14: substitution allowed but the next entry is the parent itself - no conversion applied
+ ✔ UT-FR05-15: substitution allowed, the parent entry is due first and taken whole (no conversion), the rest comes from the sub product
+
+Tare Weight Rule (Grocy\Tests\Unit\Tests\TareWeightRule)
+ ✔ UT-BR03-01 DT-P1 (T=0, X=0): non-tare product, amount posted as entered
+ ✔ UT-BR03-02 DT-P2 (T=0, X=1): addExactAmount has no effect without tare handling
+ ✔ UT-BR03-03: first tare purchase on empty stock - gross 1200 with tare 200 posts 1000
+ ✔ UT-BR03-04 DT-P3 (T=1, X=0, G=false): gross 1500 => posted 1500 - 1000 - 200 = 300
+ ✔ UT-BR03-05 DT-P4 (T=1, X=0, G=true): gross 1100 <= 1200 is rejected, stock unchanged
+ ✔ UT-BR03-06 DT-P5 (T=1, X=1, G=false): exact amount 50 is posted as 50
+ ✔ UT-BR03-07 BVA tare+stock just below: gross 1199.9999 is rejected
+ ✔ UT-BR03-08 BVA tare+stock at: gross 1200 (= tare + stock) is rejected
+ ✔ UT-BR03-09 BVA tare+stock just above: gross 1200.0001 is accepted and posts 0.0001
+ ✔ UT-BR03-10 DT-C1 (T=0, Y=0): non-tare consume posts the entered amount
+ ✔ UT-BR03-11 DT-C2 (T=0, Y=1): consumeExactAmount has no effect without tare handling
+ ✔ UT-BR03-12 DT-C3 (T=1, Y=0, L=false): new gross 1100 => consumes |1100 - 1000 - 200| = 100
+ ✔ UT-BR03-13 DT-C4 (T=1, Y=0, L=true): gross 150 < tare 200 is rejected, stock unchanged
+ ✔ UT-BR03-14 BVA tare just below: gross 199.9999 is rejected
+ ✔ UT-BR03-15 BVA tare at: gross 200 (empty container) consumes the whole stock of 1000
+ ✔ UT-BR03-16 BVA tare just above: gross 200.0001 consumes 999.9999
+ ✔ UT-BR03-17 DT-C5 (T=1, Y=1, L=false): exact consume of 100 posts 100
+ ✔ UT-BR03-18 DT-C6 (T=1, Y=1, L=true): exact consume of 1000.0001 (> stock) is rejected with the tare message
+ ✔ UT-BR03-19 BVA exact consume at stock: exact 1000 empties the jar
+ ✔ UT-BR03-20: unchanged gross weight (1200) posts 0 - no consume booking, stock unchanged
+ ✔ UT-BR03-21 EP invalid: tare purchase amount 0 is rejected by the BR-01 guard before tare handling
+ ✔ UT-BR03-22 DT-P4 / MC/DC pair for addExactAmount: gross 50 WITHOUT the exact flag is rejected (same input as UT-BR03-06)
+ ✔ UT-BR03-23 DT-C4 / MC/DC pair for consumeExactAmount: gross 100 WITHOUT the exact flag is rejected (same input as UT-BR03-17)
+
+Undo Other Booking Types (Grocy\Tests\Unit\Tests\UndoOtherBookingTypes)
+ ✔ UT-BR04-17: undo of a whole-entry transfer (via transfer_to, correlated) moves the entry back
+ ✔ UT-BR04-18: undo of the 2nd partial transfer to the same location reduces the target entry (amount stays > 0)
+ ✔ UT-BR04-19: undo of a transfer whose target entry was consumed meanwhile is rejected
+ ✔ UT-BR04-20: undo of "product opened" clears the open flag
+ ✔ UT-BR04-21: undo of a stock edit (unopened entry) restores the old amount, date and location
+ ✔ UT-BR04-22: undo of a stock edit of an opened entry restores it as opened
+ ✔ UT-BR04-23: undo of a stock edit whose stock entry no longer exists is rejected
+
+Undo State (Grocy\Tests\Unit\Tests\UndoState)
+ ✔ UT-BR04-01 ST-1 ACTIVE --undo--> UNDONE: undo of a purchase removes its stock entry (stock 10 -> 0)
+ ✔ UT-BR04-02 ST-2 ACTIVE --undo--> UNDONE: undo of a consume puts the amount back (6 -> 10) with the original stock_id
+ ✔ UT-BR04-03 ST-3 UNDONE --undo--> rejected: a purchase cannot be undone twice, stock unchanged
+ ✔ UT-BR04-04 ST-4 UNDONE --undo--> rejected: a consume cannot be undone twice (stock not doubled)
+ ✔ UT-BR04-05 ST-5 non-existent booking --undo--> rejected
+ ✔ UT-BR04-06 ST-6 ACTIVE --transfer--> BLOCKED --undo--> rejected: purchase with a later transfer cannot be undone
+ ✔ UT-BR04-07 ST-7 BLOCKED --undo dependent--> ACTIVE --undo--> UNDONE: after undoing the transfer the purchase can be undone
+ ✔ UT-BR04-08 ST-8 ACTIVE self-production --undo--> rejected ("cannot be undone"), booking stays ACTIVE
+ ✔ UT-BR04-09 ST-1 for inventory-correction (+): ACTIVE --undo--> UNDONE removes the added entry
+ ✔ UT-BR04-10 ST-2 for inventory-correction (-): ACTIVE --undo--> UNDONE puts the removed amount back
+ ✔ UT-BR04-11: undo of a consume of an opened entry restores it as opened (open = 1, opened_date kept)
+ ✔ UT-BR04-12: inventory-correction booking with amount 0 (legacy / corrupt row) cannot be undone
+ ✔ UT-BR04-13: undo of a whole consume transaction that spanned two stock entries restores both
+ ✔ UT-BR04-14: undo of an already undone transaction is rejected (UNDONE --undo--> rejected)
+ ✔ UT-BR04-15: undo of an unknown transaction is rejected
+ ✔ UT-BR04-16: UndoTransaction of a whole transfer undoes both transfer bookings via the skip-correlated path (skip = true)
+ ✔ UT-BR04-24 T5: UndoTransaction of a purchase whose entry was transferred later is rejected (BLOCKED, skip-correlated path)
+
+OK (118 tests, 326 assertions)
+exit=0

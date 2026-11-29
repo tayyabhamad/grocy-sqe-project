@@ -1,0 +1,14 @@
+
+
+Code Coverage Report:         
+  2026-11-29 10:26:00         
+                              
+ Summary:                     
+  Classes:    0.00% (0/1)     
+  Methods:   24.32% (9/37)    
+  Paths:      0.25% (45/18000)
+  Branches:  50.89% (257/505) 
+  Lines:     61.70% (614/995) 
+
+Grocy\Services\StockService
+  Methods:  24.32% ( 9/37)   Paths:   0.25% ( 45/18000)   Branches:  50.89% (257/505)   Lines:  61.70% (614/995)

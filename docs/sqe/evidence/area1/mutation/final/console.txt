@@ -1,0 +1,200 @@
+
+    ____      ____          __  _
+   /  _/___  / __/__  _____/ /_(_)___  ____
+   / // __ \/ /_/ _ \/ ___/ __/ / __ \/ __ \
+ _/ // / / / __/  __/ /__/ /_/ / /_/ / / / /
+/___/_/ /_/_/  \___/\___/\__/_/\____/_/ /_/
+
+#StandWithUkraine
+
+Infection - PHP Mutation Testing Framework version 0.35.13
+
+[notice] Running Infection with 8 threads.
+
+Running initial tests with PHPUnit version 13.4.8
+
+.: killed by tests, A: killed by SA, M: escaped, U: uncovered
+E: fatal error, X: syntax error, T: timed out, S: skipped, I: ignored
+
+
+Generate mutants...
+
+Processing source code files...
+........................................M.....M..M   (   50)
+M...........................................M....M   (  100)
+...............................M..................   (  150)
+........................M.......................M.   (  200)
+..................................................   (  250)
+...................M..............................   (  300)
+................TT......................
+Escaped mutants:
+================
+
+
+1) E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\services\StockService.php:112    [M] IncrementInteger [ID] 9b5bae9308f17820aa74d04182ac6b45
+
+@@ @@
+ 		}
+ 	}
+ 
+-	public function AddProduct(int $productId, float $amount, $bestBeforeDate, $transactionType, $purchasedDate, $price, $locationId = null, $shoppingLocationId = null, &$transactionId = null, $stockLabelType = 0, $addExactAmount = false, $note = null)
++	public function AddProduct(int $productId, float $amount, $bestBeforeDate, $transactionType, $purchasedDate, $price, $locationId = null, $shoppingLocationId = null, &$transactionId = null, $stockLabelType = 1, $addExactAmount = false, $note = null)
+ 	{
+ 		if (!$this->ProductExists($productId))
+ 		{
+
+
+2) E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\services\StockService.php:112    [M] DecrementInteger [ID] 29b6b0c8285dba0560a9885bbeda9f6b
+
+@@ @@
+ 		}
+ 	}
+ 
+-	public function AddProduct(int $productId, float $amount, $bestBeforeDate, $transactionType, $purchasedDate, $price, $locationId = null, $shoppingLocationId = null, &$transactionId = null, $stockLabelType = 0, $addExactAmount = false, $note = null)
++	public function AddProduct(int $productId, float $amount, $bestBeforeDate, $transactionType, $purchasedDate, $price, $locationId = null, $shoppingLocationId = null, &$transactionId = null, $stockLabelType = -1, $addExactAmount = false, $note = null)
+ 	{
+ 		if (!$this->ProductExists($productId))
+ 		{
+
+
+3) E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\services\StockService.php:165    [M] ConcatOperandRemoval [ID] b8c6ca7a4f55e280de293e606a040852
+
+@@ @@
+ 				}
+ 				else
+ 				{
+-					$bestBeforeDate = date('Y-m-d', strtotime('+' . $productDetails->product->default_best_before_days_after_freezing . ' days'));
++					$bestBeforeDate = date('Y-m-d', strtotime($productDetails->product->default_best_before_days_after_freezing . ' days'));
+ 				}
+ 			}
+ 			elseif ($productDetails->product->default_best_before_days == -1)
+
+
+4) E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\services\StockService.php:172    [M] GreaterThan [ID] cd2da20ce5076c9f8d8a7d5322d6acf5
+
+@@ @@
+ 			{
+ 				$bestBeforeDate = date('2999-12-31');
+ 			}
+-			elseif ($productDetails->product->default_best_before_days > 0)
++			elseif ($productDetails->product->default_best_before_days >= 0)
+ 			{
+ 				$bestBeforeDate = date('Y-m-d', strtotime(date('Y-m-d') . ' + ' . $productDetails->product->default_best_before_days . ' days'));
+ 			}
+
+
+5) E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\services\StockService.php:174    [M] ConcatOperandRemoval [ID] 9ae85ce01fc4b3456d4154d9d3997dc8
+
+@@ @@
+ 			}
+ 			elseif ($productDetails->product->default_best_before_days > 0)
+ 			{
+-				$bestBeforeDate = date('Y-m-d', strtotime(date('Y-m-d') . ' + ' . $productDetails->product->default_best_before_days . ' days'));
++				$bestBeforeDate = date('Y-m-d', strtotime(' + ' . $productDetails->product->default_best_before_days . ' days'));
+ 			}
+ 			else
+ 			{
+
+
+6) E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\services\StockService.php:174    [M] ConcatOperandRemoval [ID] 660e6092f15457b07f31292042fa12c4
+
+@@ @@
+ 			}
+ 			elseif ($productDetails->product->default_best_before_days > 0)
+ 			{
+-				$bestBeforeDate = date('Y-m-d', strtotime(date('Y-m-d') . ' + ' . $productDetails->product->default_best_before_days . ' days'));
++				$bestBeforeDate = date('Y-m-d', strtotime(date('Y-m-d') . $productDetails->product->default_best_before_days . ' days'));
+ 			}
+ 			else
+ 			{
+
+
+7) E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\services\StockService.php:432    [M] Break_ [ID] ef5ba652a1a716a6c2f39d7ba37d1c01
+
+@@ @@
+ 			{
+ 				if ($amount == 0)
+ 				{
+-					break;
++					continue;
+ 				}
+ 
+ 				if ($allowSubproductSubstitution && $stockEntry->product_id != $productId)
+
+
+8) E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\services\StockService.php:435    [M] LogicalAnd [ID] ff99ad5056bb8561ac953c6cf9e37644
+
+@@ @@
+ 					break;
+ 				}
+ 
+-				if ($allowSubproductSubstitution && $stockEntry->product_id != $productId)
++				if ($allowSubproductSubstitution || $stockEntry->product_id != $productId)
+ 				{
+ 					// A sub product will be used -> use QU conversions
+ 					$subProduct = $this->DB->products($stockEntry->product_id);
+
+
+9) E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\services\StockService.php:1496    [M] UndoneGuardRemoval [ID] 04a51da0b72f1efcb1f033cb9e22ae0c
+
+@@ @@
+ 		// Undo all correlated bookings first, in order from newest first to the oldest
+ 		if (!$skipCorrelatedBookings && !empty($logRow->correlation_id))
+ 		{
+-			$correlatedBookings = $this->DB->stock_log()->where('undone = 0 AND correlation_id = :1', $logRow->correlation_id)->orderBy('id', 'DESC')->fetchAll();
++			$correlatedBookings = $this->DB->stock_log()->where('correlation_id = :1', $logRow->correlation_id)->orderBy('id', 'DESC')->fetchAll();
+ 			foreach ($correlatedBookings as $correlatedBooking)
+ 			{
+ 				$this->UndoBooking($correlatedBooking->id, true);
+
+
+10) E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\services\StockService.php:1577    [M] LocationFilterRemoval [ID] 59f33fd2f634cf36d319fd99c0da2f38
+
+@@ @@
+ 		elseif ($logRow->transaction_type === self::TRANSACTION_TYPE_TRANSFER_FROM)
+ 		{
+ 			// Add corresponding amount back to stock
+-			$stockRow = $this->DB->stock()->where('stock_id = :1 AND location_id = :2', $logRow->stock_id, $logRow->location_id)->fetch();
++			$stockRow = $this->DB->stock()->where('stock_id = :1 AND (location_id = :2 OR 1 = 1)', $logRow->stock_id, $logRow->location_id)->fetch();
+ 			if ($stockRow === null)
+ 			{
+ 				$stockRow = $this->DB->stock()->createRow([
+
+
+
+340 mutations were generated:
+     328 mutants were killed by Test Framework
+      10 covered mutants were not detected
+       2 time outs were encountered
+
+Metrics:
+         Mutation Code Coverage: 100%
+         Covered Code MSI: 97%
+
+Please note that some mutants will inevitably be harmless (i.e. false positives).
+
+When dealing with escaped mutations, consider applicable techniques:
+
+Assertion Amplification, Boundary Value Analysis, Equivalence Partitioning, State Verification, Strict Assertions,
+RIPR (Reachability, Infection, Propagation, Revealability), Property-Based Testing, Parameterized Tests, Decision Table
+Testing, MC/DC, Behavioral Contracts, Independent Test Oracles, Invariants, Behavior Verification, Test Seams,
+Test Stubs, Test Spies, Effect Analysis, Metamorphic Testing, State Transition Testing, Exception Verification,
+Delta Assertions, Guard Assertions, Dependency Injection, Fake Objects, Mock Objects, Fault Injection, Extract and
+Override Call, Pinch Points, Combinatorial Testing, Differential Testing, Test Isolation, Humble Object,
+Pure Functions, Functional Core/Imperative Shell.
+
+Prefer minimal, behavior-preserving changes, meaningful behavioral assertions, and strengthening existing tests.
+
+Generated Reports:
+         - E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\tests\team\mutation/../../../build/mutation/infection.log
+         - E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\tests\team\mutation/../../../build/mutation/infection.html
+         - E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\tests\team\mutation/../../../build/mutation/summary.log
+         - E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\tests\team\mutation/../../../build/mutation/infection.json
+         - E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\tests\team\mutation/../../../build/mutation/per-mutator.md
+
+Time: 5m 47s. Memory: 0.18GB. Threads: 8
+
+real	5m48.661s
+user	0m0.000s
+sys	0m0.015s
+exit=0

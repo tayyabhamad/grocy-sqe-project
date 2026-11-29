@@ -1,0 +1,24 @@
+PHPUnit 13.4.8 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.13 with Xdebug 3.5.3
+Configuration: E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\tests\team\unit\phpunit.xml
+
+...............................................................  63 / 118 ( 53%)
+.......................................................         118 / 118 (100%)
+
+Time: 01:47.372, Memory: 502.00 MB
+
+OK (118 tests, 326 assertions)
+
+Generating code coverage report in PHP format ... done [00:00.106]
+
+Generating code coverage report in Clover XML format ... done [00:00.050]
+
+Generating code coverage report in Cobertura XML format ... done [00:00.040]
+
+Generating code coverage report in HTML format ... done [00:17.027]
+
+real	2m5.995s
+user	0m0.000s
+sys	0m0.031s
+exit=0

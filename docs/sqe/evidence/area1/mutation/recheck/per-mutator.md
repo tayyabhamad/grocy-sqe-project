@@ -1,0 +1,8 @@
+# Effects per Mutator
+
+| Mutator                       | Mutations | Killed by Test Framework | Test Timings min/avg/max | Killed by Static Analysis | Static Analysis Timings min/avg/max | Escaped | Errors | Syntax Errors | Timed Out (Limit: 60 secs) | Skipped | Ignored | MSI (%s) | Covered MSI (%s) |
+| ----------------------------- | --------- | ------------------------ | ------------------------ | ------------------------- | ----------------------------------- | ------- | ------ | ------------- | -------------------------- | ------- | ------- | -------- | ---------------- |
+| DependentBookingFilterRemoval |         1 |                        1 |  1.05 / 1.05 / 1.05 secs |                         0 |             0.00 / 0.00 / 0.00 secs |       0 |      0 |             0 |                          0 |       0 |       0 |   100.00 |           100.00 |
+| LocationFilterRemoval         |         3 |                        3 |  1.04 / 1.17 / 1.37 secs |                         0 |             0.00 / 0.00 / 0.00 secs |       0 |      0 |             0 |                          0 |       0 |       0 |   100.00 |           100.00 |
+| TareWeightTermRemoval         |         5 |                        5 |  0.77 / 1.10 / 1.53 secs |                         0 |             0.00 / 0.00 / 0.00 secs |       0 |      0 |             0 |                          0 |       0 |       0 |   100.00 |           100.00 |
+| UndoneGuardRemoval            |         4 |                        3 |  0.78 / 1.43 / 2.48 secs |                         0 |             0.00 / 0.00 / 0.00 secs |       1 |      0 |             0 |                          0 |       0 |       0 |    75.00 |            75.00 |
