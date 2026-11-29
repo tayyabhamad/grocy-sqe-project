@@ -38,6 +38,23 @@
 			"helpers/extensions.php"
 		]
 	},
+	"autoload-dev": {
+		"psr-4": {
+			"Grocy\\Tests\\Unit\\": "tests/team/unit/src/",
+			"Grocy\\Tests\\Mutation\\": "tests/team/mutation/src/"
+		}
+	},
+	"scripts": {
+		"test:unit": "@php packages/bin/phpunit -c tests/team/unit/phpunit.xml --no-coverage",
+		"test:unit-coverage": [
+			"@putenv XDEBUG_MODE=coverage",
+			"@php packages/bin/phpunit -c tests/team/unit/phpunit.xml"
+		],
+		"test:mutation": [
+			"@putenv XDEBUG_MODE=coverage",
+			"@php packages/bin/infection -c tests/team/mutation/infection.json5 --threads=4 --show-mutations=0"
+		]
+	},
 	"config": {
 		"vendor-dir": "packages",
 		"platform-check": false,

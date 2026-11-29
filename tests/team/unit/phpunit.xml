@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Area 1 - white-box unit suite for the Stock business logic (W1 Purchase / W2 Consume / Undo).
+  Run from the repository root:
+    XDEBUG_MODE=coverage packages/bin/phpunit -c tests/team/unit/phpunit.xml
+  Reports go to build/coverage/ (read by CI, check_coverage.py and SonarQube).
+  Tests in group "known-defect" document real defects (they FAIL on purpose) and are excluded
+  by default; run them with the option: group known-defect (see docs/sqe/area1/unit-tests.md)
+-->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="../../../packages/phpunit/phpunit/phpunit.xsd"
+         bootstrap="bootstrap.php"
+         cacheDirectory="../../../build/phpunit-cache"
+         executionOrder="default"
+         colors="true"
+         displayDetailsOnTestsThatTriggerWarnings="true"
+         displayDetailsOnTestsThatTriggerErrors="true"
+         failOnRisky="true"
+         failOnWarning="true"
+         beStrictAboutOutputDuringTests="true">
+    <testsuites>
+        <testsuite name="area1-stock-business-logic">
+            <directory suffix="Test.php">tests</directory>
+        </testsuite>
+    </testsuites>
+
+    <groups>
+        <exclude>
+            <group>known-defect</group>
+        </exclude>
+    </groups>
+
+    <source>
+        <include>
+            <file>../../../services/StockService.php</file>
+        </include>
+    </source>
+
+    <coverage pathCoverage="true" includeUncoveredFiles="true">
+        <report>
+            <clover outputFile="../../../build/coverage/clover.xml"/>
+            <cobertura outputFile="../../../build/coverage/cobertura.xml"/>
+            <html outputDirectory="../../../build/coverage/html"/>
+            <php outputFile="../../../build/coverage/coverage.cov"/>
+            <text outputFile="../../../build/coverage/coverage.txt" showOnlySummary="false"/>
+        </report>
+    </coverage>
+
+    <logging>
+        <junit outputFile="../../../build/coverage/junit.xml"/>
+    </logging>
+</phpunit>
