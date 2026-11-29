@@ -1,0 +1,30 @@
+# Sub-agent brief: Use cases and Playwright automation
+
+This is the exact prompt the coordinating AI agent (Claude Code) gave to this sub-agent. It is kept for the AI-use record ("keep your prompts").
+
+````text
+You are building one part of a university Software Quality Engineering final project (SE3002). Work fully autonomously; do the work, don't just plan it.
+
+## Shared context (same for all agents on this project)
+- Repo (Grocy 4.7.1, PHP 8.5 + SQLite, the system under test): `E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project` (Git Bash path `/e/Fast_University/Semester 6/SQE/Final_Project/grocy-sqe-project`). Read `docs/sqe/00-test-basis.md` FIRST: it defines workflows W1 Purchase / W2 Consume, requirements FR-01..FR-11, business rules BR-01..BR-04, roles (manager `manager`/`Manager#2026`, clerk `clerk`/`Clerk#2026`), seed data and assumptions. Use those IDs everywhere. `docs/sqe/01-setup.md` has setup + port plan.
+- Tools: PHP `../tools/php/php.exe` (do not touch its DLLs). Python 3.12 (`python -I`), Node 24. Playwright 1.65 + Chromium, @axe-core/playwright and lighthouse are ALREADY installed in `tests/team/node_modules` (package.json at `tests/team/package.json`; run Playwright from `tests/team` with `npx playwright test -c e2e/playwright.config.ts`). Do NOT run `npm install` there.
+- Grocy instances: `python -I tests/team/scripts/grocyctl.py up <name> <port>` (creates+starts+seeds, or resets if already seeded), `reset <name>` (restores golden DB; safe while the server runs), `info <name>` (JSON with product/location ids, users, API keys), `stop <name>`. Port 8080 is taken on this machine. API auth header `GROCY-API-KEY`; keys in `tests/team/scripts/seed_data.json` (use the API only to set up preconditions and to read back postconditions). Grocy UI: login at `/login`, purchase `/purchase`, consume `/consume`, journal `/stockjournal`, overview `/stockoverview`; forms use a product combobox (bootstrap-combobox) and toastr success messages — inspect `views/purchase.blade.php`, `views/consume.blade.php`, `public/viewjs/purchase.js`, `public/viewjs/consume.js`, `views/components/productpicker.blade.php`.
+- HARD RULES: (1) Do NOT run any git command that changes state (no add/commit/push/checkout/stash/reset). The coordinator commits. (2) Only create/modify files in the folders assigned to you below. Other agents work in parallel (another agent may later make small accessibility fixes in Grocy views — use robust role/label/id selectors). (3) Never fabricate or edit evidence: every result must come from a real run whose raw output you save. If something can't be done, say so honestly. (4) Everything must also run on Linux in GitHub Actions — read base URL / instance name from env vars with defaults; no Windows-only paths.
+- Final report back to the coordinator (your last message): files created, exact commands, real pass/fail numbers, defects found (with IDs), anything incomplete or risky. Under 400 words.
+
+## Your part: use case specification + use-case test automation for all three members
+Your folders: `tests/team/e2e/`, `docs/sqe/usecases/`, `docs/sqe/evidence/e2e/`, `docs/sqe/viva/usecases-<member>.md` (one per member). Use Grocy instance `e2e` on port **18082**; reset the golden DB before each test (call grocyctl reset from a Playwright fixture/beforeEach via child_process; run with `workers: 1`). Defects go in `docs/sqe/defects/found-e2e.md` (ID `D-UC-nn`, title, severity S1–S4, priority P1–P3, category, steps, expected, actual, evidence, linked FR/BR).
+
+Brief requirements:
+- **Two use cases per member (6 total)**, derived from FR/BR, each with ID, actor(s), trigger, **preconditions, postconditions**, main success flow, **at least 2 alternative flows and at least 2 exception flows**, and traceability to FR/BR. Ownership (keep files separated by member, the members will each commit their own):
+  - Member 1 — 23I-0053: UC-01 Receive purchased stock (W1, FR-01..FR-03), UC-02 Undo a stock booking from the stock journal (W1+W2, FR-09, BR-04)
+  - Member 2 — 24P-3039: UC-03 Consume stock (W2, FR-05..FR-08, BR-01), UC-04 Consume with location / specific entry / spoiled options (W2, FR-06..FR-08)
+  - Member 3 — 24I-3061: UC-05 Weigh-in purchase and consume of a tare-weight product (BR-03, FR-04), UC-06 Role-restricted stock handling: clerk vs manager (FR-10)
+  You may adjust the split slightly if the UI makes a flow impossible, but keep 2 per member, and justify. Specs go in `docs/sqe/usecases/UC-0N-<slug>.md` + an index `docs/sqe/usecases/README.md` with the traceability table.
+- **Automate every flow** (main + every alternative + every exception) in Playwright with Chromium: `tests/team/e2e/member1-23I-0053/uc01.spec.ts`, `uc02.spec.ts`, `tests/team/e2e/member2-24P-3039/uc03.spec.ts`, `uc04.spec.ts`, `tests/team/e2e/member3-24I-3061/uc05.spec.ts`, `uc06.spec.ts`. Shared helpers (login, API client for read-back, reset) in `tests/team/e2e/support/`. Each test title starts with its ID (e.g. `UC-01-MAIN`, `UC-01-ALT1`, `UC-01-EXC2`). **Assert the result shown in the UI AND the postconditions** (read back via API: stock_amount, stock entries, journal bookings, undone flag). Config `tests/team/e2e/playwright.config.ts` with HTML + JUnit + list reporters writing to `docs/sqe/evidence/e2e/` (html report folder + junit xml), screenshots/trace on failure.
+- Run the whole suite until it is green (or tests exposing real defects are explicitly marked with `test.fail()` + defect ID and explained). Record the final run output.
+- Write `docs/sqe/usecases/automation.md`: flow → test ID → assertions → result table, and the commands. Write one viva guide per member (`docs/sqe/viva/usecases-member1.md`, `-member2.md`, `-member3.md`) explaining that member's two use cases, each flow's assertions and likely examiner questions.
+- Give the coordinator the exact CI commands (start instance, run tests) in `docs/sqe/usecases/ci.md`.
+
+Time budget: ~2.5 hours. Prioritise getting the login + product picker interaction reliable first, then breadth across all 6 use cases (main/alt/exc each), then polish.
+````
