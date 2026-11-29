@@ -2,3 +2,16 @@ embedded.txt
 /.release
 /packages
 /public/packages
+
+# --- SQE team project ---
+/instances/
+node_modules/
+.venv/
+__pycache__/
+.pytest_cache/
+/tests/team/**/test-results/
+/tests/team/**/.cache/
+/build/
+.phpunit.cache/
+.phpunit.result.cache
+/infection.log

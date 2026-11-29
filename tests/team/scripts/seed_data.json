@@ -1,0 +1,25 @@
+{
+  "_comment": "Synthetic test data only. Passwords and API keys are throw-away test values for local instances.",
+  "users": {
+    "admin":   {"username": "admin",   "password": "admin",        "role": "System administrator (setup only)", "api_key": "sqe-admin-key-0000000000000000000000000000000000"},
+    "manager": {"username": "manager", "password": "Manager#2026", "first_name": "Maya",  "last_name": "Manager", "role": "Inventory Manager", "permissions": ["STOCK"],          "api_key": "sqe-manager-key-00000000000000000000000000000000"},
+    "clerk":   {"username": "clerk",   "password": "Clerk#2026",   "first_name": "Colin", "last_name": "Clerk",   "role": "Purchasing Clerk",  "permissions": ["STOCK_PURCHASE"], "api_key": "sqe-clerk-key-0000000000000000000000000000000000"}
+  },
+  "quantity_units": ["Piece", "Pack", "Gram"],
+  "locations": {
+    "Fridge":    {"is_freezer": 0},
+    "Warehouse": {"is_freezer": 0},
+    "Pantry":    {"is_freezer": 0},
+    "Freezer":   {"is_freezer": 1}
+  },
+  "products": {
+    "keyboard":     {"name": "SQE Keyboard",     "location": "Warehouse", "qu": "Piece", "min_stock_amount": 2, "default_best_before_days": -1},
+    "mouse":        {"name": "SQE Mouse",        "location": "Warehouse", "qu": "Piece", "default_best_before_days": -1,
+                     "initial_stock": {"amount": 5, "best_before_date": "2999-12-31", "price": 12.5}},
+    "milk":         {"name": "SQE Milk",         "location": "Fridge",    "qu": "Pack",  "default_best_before_days": 7, "default_best_before_days_after_open": 3, "default_best_before_days_after_freezing": 30, "default_best_before_days_after_thawing": 2},
+    "icecream":     {"name": "SQE Ice Cream",    "location": "Freezer",   "qu": "Pack",  "default_best_before_days": 5, "default_best_before_days_after_freezing": -1},
+    "flour":        {"name": "SQE Flour Jar",    "location": "Pantry",    "qu": "Gram",  "enable_tare_weight_handling": 1, "tare_weight": 200, "default_best_before_days": 180,
+                     "initial_stock": {"amount": 1200, "best_before_date": "2999-12-31", "price": 0.01}},
+    "discontinued": {"name": "SQE Discontinued", "location": "Warehouse", "qu": "Piece", "active": 0}
+  }
+}
