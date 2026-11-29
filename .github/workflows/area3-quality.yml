@@ -1,0 +1,114 @@
+# Area 3 (owner 24I-3061): usability task tests, security access matrix, failure-and-recovery test.
+# Runs on every pull request to main and on every push to main.
+# The measurement runs (k6 load, OWASP ZAP passive scan, Lighthouse/axe audits, dependency audit) are
+# started manually (workflow_dispatch, job "area3-measurements"), because load results are only
+# comparable on one fixed machine (docs/sqe/area3/performance.md) and the reports are kept as evidence.
+name: Area 3 quality (usability, security, recovery)
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: area3-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ secrets.GITHUB_TOKEN }}"}}'
+  PHP_BIN: php
+  PYTHON_BIN: python3
+
+jobs:
+  area3-quality:
+    name: area3-quality
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.5"
+          extensions: pdo_sqlite, sqlite3, gd, intl, mbstring, fileinfo, curl, zip
+          coverage: none
+          tools: composer:v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: composer install --no-interaction --no-progress --prefer-dist
+      - run: npx --yes yarn@1.22.22 install --frozen-lockfile
+      - name: Install Playwright and Chromium
+        working-directory: tests/team
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Start seeded instances (ux, sec, perf)
+        run: |
+          python3 -I tests/team/scripts/grocyctl.py up ux 18083
+          python3 -I tests/team/scripts/grocyctl.py up sec 18084
+          python3 -I tests/team/scripts/grocyctl.py up perf 18085
+      - name: Usability task tests (W1 keyboard, W2 reject-and-correct)
+        working-directory: tests/team
+        run: npx playwright test -c usability/playwright.config.ts
+      - name: Security access matrix and control checks
+        working-directory: tests/team
+        run: npx playwright test -c security/playwright.config.ts --project=access-matrix
+      - name: Failure-and-recovery test (storage unavailable before write completes)
+        run: |
+          python3 -m venv tests/team/performance/.venv
+          tests/team/performance/.venv/bin/python -m pip install -r tests/team/performance/requirements.txt
+          tests/team/performance/.venv/bin/python -m pytest tests/team/performance/recovery -v -rA
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: area3-results
+          path: |
+            docs/sqe/evidence/area3
+            instances/*.log
+
+  area3-measurements:
+    name: area3-measurements (manual)
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.5"
+          extensions: pdo_sqlite, sqlite3, gd, intl, mbstring, fileinfo, curl, zip
+          coverage: none
+          tools: composer:v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: grafana/setup-k6-action@v1
+      - run: composer install --no-interaction --no-progress --prefer-dist
+      - run: npx --yes yarn@1.22.22 install --frozen-lockfile
+      - name: Install Playwright and Chromium
+        working-directory: tests/team
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Dependency audit (composer audit + yarn audit)
+        run: COMPOSER_PHAR="$(command -v composer)" python3 -I tests/team/security/audit/run_dependency_audit.py
+      - name: Lighthouse and axe audits
+        run: |
+          python3 -I tests/team/scripts/grocyctl.py up ux 18083
+          cd tests/team && node usability/run-audits.mjs --label ci
+      - name: k6 load runs (1 VU x2, 5 VUs x2)
+        env:
+          K6_BIN: k6
+        run: |
+          python3 -I tests/team/scripts/grocyctl.py up perf 18085
+          python3 -I tests/team/performance/run_k6_runs.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: area3-measurements
+          path: docs/sqe/evidence/area3

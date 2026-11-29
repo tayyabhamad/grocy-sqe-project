@@ -1,0 +1,15 @@
+{
+  "id": "AC-13",
+  "role": "clerk — Purchasing Clerk (STOCK_PURCHASE)",
+  "action": "Undo purchase booking 8 POST /api/stock/bookings/{id}/undo",
+  "channel": "API",
+  "expected": "Denied",
+  "expectedDetail": "HTTP 403 \"Permission missing: STOCK_EDIT\", booking stays active",
+  "observed": "Denied",
+  "observedDetail": "HTTP 403; stock 5 -> 5",
+  "evidence": "body: \"{\"error_message\":\"Permission missing: STOCK_EDIT\",\"error_details\":{\"stack_trace\":\"#0 E:\\\\Fast_University\\\\Semester 6\\\\SQ\"",
+  "linked": "FR-09, FR-10, BR-04",
+  "verdict": "PASS",
+  "recorded_at": "2026-11-29T10:53:23.937Z",
+  "base_url": "http://127.0.0.1:18084"
+}

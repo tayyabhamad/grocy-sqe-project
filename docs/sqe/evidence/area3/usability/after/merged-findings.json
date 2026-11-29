@@ -1,0 +1,678 @@
+{
+  "label": "after",
+  "generatedAt": "2026-11-29T10:09:14.411Z",
+  "counts": {
+    "distinctIssues": 16,
+    "both": 9,
+    "axeOnly": 4,
+    "lighthouseOnly": 3
+  },
+  "issues": [
+    {
+      "id": "link-name",
+      "title": "Links must have discernible text",
+      "impact": "serious",
+      "wcag": [
+        "2.4.4 Link Purpose (In Context) (A)",
+        "4.1.2 Name, Role, Value (A)"
+      ],
+      "wcagSource": "axe tags",
+      "tools": [
+        "Lighthouse",
+        "axe"
+      ],
+      "foundBy": "both",
+      "scope": "purchase, stockjournal, stockoverview, stockoverview-clerk",
+      "screens": {
+        "purchase": {
+          "axe": 5,
+          "lighthouse": 5
+        },
+        "stockjournal": {
+          "axe": 7,
+          "lighthouse": 7
+        },
+        "stockoverview": {
+          "axe": 5,
+          "lighthouse": 5
+        },
+        "stockoverview-clerk": {
+          "axe": 5,
+          "lighthouse": 5
+        }
+      },
+      "axeNodes": 22,
+      "lighthouseItems": 22,
+      "lighthouseCategory": "accessibility",
+      "selectors": [
+        ".navbar-brand",
+        ".dropdown.nav-item:nth-child(2) > .dropdown-toggle[data-toggle=\"dropdown\"][href=\"#\"]",
+        ".dropdown.nav-item:nth-child(3) > .dropdown-toggle[data-toggle=\"dropdown\"][href=\"#\"]",
+        "#productcard-product-edit-button",
+        "#productcard-product-shoppinglist-button",
+        "body.fixed-nav > nav#mainNav > a.navbar-brand",
+        "div#sidebarResponsive > ul.navbar-nav > li.nav-item > a.nav-link",
+        "div.col-12 > div.card > div.card-header > a#productcard-product-edit-button"
+      ],
+      "userImpact": "Icon-only links (logo/home link, settings dropdowns, product-card buttons, table options) are announced as \"link\" with no purpose; keyboard users tab onto unnamed stops.",
+      "priority": "P1",
+      "proposedFix": "Give each icon-only link an aria-label (e.g. \"Grocy home\", \"Edit product\", \"Add to shopping list\"); mark the <i> icons aria-hidden=\"true\"."
+    },
+    {
+      "id": "button-name",
+      "title": "Buttons must have discernible text",
+      "impact": "critical",
+      "wcag": [
+        "4.1.2 Name, Role, Value (A)"
+      ],
+      "wcagSource": "axe tags",
+      "tools": [
+        "Lighthouse",
+        "axe"
+      ],
+      "foundBy": "both",
+      "scope": "stockjournal, stockoverview, stockoverview-clerk",
+      "screens": {
+        "stockjournal": {
+          "axe": 3,
+          "lighthouse": 3
+        },
+        "stockoverview": {
+          "axe": 4,
+          "lighthouse": 4
+        },
+        "stockoverview-clerk": {
+          "axe": 4,
+          "lighthouse": 4
+        }
+      },
+      "axeNodes": 11,
+      "lighthouseItems": 11,
+      "lighthouseCategory": "accessibility",
+      "selectors": [
+        "#clear-filter-button",
+        "#stock-booking-2-row > .fit-content.border-right > .d-inline-block.dropdown > .btn-light.text-secondary.btn-xs",
+        "#stock-booking-1-row > .fit-content.border-right > .d-inline-block.dropdown > .btn-light.text-secondary.btn-xs",
+        "div#table-filter-row > div.col > div.float-right > button#clear-filter-button",
+        "tr#stock-booking-2-row > td.fit-content > div.dropdown > button.btn",
+        "tr#stock-booking-1-row > td.fit-content > div.dropdown > button.btn",
+        "#product-2-row > .fit-content.border-right > .d-inline-block.dropdown > .btn-light.text-secondary",
+        "#product-5-row > .fit-content.border-right > .d-inline-block.dropdown > .btn-light.text-secondary"
+      ],
+      "userImpact": "Icon-only buttons (clear filter, row context menu) have no accessible name.",
+      "priority": "P1",
+      "proposedFix": "Add aria-label to the icon buttons (e.g. \"Clear filter\", \"More actions\")."
+    },
+    {
+      "id": "select-name",
+      "title": "Select element must have an accessible name",
+      "impact": "critical",
+      "wcag": [
+        "4.1.2 Name, Role, Value (A)"
+      ],
+      "wcagSource": "axe tags",
+      "tools": [
+        "Lighthouse",
+        "axe"
+      ],
+      "foundBy": "both",
+      "scope": "stockjournal, stockoverview, stockoverview-clerk",
+      "screens": {
+        "stockjournal": {
+          "axe": 5,
+          "lighthouse": 5
+        },
+        "stockoverview": {
+          "axe": 3,
+          "lighthouse": 3
+        },
+        "stockoverview-clerk": {
+          "axe": 3,
+          "lighthouse": 3
+        }
+      },
+      "axeNodes": 11,
+      "lighthouseItems": 11,
+      "lighthouseCategory": "accessibility",
+      "selectors": [
+        "#product-filter",
+        "#transaction-type-filter",
+        "#location-filter",
+        "#user-filter",
+        "#daterange-filter",
+        "div#table-filter-row > div.col-12 > div.input-group > select#product-filter",
+        "div#table-filter-row > div.col-12 > div.input-group > select#transaction-type-filter",
+        "div#table-filter-row > div.col-12 > div.input-group > select#location-filter"
+      ],
+      "userImpact": "Selects without a name (e.g. #specific_stock_entry on /consume, filter selects on journal/overview) are announced as \"combo box\" only.",
+      "priority": "P1",
+      "proposedFix": "Add a <label for> or aria-label to each select (e.g. aria-label=\"Stock entry\", \"Filter by product\")."
+    },
+    {
+      "id": "label",
+      "title": "Form elements must have labels",
+      "impact": "critical",
+      "wcag": [
+        "4.1.2 Name, Role, Value (A)"
+      ],
+      "wcagSource": "axe tags",
+      "tools": [
+        "Lighthouse",
+        "axe"
+      ],
+      "foundBy": "both",
+      "scope": "purchase",
+      "screens": {
+        "purchase": {
+          "axe": 4,
+          "lighthouse": 4
+        }
+      },
+      "axeNodes": 4,
+      "lighthouseItems": 4,
+      "lighthouseCategory": "accessibility",
+      "selectors": [
+        "#product_id_text_input",
+        ".datetimepicker-input",
+        "#shopping_location_id_text_input",
+        "#location_id_text_input",
+        "div.form-group > div.combobox-container > div.input-group > input#product_id_text_input",
+        "div.datetimepicker-wrapper > div.input-group > div#best_before_date > input.form-control",
+        "div.form-group > div.combobox-container > div.input-group > input#shopping_location_id_text_input",
+        "div.form-group > div.combobox-container > div.input-group > input#location_id_text_input"
+      ],
+      "userImpact": "Screen-reader users hear \"edit text\" with no name for the Product / Store / Location / Due date / Recipe fields of the purchase and consume forms, so they cannot tell which field they are in.",
+      "priority": "P1",
+      "proposedFix": "The visible <label for=\"product_id\"> points at the hidden <select>; the combobox plugin creates the visible #product_id_text_input without a name. Add aria-labelledby (label id) to the generated input, or point the label's for= at the text input; give the date input an id matching its label."
+    },
+    {
+      "id": "color-contrast",
+      "title": "Elements must meet minimum color contrast ratio thresholds",
+      "impact": "serious",
+      "wcag": [
+        "1.4.3 Contrast (Minimum) (AA)"
+      ],
+      "wcagSource": "axe tags",
+      "tools": [
+        "Lighthouse",
+        "axe"
+      ],
+      "foundBy": "both",
+      "scope": "purchase, stockjournal, stockoverview, stockoverview-clerk",
+      "screens": {
+        "purchase": {
+          "axe": 7,
+          "lighthouse": 7
+        },
+        "stockjournal": {
+          "axe": 6,
+          "lighthouse": 6
+        },
+        "stockoverview": {
+          "axe": 7,
+          "lighthouse": 7
+        },
+        "stockoverview-clerk": {
+          "axe": 12,
+          "lighthouse": 12
+        }
+      },
+      "axeNodes": 32,
+      "lighthouseItems": 32,
+      "lighthouseCategory": "accessibility",
+      "selectors": [
+        "a[href$=\"recipes\"] > .nav-link-text",
+        "#meal-plan-nav-link > .nav-link-text",
+        ".permission-EQUIPMENT > .nav-link.discrete-link > .nav-link-text",
+        ".permission-CALENDAR > .nav-link.discrete-link > .nav-link-text",
+        ".permission-CHORE_TRACK_EXECUTION > .nav-link.discrete-link > .nav-link-text",
+        ".permission-BATTERIES_TRACK_CHARGE_CYCLE > .nav-link.discrete-link > .nav-link-text",
+        "#save-purchase-button",
+        "ul.navbar-nav > li.nav-item > a.nav-link > span.nav-link-text"
+      ],
+      "userImpact": "The green OK (submit) button of the purchase/consume forms is white on #28a745 = 3.13:1, and greyed sidebar entries are #838587 on #e5e5e5 = 2.94:1; low-vision users struggle to read them (AA needs 4.5:1).",
+      "priority": "P2",
+      "proposedFix": "CSS: OK button background #1e7e34 (5.14:1). Greyed sidebar entries are features the user has no permission for: mark them aria-disabled=\"true\" + tabindex=\"-1\" (inactive components are exempt from 1.4.3) or darken the text to >= 4.5:1."
+    },
+    {
+      "id": "image-alt",
+      "title": "Images must have alternative text",
+      "impact": "critical",
+      "wcag": [
+        "1.1.1 Non-text Content (A)"
+      ],
+      "wcagSource": "axe tags",
+      "tools": [
+        "Lighthouse",
+        "axe"
+      ],
+      "foundBy": "both",
+      "scope": "purchase, stockjournal, stockoverview, stockoverview-clerk",
+      "screens": {
+        "purchase": {
+          "axe": 1,
+          "lighthouse": 1
+        },
+        "stockjournal": {
+          "axe": 1,
+          "lighthouse": 1
+        },
+        "stockoverview": {
+          "axe": 1,
+          "lighthouse": 1
+        },
+        "stockoverview-clerk": {
+          "axe": 1,
+          "lighthouse": 1
+        }
+      },
+      "axeNodes": 4,
+      "lighthouseItems": 4,
+      "lighthouseCategory": "accessibility",
+      "selectors": [
+        "img[width=\"114\"]",
+        "body.fixed-nav > nav#mainNav > a.navbar-brand > img"
+      ],
+      "userImpact": "The Grocy logo (home link) has no alt text; screen readers read the file name or nothing.",
+      "priority": "P2",
+      "proposedFix": "Add alt=\"Grocy\" to the logo <img> in layout/default.blade.php."
+    },
+    {
+      "id": "landmark-one-main",
+      "title": "Document should have one main landmark",
+      "impact": "moderate",
+      "wcag": [
+        "2.4.1 Bypass Blocks (A)",
+        "1.3.1 Info and Relationships (A)"
+      ],
+      "wcagSource": "analysis (best-practice rule)",
+      "tools": [
+        "Lighthouse",
+        "axe"
+      ],
+      "foundBy": "both",
+      "scope": "purchase, stockjournal, stockoverview, stockoverview-clerk",
+      "screens": {
+        "purchase": {
+          "axe": 1,
+          "lighthouse": 1
+        },
+        "stockjournal": {
+          "axe": 1,
+          "lighthouse": 1
+        },
+        "stockoverview": {
+          "axe": 1,
+          "lighthouse": 1
+        },
+        "stockoverview-clerk": {
+          "axe": 1,
+          "lighthouse": 1
+        }
+      },
+      "axeNodes": 4,
+      "lighthouseItems": 4,
+      "lighthouseCategory": "accessibility",
+      "selectors": [
+        "html"
+      ],
+      "userImpact": "No <main> landmark: users of landmark navigation cannot skip the 20-item sidebar to the form.",
+      "priority": "P2",
+      "proposedFix": "Wrap the page content (#page-content) in <main> or add role=\"main\"."
+    },
+    {
+      "id": "region",
+      "title": "All page content should be contained by landmarks",
+      "impact": "moderate",
+      "wcag": [
+        "2.4.1 Bypass Blocks (A)",
+        "1.3.1 Info and Relationships (A)"
+      ],
+      "wcagSource": "analysis (best-practice rule)",
+      "tools": [
+        "axe"
+      ],
+      "foundBy": "axe",
+      "scope": "purchase, stockjournal, stockoverview, stockoverview-clerk",
+      "screens": {
+        "purchase": {
+          "axe": 29,
+          "lighthouse": 0
+        },
+        "stockjournal": {
+          "axe": 22,
+          "lighthouse": 0
+        },
+        "stockoverview": {
+          "axe": 30,
+          "lighthouse": 0
+        },
+        "stockoverview-clerk": {
+          "axe": 30,
+          "lighthouse": 0
+        }
+      },
+      "axeNodes": 111,
+      "lighthouseItems": 0,
+      "lighthouseCategory": null,
+      "selectors": [
+        "h2",
+        "label[for=\"product_id\"]",
+        "#product_id_text_input",
+        "div[data-next-input-selector=\"#display_amount\"] > .invalid-feedback",
+        "#group-display_amount",
+        ".col-sm-7",
+        "label[for=\"best_before_date\"]",
+        "#best_before_date"
+      ],
+      "userImpact": "Page content outside any landmark; same root cause as landmark-one-main.",
+      "priority": "P3",
+      "proposedFix": "Fixed together with landmark-one-main (role=\"main\" on the content container)."
+    },
+    {
+      "id": "empty-table-header",
+      "title": "Table header text should not be empty",
+      "impact": "minor",
+      "wcag": [
+        "1.3.1 Info and Relationships (A)"
+      ],
+      "wcagSource": "analysis (best-practice rule)",
+      "tools": [
+        "axe"
+      ],
+      "foundBy": "axe",
+      "scope": "stockjournal, stockoverview, stockoverview-clerk",
+      "screens": {
+        "stockjournal": {
+          "axe": 2,
+          "lighthouse": 0
+        },
+        "stockoverview": {
+          "axe": 2,
+          "lighthouse": 0
+        },
+        "stockoverview-clerk": {
+          "axe": 2,
+          "lighthouse": 0
+        }
+      },
+      "axeNodes": 6,
+      "lighthouseItems": 0,
+      "lighthouseCategory": null,
+      "selectors": [
+        ".dataTables_scrollHeadInner > table > thead > tr > .sorting_disabled[data-column-index=\"0\"][aria-label=\"\\a \\9 \\9 \\9 \\9 \\9 \"]",
+        "#stock-journal-table > thead > tr > .sorting_disabled[data-column-index=\"0\"][aria-label=\"\\a \\9 \\9 \\9 \\9 \\9 \"]",
+        ".dataTables_scrollHeadInner > table > thead > tr > .sorting_disabled[aria-label=\"\\a \\9 \\9 \\9 \\9 \\9 \"][data-column-index=\"0\"]",
+        "#stock-overview-table > thead > tr > .sorting_disabled[aria-label=\"\\a \\9 \\9 \\9 \\9 \\9 \"][data-column-index=\"0\"]"
+      ],
+      "userImpact": "The first column header of the stock tables is empty (it only holds an icon button).",
+      "priority": "P3",
+      "proposedFix": "Add visually-hidden header text, e.g. <span class=\"sr-only\">Actions</span>."
+    },
+    {
+      "id": "list",
+      "title": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements",
+      "impact": "serious",
+      "wcag": [
+        "1.3.1 Info and Relationships (A)"
+      ],
+      "wcagSource": "axe tags",
+      "tools": [
+        "Lighthouse",
+        "axe"
+      ],
+      "foundBy": "both",
+      "scope": "purchase, stockjournal, stockoverview, stockoverview-clerk",
+      "screens": {
+        "purchase": {
+          "axe": 1,
+          "lighthouse": 1
+        },
+        "stockjournal": {
+          "axe": 1,
+          "lighthouse": 1
+        },
+        "stockoverview": {
+          "axe": 1,
+          "lighthouse": 1
+        },
+        "stockoverview-clerk": {
+          "axe": 1,
+          "lighthouse": 1
+        }
+      },
+      "axeNodes": 4,
+      "lighthouseItems": 4,
+      "lighthouseCategory": "accessibility",
+      "selectors": [
+        ".navbar-sidenav",
+        "body.fixed-nav > nav#mainNav > div#sidebarResponsive > ul.navbar-nav"
+      ],
+      "userImpact": "The sidebar <ul> contains <div> separators, so assistive tech mis-counts the list items.",
+      "priority": "P3",
+      "proposedFix": "Replace the <div class=\"nav-separator\"> children by <li role=\"separator\"> (or move them out of the <ul>)."
+    },
+    {
+      "id": "page-has-heading-one",
+      "title": "Page should contain a level-one heading",
+      "impact": "moderate",
+      "wcag": [
+        "1.3.1 Info and Relationships (A)",
+        "2.4.6 Headings and Labels (AA)"
+      ],
+      "wcagSource": "analysis (best-practice rule)",
+      "tools": [
+        "axe"
+      ],
+      "foundBy": "axe",
+      "scope": "purchase, stockjournal, stockoverview, stockoverview-clerk",
+      "screens": {
+        "purchase": {
+          "axe": 1,
+          "lighthouse": 0
+        },
+        "stockjournal": {
+          "axe": 1,
+          "lighthouse": 0
+        },
+        "stockoverview": {
+          "axe": 1,
+          "lighthouse": 0
+        },
+        "stockoverview-clerk": {
+          "axe": 1,
+          "lighthouse": 0
+        }
+      },
+      "axeNodes": 4,
+      "lighthouseItems": 0,
+      "lighthouseCategory": null,
+      "selectors": [
+        "html"
+      ],
+      "userImpact": "No level-1 heading; screen-reader users cannot jump to the page title.",
+      "priority": "P3",
+      "proposedFix": "Make the page title (<h2 class=\"title\">) a level-1 heading (h1 or aria-level=\"1\")."
+    },
+    {
+      "id": "empty-heading",
+      "title": "Headings should not be empty",
+      "impact": "minor",
+      "wcag": [
+        "1.3.1 Info and Relationships (A)"
+      ],
+      "wcagSource": "analysis (best-practice rule)",
+      "tools": [
+        "axe"
+      ],
+      "foundBy": "axe",
+      "scope": "purchase",
+      "screens": {
+        "purchase": {
+          "axe": 1,
+          "lighthouse": 0
+        }
+      },
+      "axeNodes": 1,
+      "lighthouseItems": 0,
+      "lighthouseCategory": null,
+      "selectors": [
+        "h3"
+      ],
+      "userImpact": "The product-card <h3> is empty until a product is picked; screen readers announce an empty heading.",
+      "priority": "P3",
+      "proposedFix": "Hide the empty heading (aria-hidden / d-none) until it has text."
+    },
+    {
+      "id": "heading-order",
+      "title": "Heading levels should only increase by one",
+      "impact": "moderate",
+      "wcag": [
+        "1.3.1 Info and Relationships (A)"
+      ],
+      "wcagSource": "analysis (best-practice rule)",
+      "tools": [
+        "Lighthouse",
+        "axe"
+      ],
+      "foundBy": "both",
+      "scope": "purchase",
+      "screens": {
+        "purchase": {
+          "axe": 1,
+          "lighthouse": 1
+        }
+      },
+      "axeNodes": 1,
+      "lighthouseItems": 1,
+      "lighthouseCategory": "accessibility",
+      "selectors": [
+        "h5",
+        "div.col-12 > div.card > div.card-body > h5.mt-3"
+      ],
+      "userImpact": "Heading levels jump (h3 -> h5 in the product card), so heading navigation skips a level.",
+      "priority": "P3",
+      "proposedFix": "Use sequential levels (product card: h3 -> h4), or aria-level on the existing heading."
+    },
+    {
+      "id": "td-has-header",
+      "title": "`<td>` elements in a large `<table>` do not have table headers.",
+      "impact": "n/a",
+      "wcag": [
+        "1.3.1 Info and Relationships (A)"
+      ],
+      "wcagSource": "analysis (best-practice rule)",
+      "tools": [
+        "Lighthouse"
+      ],
+      "foundBy": "Lighthouse",
+      "scope": "stockjournal, stockoverview, stockoverview-clerk",
+      "screens": {
+        "stockjournal": {
+          "axe": 0,
+          "lighthouse": 1
+        },
+        "stockoverview": {
+          "axe": 0,
+          "lighthouse": 1
+        },
+        "stockoverview-clerk": {
+          "axe": 0,
+          "lighthouse": 1
+        }
+      },
+      "axeNodes": 0,
+      "lighthouseItems": 3,
+      "lighthouseCategory": "accessibility",
+      "selectors": [
+        "div.col-sm-12 > div.dataTables_scroll > div.dataTables_scrollBody > table#stock-journal-table",
+        "div.col-sm-12 > div.dataTables_scroll > div.dataTables_scrollBody > table#stock-overview-table"
+      ],
+      "userImpact": "Lighthouse: data cells of the DataTables stock tables are not associated with a header (the scroll-body copy of the table has hidden headers), so screen-reader table navigation reads values without column names.",
+      "priority": "P3",
+      "proposedFix": "Configure DataTables scrolling so the body table keeps a real <thead> (or add headers/aria-describedby), e.g. scrollX off on desktop."
+    },
+    {
+      "id": "is-crawlable",
+      "title": "Page is blocked from indexing",
+      "impact": "seo",
+      "wcag": [],
+      "wcagSource": "none",
+      "tools": [
+        "Lighthouse"
+      ],
+      "foundBy": "Lighthouse",
+      "scope": "all audited screens (layout)",
+      "screens": {
+        "purchase": {
+          "axe": 0,
+          "lighthouse": 2
+        },
+        "consume": {
+          "axe": 0,
+          "lighthouse": 2
+        },
+        "stockjournal": {
+          "axe": 0,
+          "lighthouse": 2
+        },
+        "stockoverview": {
+          "axe": 0,
+          "lighthouse": 2
+        },
+        "stockoverview-clerk": {
+          "axe": 0,
+          "lighthouse": 2
+        }
+      },
+      "axeNodes": 0,
+      "lighthouseItems": 10,
+      "lighthouseCategory": "seo",
+      "selectors": [],
+      "userImpact": "Lighthouse SEO: pages send <meta name=\"robots\" content=\"noindex\">. Intentional for a private household/shop ERP behind a login — not a user-facing defect.",
+      "priority": "P3 (accepted)",
+      "proposedFix": "None — keep noindex (private application). Documented as accepted deviation."
+    },
+    {
+      "id": "meta-description",
+      "title": "Document does not have a meta description",
+      "impact": "seo",
+      "wcag": [],
+      "wcagSource": "none",
+      "tools": [
+        "Lighthouse"
+      ],
+      "foundBy": "Lighthouse",
+      "scope": "all audited screens (layout)",
+      "screens": {
+        "purchase": {
+          "axe": 0,
+          "lighthouse": 1
+        },
+        "consume": {
+          "axe": 0,
+          "lighthouse": 1
+        },
+        "stockjournal": {
+          "axe": 0,
+          "lighthouse": 1
+        },
+        "stockoverview": {
+          "axe": 0,
+          "lighthouse": 1
+        },
+        "stockoverview-clerk": {
+          "axe": 0,
+          "lighthouse": 1
+        }
+      },
+      "axeNodes": 0,
+      "lighthouseItems": 5,
+      "lighthouseCategory": "seo",
+      "selectors": [],
+      "userImpact": "Lighthouse SEO: no meta description. Irrelevant for a login-protected app.",
+      "priority": "P3 (accepted)",
+      "proposedFix": "Optional: add a generic <meta name=\"description\">."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "AC-18",
+  "role": "clerk — Purchasing Clerk (STOCK_PURCHASE)",
+  "action": "POST /api/users (create user)",
+  "channel": "API",
+  "expected": "Denied",
+  "expectedDetail": "HTTP 403 \"Permission missing: USERS_CREATE\", no user created",
+  "observed": "Denied",
+  "observedDetail": "HTTP 403; user created=false",
+  "evidence": "body: \"{\"error_message\":\"Permission missing: USERS_CREATE\",\"error_details\":{\"stack_trace\":\"#0 E:\\\"",
+  "linked": "Roles table (user admin denied)",
+  "verdict": "PASS",
+  "recorded_at": "2026-11-29T10:53:36.112Z",
+  "base_url": "http://127.0.0.1:18084"
+}

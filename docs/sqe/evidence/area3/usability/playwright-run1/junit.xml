@@ -1,0 +1,64 @@
+<testsuites id="" name="" tests="8" failures="0" skipped="0" errors="0" time="81.32718">
+<testsuite name="keyboard-findings.spec.ts" timestamp="2026-11-29T10:06:46.145Z" hostname="chromium" tests="5" failures="0" skipped="0" time="52.355" errors="0">
+<testcase name="D-UX-02 purchase: Tab from the empty Product field moves on to the next field" classname="keyboard-findings.spec.ts" time="9.416">
+<properties>
+<property name="fail" value="D-UX-02: purchase.js sends focus back to Product while it is empty (forward Tab cannot leave the field)">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\keyboard-findings-D-UX-02--bc4d4--moves-on-to-the-next-field-chromium\error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="D-UX-04 stock overview: menu entries without permission are not reachable/operable by keyboard" classname="keyboard-findings.spec.ts" time="8.496">
+<properties>
+<property name="fail" value="D-UX-04: greyed-out menu entries are only styled (opacity, pointer-events) - still in Tab order and Enter opens them">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\keyboard-findings-D-UX-04--778ce-chable-operable-by-keyboard-chromium\error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Fix check /consume: greyed-out menu entries are out of the Tab order and marked aria-disabled" classname="keyboard-findings.spec.ts" time="16.14">
+</testcase>
+<testcase name="D-UX-05 /purchase: the typed amount stays visible when the amount is flagged invalid" classname="keyboard-findings.spec.ts" time="9.147">
+<properties>
+<property name="fail" value="D-UX-05: 36px validation padding leaves a 3px text box on /purchase (not fixed)">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\keyboard-findings-D-UX-05--4178f-e-amount-is-flagged-invalid-chromium\error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="D-UX-05 /consume: the typed amount stays visible when the amount is flagged invalid" classname="keyboard-findings.spec.ts" time="9.156">
+</testcase>
+</testsuite>
+<testsuite name="w1-purchase-keyboard.spec.ts" timestamp="2026-11-29T10:06:46.145Z" hostname="chromium" tests="1" failures="0" skipped="0" time="11.614" errors="0">
+<testcase name="W1 purchase - keyboard only: Tab/Shift+Tab order, Space/Enter submit, toast + API read-back" classname="w1-purchase-keyboard.spec.ts" time="11.614">
+<properties>
+<property name="finding D-UX-03" value="not reachable with Tab: #datetimepicker-shortcut, #price-type-unit-price, #price-type-total-price">
+</property>
+</properties>
+</testcase>
+</testsuite>
+<testsuite name="w2-consume-reject-correct.spec.ts" timestamp="2026-11-29T10:06:46.145Z" hostname="chromium" tests="2" failures="0" skipped="0" time="14.3" errors="0">
+<testcase name="W2 consume - BR-01 over-stock amount rejected with corrective message, then corrected and saved" classname="w2-consume-reject-correct.spec.ts" time="7.96">
+</testcase>
+<testcase name="W2 consume - server-side BR-01 rejection explains the available amount (known defect D-UX-01)" classname="w2-consume-reject-correct.spec.ts" time="6.34">
+<properties>
+<property name="fail" value="D-UX-01: server rejection is shown as &quot;Error while saving, probably this item already exists&quot;">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\w2-consume-reject-correct--dc3a1-mount-known-defect-D-UX-01--chromium\error-context.md]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

@@ -1,0 +1,15 @@
+{
+  "id": "AC-14",
+  "role": "manager — Inventory Manager (STOCK)",
+  "action": "Undo purchase booking 8 POST /api/stock/bookings/{id}/undo",
+  "channel": "API",
+  "expected": "Allowed",
+  "expectedDetail": "HTTP 204/200, booking undone=1, stock -1",
+  "observed": "Allowed",
+  "observedDetail": "HTTP 204; undone=1; stock 5 -> 4",
+  "evidence": "API status + GET /api/stock/bookings/{id}",
+  "linked": "FR-09, FR-10, BR-04",
+  "verdict": "PASS",
+  "recorded_at": "2026-11-29T10:53:24.201Z",
+  "base_url": "http://127.0.0.1:18084"
+}

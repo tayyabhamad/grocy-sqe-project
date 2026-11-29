@@ -1,0 +1,13 @@
+{
+  "id": "SC-06",
+  "control": "Security headers / clickjacking / fingerprinting",
+  "check": "Response headers of GET /login and GET /api/stock/products/1",
+  "expected": "x-content-type-options, x-frame-options, content-security-policy, referrer-policy present; no X-Powered-By",
+  "observed": "/login missing: x-content-type-options, x-frame-options, content-security-policy, referrer-policy; X-Powered-By=\"PHP/8.5.13\"; API: Access-Control-Allow-Origin=\"*\", X-Powered-By=\"PHP/8.5.13\"",
+  "meetsExpectation": false,
+  "evidence": "/login headers: {\"host\":\"127.0.0.1:18084\",\"date\":\"Sun, 29 Nov 2026 10:53:40 GMT\",\"connection\":\"close\",\"x-powered-by\":\"PHP/8.5.13\",\"content-type\":\"text/html; charset=UTF-8\"}",
+  "source": "no header middleware in app.php; php.ini expose_php",
+  "defect": "D-SEC-04",
+  "recorded_at": "2026-11-29T10:53:40.426Z",
+  "base_url": "http://127.0.0.1:18084"
+}

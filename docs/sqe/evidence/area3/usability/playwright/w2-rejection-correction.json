@@ -1,0 +1,13 @@
+{
+  "test": "W2 consume - BR-01 over-stock amount rejected with corrective message, then corrected and saved",
+  "screen": "/consume",
+  "user": "manager",
+  "rejectedValue": 7,
+  "stockAtRejection": 5,
+  "inlineMessage": "This must between 0.0001 and 5 and needs to be a valid number with max. 4 decimal places",
+  "browserValidationMessage": "Value must be less than or equal to 5.",
+  "consumeRequestsForRejectedValue": 0,
+  "correctedValue": 3,
+  "stockAfter": 2,
+  "recordedAt": "2026-11-29T11:46:02.748Z"
+}

@@ -1,0 +1,29 @@
+{
+  "captured_at": "2026-11-29T14:51:05",
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.10",
+  "logical_cpus": 28,
+  "cpu": "Intel(R) Core(TM) i7-14700HX",
+  "ram_gb": 15.7,
+  "php": "PHP 8.5.13 (cli) (built: Nov 18 2026 00:59:53) (NTS Visual C++ 2022 x64)",
+  "sqlite_linked_into_php": "3.53.4",
+  "xdebug_mode": "(XDEBUG_MODE env=)",
+  "opcache_enable": "1",
+  "k6": "k6.exe v2.4.0 (commit/dd9395906d, go1.26.11, windows/amd64)",
+  "grocy_version": "4.7.1",
+  "server": "PHP built-in web server (php -S 127.0.0.1:18085 -t public), MODE=production; single process - requests are handled one at a time on Windows (PHP_CLI_SERVER_WORKERS unsupported)",
+  "database": "SQLite file instances/perf/grocy.db, journal_mode=delete",
+  "load_generator": "k6 on the same machine (loopback), closed model, no think time"
+}
+
+=== R1-1vu-run1 (1 VU) started 2026-11-29T14:51:15
+$ E:\Fast_University\Semester 6\SQE\Final_Project\tools\k6.exe run --summary-mode full --summary-export E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\docs\sqe\evidence\area3\performance\k6\R1-1vu-run1.summary.json -e BASE_URL=http://127.0.0.1:18085 -e VUS=1 -e RAMP_S=10 -e STEADY_S=60 -e P95_MS=500 -e MAX_FAIL=0.001 -e RUN_LABEL=R1-1vu-run1 E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\tests\team\performance\k6\stock-read.js
+Traceback (most recent call last):
+  File "E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\tests\team\performance\run_k6_runs.py", line 200, in <module>
+    main()
+  File "E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\tests\team\performance\run_k6_runs.py", line 188, in main
+    print(p.stdout[-2500:])
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2588' in position 764: character maps to <undefined>

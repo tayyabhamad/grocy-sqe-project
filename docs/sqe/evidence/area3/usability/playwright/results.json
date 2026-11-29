@@ -1,0 +1,638 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "-c",
+      "usability/playwright.config.ts"
+    ],
+    "configFile": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\usability\\playwright.config.ts",
+    "rootDir": "E:/Fast_University/Semester 6/SQE/Final_Project/grocy-sqe-project/tests/team/usability",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/Fast_University/Semester 6/SQE/Final_Project/grocy-sqe-project/docs/sqe/evidence/area3/usability/playwright/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "E:/Fast_University/Semester 6/SQE/Final_Project/grocy-sqe-project/tests/team/usability",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.ts$/"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\docs\\sqe\\evidence\\area3\\usability\\playwright\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\usability",
+        "snapshotDir": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\usability",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 90000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1366,
+            "height": 900
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "baseURL": "http://127.0.0.1:18083",
+          "locale": "en-US",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\docs\\sqe\\evidence\\area3\\usability\\playwright\\html-report",
+          "open": "never"
+        }
+      ],
+      [
+        "junit",
+        {
+          "outputFile": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\docs\\sqe\\evidence\\area3\\usability\\playwright\\junit.xml"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\docs\\sqe\\evidence\\area3\\usability\\playwright\\results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "keyboard-findings.spec.ts",
+      "file": "keyboard-findings.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "D-UX-02 purchase: Tab from the empty Product field moves on to the next field",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fail",
+                  "description": "D-UX-02: purchase.js sends focus back to Product while it is empty (forward Tab cannot leave the field)",
+                  "location": {
+                    "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\usability\\keyboard-findings.spec.ts",
+                    "line": 27,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "failed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 17232,
+                  "error": {
+                    "message": "Error: first Tab moves to Amount and focus stays there\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"#\u001b[7mdisplay_amoun\u001b[27mt\"\u001b[39m\nReceived: \u001b[31m\"#\u001b[7mproduct_id_text_inpu\u001b[27mt\"\u001b[39m",
+                    "stack": "Error: first Tab moves to Amount and focus stays there\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"#\u001b[7mdisplay_amoun\u001b[27mt\"\u001b[39m\nReceived: \u001b[31m\"#\u001b[7mproduct_id_text_inpu\u001b[27mt\"\u001b[39m\n    at E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\usability\\keyboard-findings.spec.ts:38:69",
+                    "location": {
+                      "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\usability\\keyboard-findings.spec.ts",
+                      "column": 69,
+                      "line": 38
+                    },
+                    "snippet": " \u001b[90m 36 |\u001b[39m   }\n \u001b[90m 37 |\u001b[39m   writeEvidence(\u001b[32m'd-ux-02-purchase-empty-product-tab.json'\u001b[39m\u001b[33m,\u001b[39m { screen\u001b[33m:\u001b[39m \u001b[32m'/purchase'\u001b[39m\u001b[33m,\u001b[39m pressedTab\u001b[33m:\u001b[39m \u001b[35m5\u001b[39m\u001b[33m,\u001b[39m focusAfterEachTab\u001b[33m:\u001b[39m seq\u001b[33m,\u001b[39m recordedAt\u001b[33m:\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mDate\u001b[39m()\u001b[33m.\u001b[39mtoISOString() })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 38 |\u001b[39m   expect(seq[\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m \u001b[32m'first Tab moves to Amount and focus stays there'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[32m'#display_amount'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 39 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 40 |\u001b[39m\n \u001b[90m 41 |\u001b[39m test(\u001b[32m'D-UX-04 stock overview: menu entries without permission are not reachable/operable by keyboard'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m testInfo) \u001b[33m=>\u001b[39m {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\usability\\keyboard-findings.spec.ts",
+                        "column": 69,
+                        "line": 38
+                      },
+                      "message": "Error: first Tab moves to Amount and focus stays there\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"#\u001b[7mdisplay_amoun\u001b[27mt\"\u001b[39m\nReceived: \u001b[31m\"#\u001b[7mproduct_id_text_inpu\u001b[27mt\"\u001b[39m\n\n  36 |   }\n  37 |   writeEvidence('d-ux-02-purchase-empty-product-tab.json', { screen: '/purchase', pressedTab: 5, focusAfterEachTab: seq, recordedAt: new Date().toISOString() });\n> 38 |   expect(seq[0], 'first Tab moves to Amount and focus stays there').toBe('#display_amount');\n     |                                                                     ^\n  39 | });\n  40 |\n  41 | test('D-UX-04 stock overview: menu entries without permission are not reachable/operable by keyboard', async ({ page }, testInfo) => {\n    at E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\usability\\keyboard-findings.spec.ts:38:69"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T11:45:22.664Z",
+                  "annotations": [
+                    {
+                      "type": "fail",
+                      "description": "D-UX-02: purchase.js sends focus back to Product while it is empty (forward Tab cannot leave the field)",
+                      "location": {
+                        "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\usability\\keyboard-findings.spec.ts",
+                        "line": 27,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\docs\\sqe\\evidence\\area3\\usability\\playwright\\test-results\\keyboard-findings-D-UX-02--bc4d4--moves-on-to-the-next-field-chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\usability\\keyboard-findings.spec.ts",
+                    "column": 69,
+                    "line": 38
+                  }
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "12a864826735de55e69f-226c18bdf414e5371573",
+          "file": "keyboard-findings.spec.ts",
+          "line": 26,
+          "column": 1
+        },
+        {
+          "title": "D-UX-04 stock overview: menu entries without permission are not reachable/operable by keyboard",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fail",
+                  "description": "D-UX-04: greyed-out menu entries are only styled (opacity, pointer-events) - still in Tab order and Enter opens them",
+                  "location": {
+                    "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\usability\\keyboard-findings.spec.ts",
+                    "line": 42,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "failed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4145,
+                  "error": {
+                    "message": "Error: no greyed-out entry receives keyboard focus\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeNull\u001b[2m()\u001b[22m\n\nReceived: \u001b[31m{\"href\": \"http://127.0.0.1:18083/recipes\", \"notAllowed\": true, \"presses\": 4, \"text\": \"Recipes\"}\u001b[39m",
+                    "stack": "Error: no greyed-out entry receives keyboard focus\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeNull\u001b[2m()\u001b[22m\n\nReceived: \u001b[31m{\"href\": \"http://127.0.0.1:18083/recipes\", \"notAllowed\": true, \"presses\": 4, \"text\": \"Recipes\"}\u001b[39m\n    at E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\usability\\keyboard-findings.spec.ts:57:62",
+                    "location": {
+                      "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\usability\\keyboard-findings.spec.ts",
+                      "column": 62,
+                      "line": 57
+                    },
+                    "snippet": " \u001b[90m 55 |\u001b[39m     screen\u001b[33m:\u001b[39m \u001b[32m'/stockoverview'\u001b[39m\u001b[33m,\u001b[39m user\u001b[33m:\u001b[39m \u001b[32m'manager'\u001b[39m\u001b[33m,\u001b[39m firstNotAllowedReached\u001b[33m:\u001b[39m hit\u001b[33m,\u001b[39m tabSequence\u001b[33m:\u001b[39m seq\u001b[33m,\u001b[39m urlAfterEnter\u001b[33m:\u001b[39m afterEnter\u001b[33m,\u001b[39m recordedAt\u001b[33m:\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mDate\u001b[39m()\u001b[33m.\u001b[39mtoISOString()\u001b[33m,\u001b[39m\n \u001b[90m 56 |\u001b[39m   })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 57 |\u001b[39m   expect(hit\u001b[33m,\u001b[39m \u001b[32m'no greyed-out entry receives keyboard focus'\u001b[39m)\u001b[33m.\u001b[39mtoBeNull()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 58 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 59 |\u001b[39m\n \u001b[90m 60 |\u001b[39m test(\u001b[32m'Fix check /consume: greyed-out menu entries are out of the Tab order and marked aria-disabled'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\usability\\keyboard-findings.spec.ts",
+                        "column": 62,
+                        "line": 57
+                      },
+                      "message": "Error: no greyed-out entry receives keyboard focus\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeNull\u001b[2m()\u001b[22m\n\nReceived: \u001b[31m{\"href\": \"http://127.0.0.1:18083/recipes\", \"notAllowed\": true, \"presses\": 4, \"text\": \"Recipes\"}\u001b[39m\n\n  55 |     screen: '/stockoverview', user: 'manager', firstNotAllowedReached: hit, tabSequence: seq, urlAfterEnter: afterEnter, recordedAt: new Date().toISOString(),\n  56 |   });\n> 57 |   expect(hit, 'no greyed-out entry receives keyboard focus').toBeNull();\n     |                                                              ^\n  58 | });\n  59 |\n  60 | test('Fix check /consume: greyed-out menu entries are out of the Tab order and marked aria-disabled', async ({ page }) => {\n    at E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\usability\\keyboard-findings.spec.ts:57:62"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T11:45:40.241Z",
+                  "annotations": [
+                    {
+                      "type": "fail",
+                      "description": "D-UX-04: greyed-out menu entries are only styled (opacity, pointer-events) - still in Tab order and Enter opens them",
+                      "location": {
+                        "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\usability\\keyboard-findings.spec.ts",
+                        "line": 42,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\docs\\sqe\\evidence\\area3\\usability\\playwright\\test-results\\keyboard-findings-D-UX-04--778ce-chable-operable-by-keyboard-chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\usability\\keyboard-findings.spec.ts",
+                    "column": 62,
+                    "line": 57
+                  }
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "12a864826735de55e69f-f9984335064afde8adc5",
+          "file": "keyboard-findings.spec.ts",
+          "line": 41,
+          "column": 1
+        },
+        {
+          "title": "Fix check /consume: greyed-out menu entries are out of the Tab order and marked aria-disabled",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4334,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T11:45:44.396Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "12a864826735de55e69f-5077ad412b1f3b1b5074",
+          "file": "keyboard-findings.spec.ts",
+          "line": 60,
+          "column": 1
+        },
+        {
+          "title": "D-UX-05 /purchase: the typed amount stays visible when the amount is flagged invalid",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fail",
+                  "description": "D-UX-05: 36px validation padding leaves a 3px text box on /purchase (not fixed)",
+                  "location": {
+                    "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\usability\\keyboard-findings.spec.ts",
+                    "line": 77,
+                    "column": 38
+                  }
+                }
+              ],
+              "expectedStatus": "failed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3151,
+                  "error": {
+                    "message": "Error: room for at least two digits (>= 18px) inside the field\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m18\u001b[39m\nReceived:    \u001b[31m3.08\u001b[39m",
+                    "stack": "Error: room for at least two digits (>= 18px) inside the field\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m18\u001b[39m\nReceived:    \u001b[31m3.08\u001b[39m\n    at E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\usability\\keyboard-findings.spec.ts:92:89",
+                    "location": {
+                      "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\usability\\keyboard-findings.spec.ts",
+                      "column": 89,
+                      "line": 92
+                    },
+                    "snippet": " \u001b[90m 90 |\u001b[39m     })\u001b[33m;\u001b[39m\n \u001b[90m 91 |\u001b[39m     writeEvidence(\u001b[32m`d-ux-05-amount-width-${screen.slice(1)}.json`\u001b[39m\u001b[33m,\u001b[39m { screen\u001b[33m,\u001b[39m \u001b[33m...\u001b[39mbox\u001b[33m,\u001b[39m recordedAt\u001b[33m:\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mDate\u001b[39m()\u001b[33m.\u001b[39mtoISOString() })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 92 |\u001b[39m     expect(box\u001b[33m.\u001b[39mtextBoxWidth\u001b[33m,\u001b[39m \u001b[32m'room for at least two digits (>= 18px) inside the field'\u001b[39m)\u001b[33m.\u001b[39mtoBeGreaterThanOrEqual(\u001b[35m18\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 93 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 94 |\u001b[39m }\n \u001b[90m 95 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\usability\\keyboard-findings.spec.ts",
+                        "column": 89,
+                        "line": 92
+                      },
+                      "message": "Error: room for at least two digits (>= 18px) inside the field\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m18\u001b[39m\nReceived:    \u001b[31m3.08\u001b[39m\n\n  90 |     });\n  91 |     writeEvidence(`d-ux-05-amount-width-${screen.slice(1)}.json`, { screen, ...box, recordedAt: new Date().toISOString() });\n> 92 |     expect(box.textBoxWidth, 'room for at least two digits (>= 18px) inside the field').toBeGreaterThanOrEqual(18);\n     |                                                                                         ^\n  93 |   });\n  94 | }\n  95 |\n    at E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\usability\\keyboard-findings.spec.ts:92:89"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T11:45:48.740Z",
+                  "annotations": [
+                    {
+                      "type": "fail",
+                      "description": "D-UX-05: 36px validation padding leaves a 3px text box on /purchase (not fixed)",
+                      "location": {
+                        "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\usability\\keyboard-findings.spec.ts",
+                        "line": 77,
+                        "column": 38
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\docs\\sqe\\evidence\\area3\\usability\\playwright\\test-results\\keyboard-findings-D-UX-05--4178f-e-amount-is-flagged-invalid-chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\usability\\keyboard-findings.spec.ts",
+                    "column": 89,
+                    "line": 92
+                  }
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "12a864826735de55e69f-cb50d61e926d3efd6e40",
+          "file": "keyboard-findings.spec.ts",
+          "line": 76,
+          "column": 3
+        },
+        {
+          "title": "D-UX-05 /consume: the typed amount stays visible when the amount is flagged invalid",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3103,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T11:45:51.902Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "12a864826735de55e69f-b73492368d5646442389",
+          "file": "keyboard-findings.spec.ts",
+          "line": 76,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "w1-purchase-keyboard.spec.ts",
+      "file": "w1-purchase-keyboard.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "W1 purchase - keyboard only: Tab/Shift+Tab order, Space/Enter submit, toast + API read-back",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "finding D-UX-03",
+                  "description": "not reachable with Tab: #datetimepicker-shortcut, #price-type-unit-price, #price-type-total-price"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4167,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T11:45:55.022Z",
+                  "annotations": [
+                    {
+                      "type": "finding D-UX-03",
+                      "description": "not reachable with Tab: #datetimepicker-shortcut, #price-type-unit-price, #price-type-total-price"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1614c2620a7ca2472777-c9d1c6057895cacc0a5a",
+          "file": "w1-purchase-keyboard.spec.ts",
+          "line": 41,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "w2-consume-reject-correct.spec.ts",
+      "file": "w2-consume-reject-correct.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "W2 consume - BR-01 over-stock amount rejected with corrective message, then corrected and saved",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3614,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T11:45:59.206Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "46637f4d77d3dccd249d-1b92cc53c08cae44ccc1",
+          "file": "w2-consume-reject-correct.spec.ts",
+          "line": 32,
+          "column": 1
+        },
+        {
+          "title": "W2 consume - server-side BR-01 rejection explains the available amount (known defect D-UX-01)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "fail",
+                  "description": "D-UX-01: server rejection is shown as \"Error while saving, probably this item already exists\"",
+                  "location": {
+                    "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\usability\\w2-consume-reject-correct.spec.ts",
+                    "line": 93,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "failed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3313,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/cannot be > current|stock amount|available/i\u001b[39m\nReceived string:  \u001b[31m\"× Error while saving, probably this item already exists Click to show technical details\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/cannot be > current|stock amount|available/i\u001b[39m\nReceived string:  \u001b[31m\"× Error while saving, probably this item already exists Click to show technical details\"\u001b[39m\n    at E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\usability\\w2-consume-reject-correct.spec.ts:119:17",
+                    "location": {
+                      "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\usability\\w2-consume-reject-correct.spec.ts",
+                      "column": 17,
+                      "line": 119
+                    },
+                    "snippet": " \u001b[90m 117 |\u001b[39m   expect(\u001b[36mawait\u001b[39m stockAmount(request\u001b[33m,\u001b[39m productId)\u001b[33m,\u001b[39m \u001b[32m'stock unchanged by the rejected request'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 118 |\u001b[39m   \u001b[90m// Expected (usability): the visible message names the problem and the available amount.\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 119 |\u001b[39m   expect(shown)\u001b[33m.\u001b[39mtoMatch(\u001b[35m/cannot be > current|stock amount|available/i\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 120 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 121 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\usability\\w2-consume-reject-correct.spec.ts",
+                        "column": 17,
+                        "line": 119
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/cannot be > current|stock amount|available/i\u001b[39m\nReceived string:  \u001b[31m\"× Error while saving, probably this item already exists Click to show technical details\"\u001b[39m\n\n  117 |   expect(await stockAmount(request, productId), 'stock unchanged by the rejected request').toBe(2);\n  118 |   // Expected (usability): the visible message names the problem and the available amount.\n> 119 |   expect(shown).toMatch(/cannot be > current|stock amount|available/i);\n      |                 ^\n  120 | });\n  121 |\n    at E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\usability\\w2-consume-reject-correct.spec.ts:119:17"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T11:46:02.832Z",
+                  "annotations": [
+                    {
+                      "type": "fail",
+                      "description": "D-UX-01: server rejection is shown as \"Error while saving, probably this item already exists\"",
+                      "location": {
+                        "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\usability\\w2-consume-reject-correct.spec.ts",
+                        "line": 93,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\docs\\sqe\\evidence\\area3\\usability\\playwright\\test-results\\w2-consume-reject-correct--dc3a1-mount-known-defect-D-UX-01--chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\usability\\w2-consume-reject-correct.spec.ts",
+                    "column": 17,
+                    "line": 119
+                  }
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "46637f4d77d3dccd249d-12e78364df49e0a9e28a",
+          "file": "w2-consume-reject-correct.spec.ts",
+          "line": 92,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-29T11:45:22.149Z",
+    "duration": 44292.792,
+    "expected": 8,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

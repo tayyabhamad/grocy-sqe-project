@@ -1,0 +1,44 @@
+{
+  "started": "2026-11-29T15:04:34",
+  "composer_audit_exit": 0,
+  "composer_audit_locked_exit": 0,
+  "yarn_audit_exit": 4,
+  "yarn_audit_stderr_head": "",
+  "yarn_audit_summary": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 3,
+      "high": 0,
+      "critical": 0
+    },
+    "dependencies": 59,
+    "devDependencies": 0,
+    "optionalDependencies": 0,
+    "totalDependencies": 59
+  },
+  "yarn_audit_advisory_events": 3,
+  "yarn_audit_advisories": [
+    {
+      "module": "moment",
+      "severity": "moderate",
+      "ghsa": "GHSA-4p3w-j4w9-5jqw",
+      "cves": [
+        "CVE-2026-17495"
+      ],
+      "vulnerable": ">=2.29.2 <2.31.0",
+      "patched": ">=2.31.0",
+      "paths": [
+        "chart.js>moment",
+        "moment",
+        "tempusdominus-bootstrap-4>moment-timezone>moment"
+      ],
+      "versions": [
+        "2.30.1"
+      ],
+      "cvss": 5.9
+    }
+  ],
+  "osv_packages_queried": 160,
+  "finished": "2026-11-29T15:04:52"
+}

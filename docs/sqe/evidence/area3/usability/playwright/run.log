@@ -1,0 +1,35 @@
+  ok 5 [chromium] › usability\keyboard-findings.spec.ts:76:3 › D-UX-05 /consume: the typed amount stays visible when the amount is flagged invalid (3.1s)
+  ok 6 [chromium] › usability\w1-purchase-keyboard.spec.ts:41:1 › W1 purchase - keyboard only: Tab/Shift+Tab order, Space/Enter submit, toast + API read-back (4.2s)
+  ok 7 [chromium] › usability\w2-consume-reject-correct.spec.ts:32:1 › W2 consume - BR-01 over-stock amount rejected with corrective message, then corrected and saved (3.6s)
+  x  8 [chromium] › usability\w2-consume-reject-correct.spec.ts:92:1 › W2 consume - server-side BR-01 rejection explains the available amount (known defect D-UX-01) (3.3s)
+
+  8 passed (44.3s)
+docs/sqe/evidence/area3/usability/playwright:
+d-ux-02-purchase-empty-product-tab.json
+d-ux-04-not-allowed-menu-keyboard.json
+d-ux-05-amount-width-consume.json
+d-ux-05-amount-width-purchase.json
+fix-consume-not-allowed-menu-keyboard.json
+html-report
+junit.xml
+results.json
+test-results
+w1-keyboard-focus-order.json
+w2-rejection-correction.json
+w2-server-rejection-message.json
+
+docs/sqe/evidence/area3/usability/playwright-run1:
+d-ux-02-purchase-empty-product-tab.json
+d-ux-04-not-allowed-menu-keyboard.json
+d-ux-05-amount-width-consume.json
+d-ux-05-amount-width-purchase.json
+fix-consume-not-allowed-menu-keyboard.json
+html-report
+junit.xml
+results.json
+run.log
+w1-keyboard-focus-order.json
+w2-rejection-correction.json
+w2-server-rejection-message.json
+
+[exited with code 0]

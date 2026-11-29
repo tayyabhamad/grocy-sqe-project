@@ -1,0 +1,15 @@
+{
+  "id": "AC-20",
+  "role": "clerk — Purchasing Clerk (STOCK_PURCHASE)",
+  "action": "GET /api/objects/api_keys and /api/objects/sessions",
+  "channel": "API",
+  "expected": "Denied",
+  "expectedDetail": "refused (entity not listable), no key material",
+  "observed": "Denied",
+  "observedDetail": "api_keys HTTP 400, sessions HTTP 400, key material in body=false",
+  "evidence": "body: \"{\"error_message\":\"Entity does not exist or is not exposed\"}\"",
+  "linked": "api_keys / sessions tables",
+  "verdict": "PASS",
+  "recorded_at": "2026-11-29T10:53:36.275Z",
+  "base_url": "http://127.0.0.1:18084"
+}

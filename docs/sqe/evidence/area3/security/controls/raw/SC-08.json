@@ -1,0 +1,12 @@
+{
+  "id": "SC-08",
+  "control": "CSRF protection",
+  "check": "POST …/add with valid session cookie but Content-Type application/x-www-form-urlencoded",
+  "expected": "rejected (400 Bad Content-Type), stock unchanged",
+  "observed": "HTTP 400; stock 4 -> 4",
+  "meetsExpectation": true,
+  "evidence": "body: \"{\"error_message\":\"Bad Content-Type\",\"error_details\":{\"stack_trace\":\"#0 E:\\\\Fast_\"",
+  "source": "controllers/Api/BaseApiController.php GetParsedAndFilteredRequestBody() (Content-Type must be application/json) + SameSite=Lax cookie; no anti-CSRF token anywhere",
+  "recorded_at": "2026-11-29T10:53:43.044Z",
+  "base_url": "http://127.0.0.1:18084"
+}

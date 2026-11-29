@@ -1,0 +1,13 @@
+{
+  "id": "SC-10",
+  "control": "Data integrity of the shared record (W1/W2 undo)",
+  "check": "clerk buys 1, manager buys 1 identical, manager undoes only his booking",
+  "expected": "stock 4 -> 6 -> 5; clerk's booking still backed by stock",
+  "observed": "stock 4 -> 6 -> 4 (undo HTTP 204); clerk booking 9 undone=0, stock_id=6b0c04374fd95",
+  "meetsExpectation": false,
+  "evidence": "API reads of /api/stock/products/1 and /api/stock/bookings/{id}",
+  "source": "services/StockService.php CompactStockEntries() L1780, UndoBooking() L1485",
+  "defect": "D-SEC-03",
+  "recorded_at": "2026-11-29T10:53:43.750Z",
+  "base_url": "http://127.0.0.1:18084"
+}

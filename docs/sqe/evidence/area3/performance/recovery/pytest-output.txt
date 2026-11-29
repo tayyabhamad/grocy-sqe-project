@@ -1,0 +1,17 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\tests\team\performance\.venv\Scripts\python.exe
+rootdir: E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\tests\team\performance\recovery
+configfile: pytest.ini
+collecting ... collected 5 items
+
+tests\team\performance\recovery\test_storage_failure_recovery.py::test_w1_purchase_storage_failure_is_atomic_and_retry_is_clean XFAIL [ 20%]
+tests\team\performance\recovery\test_storage_failure_recovery.py::test_w1_purchase_storage_failure_observed_behaviour PASSED [ 40%]
+tests\team\performance\recovery\test_storage_failure_recovery.py::test_w2_consume_storage_failure_is_atomic_and_retry_is_clean XFAIL [ 60%]
+tests\team\performance\recovery\test_storage_failure_recovery.py::test_w2_consume_storage_failure_observed_behaviour PASSED [ 80%]
+tests\team\performance\recovery\test_storage_failure_recovery.py::test_transient_lock_is_absorbed_without_duplicates PASSED [100%]
+
+- generated xml file: E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\docs\sqe\evidence\area3\performance\recovery\junit.xml -
+=========================== short test summary info ===========================
+XFAIL tests\team\performance\recovery\test_storage_failure_recovery.py::test_w1_purchase_storage_failure_is_atomic_and_retry_is_clean - D-PERF-01: stock bookings are not atomic - StockService writes the stock_log row and the stock row in separate autocommit statements, so a storage failure between them leaves an orphan booking and the retry duplicates it in the journal
+XFAIL tests\team\performance\recovery\test_storage_failure_recovery.py::test_w2_consume_storage_failure_is_atomic_and_retry_is_clean - D-PERF-01: stock bookings are not atomic - StockService writes the stock_log row and the stock row in separate autocommit statements, so a storage failure between them leaves an orphan booking and the retry duplicates it in the journal
+======================== 3 passed, 2 xfailed in 7.20s =========================

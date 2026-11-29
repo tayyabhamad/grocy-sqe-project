@@ -1,0 +1,8 @@
+
+Running 3 tests using 1 worker
+
+  ok 1 [zap-workflows] › security\zap-workflows.spec.ts:44:1 › ZAP-W0 anonymous: login page and a rejected login (4.3s)
+  ok 2 [zap-workflows] › security\zap-workflows.spec.ts:53:1 › ZAP-W1/W2 manager: purchase and consume through the UI, view journal, logout (1.0m)
+  ok 3 [zap-workflows] › security\zap-workflows.spec.ts:62:1 › ZAP-W1/W2 clerk: purchase allowed, consume rejected, view journal, logout (59.8s)
+
+  3 passed (2.2m)

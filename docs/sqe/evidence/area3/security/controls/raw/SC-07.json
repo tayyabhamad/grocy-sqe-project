@@ -1,0 +1,12 @@
+{
+  "id": "SC-07",
+  "control": "Authentication",
+  "check": "Response to wrong password vs unknown user",
+  "expected": "identical generic response, no session cookie",
+  "observed": "wrong password: 302 → http://127.0.0.1:18084/login?invalid=true; unknown user: 302 → http://127.0.0.1:18084/login?invalid=true; session cookie issued=false",
+  "meetsExpectation": true,
+  "evidence": "two POST /login requests (one each)",
+  "source": "controllers/LoginController.php ProcessLogin(), DefaultAuthMiddleware::ProcessLogin()",
+  "recorded_at": "2026-11-29T10:53:41.165Z",
+  "base_url": "http://127.0.0.1:18084"
+}

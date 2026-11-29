@@ -1,0 +1,50 @@
+{
+  "before": {
+    "api_status": 200,
+    "api_stock_amount": 0.0,
+    "stock_rows": [],
+    "stock_sum": 0.0,
+    "stock_log_rows": [],
+    "active_purchase_bookings": [],
+    "active_consume_bookings": [],
+    "journal_net_amount": 0.0,
+    "orphan_purchase_bookings": []
+  },
+  "status": 200,
+  "elapsed_s": 2.062,
+  "after": {
+    "api_status": 200,
+    "api_stock_amount": 3.0,
+    "stock_rows": [
+      {
+        "id": 3,
+        "amount": 3,
+        "stock_id": "6b0c04449ab99"
+      }
+    ],
+    "stock_sum": 3.0,
+    "stock_log_rows": [
+      {
+        "id": 3,
+        "amount": 3,
+        "transaction_type": "purchase",
+        "stock_id": "6b0c04449ab99",
+        "undone": 0,
+        "transaction_id": "6b0c04449ab94"
+      }
+    ],
+    "active_purchase_bookings": [
+      {
+        "id": 3,
+        "amount": 3,
+        "transaction_type": "purchase",
+        "stock_id": "6b0c04449ab99",
+        "undone": 0,
+        "transaction_id": "6b0c04449ab94"
+      }
+    ],
+    "active_consume_bookings": [],
+    "journal_net_amount": 3.0,
+    "orphan_purchase_bookings": []
+  }
+}

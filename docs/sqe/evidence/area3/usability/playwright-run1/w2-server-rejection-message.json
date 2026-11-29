@@ -1,0 +1,8 @@
+{
+  "test": "W2 consume - server-side BR-01 rejection explains the available amount (known defect D-UX-01)",
+  "serverStockWhenSubmitted": 2,
+  "submittedAmount": 4,
+  "toastText": "× Error while saving, probably this item already exists Click to show technical details",
+  "stockAfter": 2,
+  "recordedAt": "2026-11-29T10:08:06.103Z"
+}

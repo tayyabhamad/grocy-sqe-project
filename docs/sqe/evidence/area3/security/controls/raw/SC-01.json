@@ -1,0 +1,12 @@
+{
+  "id": "SC-01",
+  "control": "Session management",
+  "check": "Attributes of grocy_session_access_token",
+  "expected": "HttpOnly, SameSite=Lax or Strict, session cookie; Secure when served over HTTPS",
+  "observed": "HttpOnly=true, SameSite=Lax, Secure=false, expires=session, path=/",
+  "meetsExpectation": true,
+  "evidence": "Playwright context.cookies() after UI login",
+  "source": "middleware/Auth/BaseAuthMiddleware.php SetSessionCookie()",
+  "recorded_at": "2026-11-29T10:53:38.096Z",
+  "base_url": "http://127.0.0.1:18084"
+}

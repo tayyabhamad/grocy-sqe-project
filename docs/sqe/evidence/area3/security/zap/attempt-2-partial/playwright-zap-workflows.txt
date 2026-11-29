@@ -1,0 +1,54 @@
+
+Running 3 tests using 1 worker
+
+  ok 1 [zap-workflows] › security\zap-workflows.spec.ts:40:1 › ZAP-W0 anonymous: login page and a rejected login (4.0s)
+  x  2 [zap-workflows] › security\zap-workflows.spec.ts:49:1 › ZAP-W1/W2 manager: purchase and consume through the UI, view journal, logout (3.0m)
+  x  3 [zap-workflows] › security\zap-workflows.spec.ts:58:1 › ZAP-W1/W2 clerk: purchase allowed, consume rejected, view journal, logout (3.0m)
+
+
+  1) [zap-workflows] › security\zap-workflows.spec.ts:49:1 › ZAP-W1/W2 manager: purchase and consume through the UI, view journal, logout 
+
+    Test timeout of 180000ms exceeded.
+
+    Error: locator.waitFor: Test timeout of 180000ms exceeded.
+    Call log:
+      - waiting for locator('#toast-container .toast').first() to be visible
+
+
+      18 |     page.locator('#save-purchase-button').click(),
+      19 |   ]);
+    > 20 |   await page.locator('#toast-container .toast').first().waitFor({ state: 'visible' });
+         |                                                         ^
+      21 |   return post.status();
+      22 | }
+      23 |
+        at purchaseViaUi (E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\tests\team\security\zap-workflows.spec.ts:20:57)
+        at E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\tests\team\security\zap-workflows.spec.ts:51:10
+
+    Error Context: security\.test-results\zap-workflows-ZAP-W1-W2-ma-42da7--the-UI-view-journal-logout-zap-workflows\error-context.md
+
+  2) [zap-workflows] › security\zap-workflows.spec.ts:58:1 › ZAP-W1/W2 clerk: purchase allowed, consume rejected, view journal, logout 
+
+    Test timeout of 180000ms exceeded.
+
+    Error: locator.waitFor: Test timeout of 180000ms exceeded.
+    Call log:
+      - waiting for locator('#toast-container .toast').first() to be visible
+
+
+      18 |     page.locator('#save-purchase-button').click(),
+      19 |   ]);
+    > 20 |   // The booking request/response is what ZAP needs to see; the toast is only waited for briefly because
+         |                                                         ^
+      21 |   // pages proxied through ZAP on a busy machine can take very long to finish their follow-up requests.
+      22 |   await page.locator('#toast-container .toast').first().waitFor({ state: 'visible', timeout: 20_000 }).catch(() => undefined);
+      23 |   return post.status();
+        at purchaseViaUi (E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\tests\team\security\zap-workflows.spec.ts:20:57)
+        at E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\tests\team\security\zap-workflows.spec.ts:60:10
+
+    Error Context: security\.test-results\zap-workflows-ZAP-W1-W2-cl-f4abd-ejected-view-journal-logout-zap-workflows\error-context.md
+
+  2 failed
+    [zap-workflows] › security\zap-workflows.spec.ts:49:1 › ZAP-W1/W2 manager: purchase and consume through the UI, view journal, logout 
+    [zap-workflows] › security\zap-workflows.spec.ts:58:1 › ZAP-W1/W2 clerk: purchase allowed, consume rejected, view journal, logout 
+  1 passed (6.1m)

@@ -1,0 +1,16 @@
+{
+  "id": "AC-17",
+  "role": "manager — Inventory Manager (STOCK)",
+  "action": "Open user administration /users",
+  "channel": "UI",
+  "expected": "Denied",
+  "expectedDetail": "HTTP 403 (needs USERS_READ)",
+  "observed": "Denied",
+  "observedDetail": "HTTP 403",
+  "evidence": "page text: \" Stock overview Shopping list Recipes Meal plan Chores overview Tasks Batteries overview E\"",
+  "screenshot": "evidence/area3/security/access-matrix/screenshots/AC-17.png",
+  "linked": "Roles table (user admin denied)",
+  "verdict": "PASS",
+  "recorded_at": "2026-11-29T10:53:35.933Z",
+  "base_url": "http://127.0.0.1:18084"
+}

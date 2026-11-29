@@ -1,0 +1,16 @@
+{
+  "id": "AC-15",
+  "role": "clerk — Purchasing Clerk (STOCK_PURCHASE)",
+  "action": "Open stock journal /stockjournal",
+  "channel": "UI",
+  "expected": "Allowed",
+  "expectedDetail": "HTTP 200, journal table shown (clerk may view stock)",
+  "observed": "Allowed",
+  "observedDetail": "HTTP 200, #stock-journal-table visible=true",
+  "evidence": "page.goto status + DOM",
+  "screenshot": "evidence/area3/security/access-matrix/screenshots/AC-15.png",
+  "linked": "FR-09, FR-11",
+  "verdict": "PASS",
+  "recorded_at": "2026-11-29T10:53:30.896Z",
+  "base_url": "http://127.0.0.1:18084"
+}

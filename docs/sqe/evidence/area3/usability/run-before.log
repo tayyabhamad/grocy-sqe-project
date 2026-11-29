@@ -1,0 +1,7 @@
+[before] purchase             LH a11y=64 bp=100 seo=50 | axe rules=10 nodes=51 | product-picked: axe rules=9 nodes=63
+[before] consume              LH a11y=54 bp=100 seo=50 | axe rules=11 nodes=44 | product-picked: axe rules=10 nodes=58
+[before] stockjournal         LH a11y=70 bp=100 seo=50 | axe rules=10 nodes=49
+[before] stockoverview        LH a11y=70 bp=100 seo=50 | axe rules=10 nodes=55
+[before] stockoverview-clerk  LH a11y=70 bp=100 seo=50 | axe rules=10 nodes=60
+[before] merged distinct issues: 16 (both tools: 9, axe only: 4, Lighthouse only: 3)
+[before] reports written to E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\docs\sqe\evidence\area3\usability\before

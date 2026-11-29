@@ -1,0 +1,15 @@
+{
+  "id": "AC-02",
+  "role": "anonymous (no API key)",
+  "action": "Read product stock GET /api/stock/products/1",
+  "channel": "API",
+  "expected": "Denied",
+  "expectedDetail": "HTTP 401",
+  "observed": "Denied",
+  "observedDetail": "HTTP 401",
+  "evidence": "body: \"\"",
+  "linked": "FR-11",
+  "verdict": "PASS",
+  "recorded_at": "2026-11-29T10:52:34.190Z",
+  "base_url": "http://127.0.0.1:18084"
+}

@@ -1,0 +1,9 @@
+| Screen | LH a11y before → after | LH best-practices | LH SEO | axe rules before → after | axe nodes before → after | Resolved axe rules | Remaining axe rules (nodes) |
+|---|---|---|---|---|---|---|---|
+| purchase | 64 → 64 | 100 → 100 | 50 → 50 | 10 → 10 | 51 → 51 | — | color-contrast(7), empty-heading(1), heading-order(1), image-alt(1), label(4), landmark-one-main(1), link-name(5), list(1), page-has-heading-one(1), region(29) |
+| **consume** (fixed) | 54 → 100 | 100 → 100 | 50 → 58 | 11 → 0 | 44 → 0 | color-contrast, empty-heading, heading-order, image-alt, label, landmark-one-main, link-name, list, page-has-heading-one, region, select-name | — |
+| stockjournal | 70 → 70 | 100 → 100 | 50 → 50 | 10 → 10 | 49 → 49 | — | button-name(3), color-contrast(6), empty-table-header(2), image-alt(1), landmark-one-main(1), link-name(7), list(1), page-has-heading-one(1), region(22), select-name(5) |
+| stockoverview | 70 → 70 | 100 → 100 | 50 → 50 | 10 → 10 | 55 → 55 | — | button-name(4), color-contrast(7), empty-table-header(2), image-alt(1), landmark-one-main(1), link-name(5), list(1), page-has-heading-one(1), region(30), select-name(3) |
+| stockoverview-clerk | 70 → 70 | 100 → 100 | 50 → 50 | 10 → 10 | 60 → 60 | — | button-name(4), color-contrast(12), empty-table-header(2), image-alt(1), landmark-one-main(1), link-name(5), list(1), page-has-heading-one(1), region(30), select-name(3) |
+| purchase (product-picked, axe only) | — | — | — | 9 → 9 | 63 → 63 | — | color-contrast(9), heading-order(1), image-alt(1), label(4), landmark-one-main(1), link-name(5), list(1), page-has-heading-one(1), region(40) |
+| consume (product-picked, axe only) | — | — | — | 10 → 0 | 58 → 0 | color-contrast, heading-order, image-alt, label, landmark-one-main, link-name, list, page-has-heading-one, region, select-name | — |

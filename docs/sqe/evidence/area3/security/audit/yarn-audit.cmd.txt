@@ -1,0 +1,5 @@
+$ npx.cmd --yes yarn@1.22.22 audit --json --groups dependencies
+# exit code 4
+
+--- stderr ---
+

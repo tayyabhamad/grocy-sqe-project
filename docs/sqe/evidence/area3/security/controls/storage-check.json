@@ -1,0 +1,74 @@
+{
+  "db": "instances\\sec\\grocy.db",
+  "users": [
+    {
+      "username": "admin",
+      "hash_scheme": "argon2id",
+      "hash_length": 97
+    },
+    {
+      "username": "manager",
+      "hash_scheme": "argon2id",
+      "hash_length": 97
+    },
+    {
+      "username": "clerk",
+      "hash_scheme": "argon2id",
+      "hash_length": 97
+    }
+  ],
+  "api_keys": [
+    {
+      "user_id": 1,
+      "expires": "2999-12-31 23:59:59",
+      "key_type": "default",
+      "length": 48,
+      "stored_as_plaintext": true,
+      "prefix": "sqe-\u2026"
+    },
+    {
+      "user_id": 2,
+      "expires": "2999-12-31 23:59:59",
+      "key_type": "default",
+      "length": 48,
+      "stored_as_plaintext": true,
+      "prefix": "sqe-\u2026"
+    },
+    {
+      "user_id": 3,
+      "expires": "2999-12-31 23:59:59",
+      "key_type": "default",
+      "length": 48,
+      "stored_as_plaintext": true,
+      "prefix": "sqe-\u2026"
+    }
+  ],
+  "sessions": [
+    {
+      "user_id": 2,
+      "token_type": 1,
+      "token_hash_is_sha256_hex": true,
+      "expires": "2026-12-09 10:06:55"
+    },
+    {
+      "user_id": 3,
+      "token_type": 1,
+      "token_hash_is_sha256_hex": true,
+      "expires": "2026-12-09 10:09:57"
+    }
+  ],
+  "user_permissions": [
+    {
+      "user": "admin",
+      "permission": "ADMIN"
+    },
+    {
+      "user": "manager",
+      "permission": "STOCK"
+    },
+    {
+      "user": "clerk",
+      "permission": "STOCK_PURCHASE"
+    }
+  ]
+}

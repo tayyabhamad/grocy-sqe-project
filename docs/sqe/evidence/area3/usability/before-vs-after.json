@@ -1,0 +1,350 @@
+{
+  "before": "2026-11-29T09:49:24.274Z",
+  "after": "2026-11-29T10:04:49.842Z",
+  "fixedScreen": "consume",
+  "rows": [
+    {
+      "slug": "purchase",
+      "lighthouseBefore": {
+        "accessibility": 64,
+        "best-practices": 100,
+        "seo": 50
+      },
+      "lighthouseAfter": {
+        "accessibility": 64,
+        "best-practices": 100,
+        "seo": 50
+      },
+      "axeRulesBefore": 10,
+      "axeRulesAfter": 10,
+      "axeNodesBefore": 51,
+      "axeNodesAfter": 51,
+      "lhFailedBefore": [
+        "color-contrast",
+        "heading-order",
+        "image-alt",
+        "label",
+        "landmark-one-main",
+        "link-name",
+        "list",
+        "meta-description",
+        "is-crawlable"
+      ],
+      "lhFailedAfter": [
+        "color-contrast",
+        "heading-order",
+        "image-alt",
+        "label",
+        "landmark-one-main",
+        "link-name",
+        "list",
+        "meta-description",
+        "is-crawlable"
+      ],
+      "resolvedRules": [],
+      "remainingRules": [
+        "color-contrast(7)",
+        "empty-heading(1)",
+        "heading-order(1)",
+        "image-alt(1)",
+        "label(4)",
+        "landmark-one-main(1)",
+        "link-name(5)",
+        "list(1)",
+        "page-has-heading-one(1)",
+        "region(29)"
+      ],
+      "newRules": [],
+      "resolvedLighthouseAudits": []
+    },
+    {
+      "slug": "consume",
+      "lighthouseBefore": {
+        "accessibility": 54,
+        "best-practices": 100,
+        "seo": 50
+      },
+      "lighthouseAfter": {
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 58
+      },
+      "axeRulesBefore": 11,
+      "axeRulesAfter": 0,
+      "axeNodesBefore": 44,
+      "axeNodesAfter": 0,
+      "lhFailedBefore": [
+        "color-contrast",
+        "heading-order",
+        "image-alt",
+        "label",
+        "landmark-one-main",
+        "link-name",
+        "list",
+        "select-name",
+        "meta-description",
+        "is-crawlable"
+      ],
+      "lhFailedAfter": [
+        "meta-description",
+        "is-crawlable"
+      ],
+      "resolvedRules": [
+        "color-contrast",
+        "empty-heading",
+        "heading-order",
+        "image-alt",
+        "label",
+        "landmark-one-main",
+        "link-name",
+        "list",
+        "page-has-heading-one",
+        "region",
+        "select-name"
+      ],
+      "remainingRules": [],
+      "newRules": [],
+      "resolvedLighthouseAudits": [
+        "color-contrast",
+        "heading-order",
+        "image-alt",
+        "label",
+        "landmark-one-main",
+        "link-name",
+        "list",
+        "select-name"
+      ]
+    },
+    {
+      "slug": "stockjournal",
+      "lighthouseBefore": {
+        "accessibility": 70,
+        "best-practices": 100,
+        "seo": 50
+      },
+      "lighthouseAfter": {
+        "accessibility": 70,
+        "best-practices": 100,
+        "seo": 50
+      },
+      "axeRulesBefore": 10,
+      "axeRulesAfter": 10,
+      "axeNodesBefore": 49,
+      "axeNodesAfter": 49,
+      "lhFailedBefore": [
+        "button-name",
+        "color-contrast",
+        "image-alt",
+        "landmark-one-main",
+        "link-name",
+        "list",
+        "select-name",
+        "td-has-header",
+        "meta-description",
+        "is-crawlable"
+      ],
+      "lhFailedAfter": [
+        "button-name",
+        "color-contrast",
+        "image-alt",
+        "landmark-one-main",
+        "link-name",
+        "list",
+        "select-name",
+        "td-has-header",
+        "meta-description",
+        "is-crawlable"
+      ],
+      "resolvedRules": [],
+      "remainingRules": [
+        "button-name(3)",
+        "color-contrast(6)",
+        "empty-table-header(2)",
+        "image-alt(1)",
+        "landmark-one-main(1)",
+        "link-name(7)",
+        "list(1)",
+        "page-has-heading-one(1)",
+        "region(22)",
+        "select-name(5)"
+      ],
+      "newRules": [],
+      "resolvedLighthouseAudits": []
+    },
+    {
+      "slug": "stockoverview",
+      "lighthouseBefore": {
+        "accessibility": 70,
+        "best-practices": 100,
+        "seo": 50
+      },
+      "lighthouseAfter": {
+        "accessibility": 70,
+        "best-practices": 100,
+        "seo": 50
+      },
+      "axeRulesBefore": 10,
+      "axeRulesAfter": 10,
+      "axeNodesBefore": 55,
+      "axeNodesAfter": 55,
+      "lhFailedBefore": [
+        "button-name",
+        "color-contrast",
+        "image-alt",
+        "landmark-one-main",
+        "link-name",
+        "list",
+        "select-name",
+        "td-has-header",
+        "meta-description",
+        "is-crawlable"
+      ],
+      "lhFailedAfter": [
+        "button-name",
+        "color-contrast",
+        "image-alt",
+        "landmark-one-main",
+        "link-name",
+        "list",
+        "select-name",
+        "td-has-header",
+        "meta-description",
+        "is-crawlable"
+      ],
+      "resolvedRules": [],
+      "remainingRules": [
+        "button-name(4)",
+        "color-contrast(7)",
+        "empty-table-header(2)",
+        "image-alt(1)",
+        "landmark-one-main(1)",
+        "link-name(5)",
+        "list(1)",
+        "page-has-heading-one(1)",
+        "region(30)",
+        "select-name(3)"
+      ],
+      "newRules": [],
+      "resolvedLighthouseAudits": []
+    },
+    {
+      "slug": "stockoverview-clerk",
+      "lighthouseBefore": {
+        "accessibility": 70,
+        "best-practices": 100,
+        "seo": 50
+      },
+      "lighthouseAfter": {
+        "accessibility": 70,
+        "best-practices": 100,
+        "seo": 50
+      },
+      "axeRulesBefore": 10,
+      "axeRulesAfter": 10,
+      "axeNodesBefore": 60,
+      "axeNodesAfter": 60,
+      "lhFailedBefore": [
+        "button-name",
+        "color-contrast",
+        "image-alt",
+        "landmark-one-main",
+        "link-name",
+        "list",
+        "select-name",
+        "td-has-header",
+        "meta-description",
+        "is-crawlable"
+      ],
+      "lhFailedAfter": [
+        "button-name",
+        "color-contrast",
+        "image-alt",
+        "landmark-one-main",
+        "link-name",
+        "list",
+        "select-name",
+        "td-has-header",
+        "meta-description",
+        "is-crawlable"
+      ],
+      "resolvedRules": [],
+      "remainingRules": [
+        "button-name(4)",
+        "color-contrast(12)",
+        "empty-table-header(2)",
+        "image-alt(1)",
+        "landmark-one-main(1)",
+        "link-name(5)",
+        "list(1)",
+        "page-has-heading-one(1)",
+        "region(30)",
+        "select-name(3)"
+      ],
+      "newRules": [],
+      "resolvedLighthouseAudits": []
+    }
+  ],
+  "stateRows": [
+    {
+      "slug": "purchase (product-picked, axe only)",
+      "before": {
+        "state": "product-picked",
+        "violatedRules": 9,
+        "violationNodes": 63,
+        "rules": [
+          "color-contrast(9)",
+          "heading-order(1)",
+          "image-alt(1)",
+          "label(4)",
+          "landmark-one-main(1)",
+          "link-name(5)",
+          "list(1)",
+          "page-has-heading-one(1)",
+          "region(40)"
+        ]
+      },
+      "after": {
+        "state": "product-picked",
+        "violatedRules": 9,
+        "violationNodes": 63,
+        "rules": [
+          "color-contrast(9)",
+          "heading-order(1)",
+          "image-alt(1)",
+          "label(4)",
+          "landmark-one-main(1)",
+          "link-name(5)",
+          "list(1)",
+          "page-has-heading-one(1)",
+          "region(40)"
+        ]
+      }
+    },
+    {
+      "slug": "consume (product-picked, axe only)",
+      "before": {
+        "state": "product-picked",
+        "violatedRules": 10,
+        "violationNodes": 58,
+        "rules": [
+          "color-contrast(9)",
+          "heading-order(1)",
+          "image-alt(1)",
+          "label(2)",
+          "landmark-one-main(1)",
+          "link-name(5)",
+          "list(1)",
+          "page-has-heading-one(1)",
+          "region(36)",
+          "select-name(1)"
+        ]
+      },
+      "after": {
+        "state": "product-picked",
+        "violatedRules": 0,
+        "violationNodes": 0,
+        "rules": []
+      }
+    }
+  ]
+}

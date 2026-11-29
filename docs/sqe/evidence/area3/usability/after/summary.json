@@ -1,0 +1,282 @@
+{
+  "label": "after",
+  "baseUrl": "http://127.0.0.1:18083",
+  "startedAt": "2026-11-29T10:04:49.842Z",
+  "tools": {
+    "lighthouse": "13.6.0",
+    "axeCore": "4.14.1",
+    "chromium": "159.0.8154.6",
+    "lighthouseCategories": [
+      "accessibility",
+      "best-practices",
+      "seo"
+    ],
+    "lighthouseConfig": "desktop",
+    "axeTags": [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21a",
+      "wcag21aa",
+      "best-practice"
+    ]
+  },
+  "screens": [
+    {
+      "slug": "purchase",
+      "path": "/purchase",
+      "role": "manager",
+      "useCases": [
+        "UC-01",
+        "UC-05"
+      ],
+      "finalUrl": "http://127.0.0.1:18083/purchase",
+      "lighthouse": {
+        "accessibility": 64,
+        "best-practices": 100,
+        "seo": 50
+      },
+      "lighthouseFailedAudits": [
+        "color-contrast",
+        "heading-order",
+        "image-alt",
+        "label",
+        "landmark-one-main",
+        "link-name",
+        "list",
+        "meta-description",
+        "is-crawlable"
+      ],
+      "axe": {
+        "violatedRules": 10,
+        "violationNodes": 51,
+        "incompleteRules": 1,
+        "passedRules": 25,
+        "byImpact": {
+          "serious": 3,
+          "minor": 1,
+          "moderate": 4,
+          "critical": 2
+        },
+        "rules": [
+          "color-contrast(7)",
+          "empty-heading(1)",
+          "heading-order(1)",
+          "image-alt(1)",
+          "label(4)",
+          "landmark-one-main(1)",
+          "link-name(5)",
+          "list(1)",
+          "page-has-heading-one(1)",
+          "region(29)"
+        ],
+        "states": [
+          {
+            "state": "product-picked",
+            "violatedRules": 9,
+            "violationNodes": 63,
+            "rules": [
+              "color-contrast(9)",
+              "heading-order(1)",
+              "image-alt(1)",
+              "label(4)",
+              "landmark-one-main(1)",
+              "link-name(5)",
+              "list(1)",
+              "page-has-heading-one(1)",
+              "region(40)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "consume",
+      "path": "/consume",
+      "role": "manager",
+      "useCases": [
+        "UC-03",
+        "UC-04"
+      ],
+      "finalUrl": "http://127.0.0.1:18083/consume",
+      "lighthouse": {
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 58
+      },
+      "lighthouseFailedAudits": [
+        "meta-description",
+        "is-crawlable"
+      ],
+      "axe": {
+        "violatedRules": 0,
+        "violationNodes": 0,
+        "incompleteRules": 1,
+        "passedRules": 40,
+        "byImpact": {},
+        "rules": [],
+        "states": [
+          {
+            "state": "product-picked",
+            "violatedRules": 0,
+            "violationNodes": 0,
+            "rules": []
+          }
+        ]
+      }
+    },
+    {
+      "slug": "stockjournal",
+      "path": "/stockjournal",
+      "role": "manager",
+      "useCases": [
+        "UC-02"
+      ],
+      "finalUrl": "http://127.0.0.1:18083/stockjournal",
+      "lighthouse": {
+        "accessibility": 70,
+        "best-practices": 100,
+        "seo": 50
+      },
+      "lighthouseFailedAudits": [
+        "button-name",
+        "color-contrast",
+        "image-alt",
+        "landmark-one-main",
+        "link-name",
+        "list",
+        "select-name",
+        "td-has-header",
+        "meta-description",
+        "is-crawlable"
+      ],
+      "axe": {
+        "violatedRules": 10,
+        "violationNodes": 49,
+        "incompleteRules": 2,
+        "passedRules": 33,
+        "byImpact": {
+          "critical": 3,
+          "serious": 3,
+          "minor": 1,
+          "moderate": 3
+        },
+        "rules": [
+          "button-name(3)",
+          "color-contrast(6)",
+          "empty-table-header(2)",
+          "image-alt(1)",
+          "landmark-one-main(1)",
+          "link-name(7)",
+          "list(1)",
+          "page-has-heading-one(1)",
+          "region(22)",
+          "select-name(5)"
+        ],
+        "states": []
+      }
+    },
+    {
+      "slug": "stockoverview",
+      "path": "/stockoverview",
+      "role": "manager",
+      "useCases": [
+        "UC-06 (key screen)"
+      ],
+      "finalUrl": "http://127.0.0.1:18083/stockoverview",
+      "lighthouse": {
+        "accessibility": 70,
+        "best-practices": 100,
+        "seo": 50
+      },
+      "lighthouseFailedAudits": [
+        "button-name",
+        "color-contrast",
+        "image-alt",
+        "landmark-one-main",
+        "link-name",
+        "list",
+        "select-name",
+        "td-has-header",
+        "meta-description",
+        "is-crawlable"
+      ],
+      "axe": {
+        "violatedRules": 10,
+        "violationNodes": 55,
+        "incompleteRules": 2,
+        "passedRules": 33,
+        "byImpact": {
+          "critical": 3,
+          "serious": 3,
+          "minor": 1,
+          "moderate": 3
+        },
+        "rules": [
+          "button-name(4)",
+          "color-contrast(7)",
+          "empty-table-header(2)",
+          "image-alt(1)",
+          "landmark-one-main(1)",
+          "link-name(5)",
+          "list(1)",
+          "page-has-heading-one(1)",
+          "region(30)",
+          "select-name(3)"
+        ],
+        "states": []
+      }
+    },
+    {
+      "slug": "stockoverview-clerk",
+      "path": "/stockoverview",
+      "role": "clerk",
+      "useCases": [
+        "UC-06 (clerk)"
+      ],
+      "finalUrl": "http://127.0.0.1:18083/stockoverview",
+      "lighthouse": {
+        "accessibility": 70,
+        "best-practices": 100,
+        "seo": 50
+      },
+      "lighthouseFailedAudits": [
+        "button-name",
+        "color-contrast",
+        "image-alt",
+        "landmark-one-main",
+        "link-name",
+        "list",
+        "select-name",
+        "td-has-header",
+        "meta-description",
+        "is-crawlable"
+      ],
+      "axe": {
+        "violatedRules": 10,
+        "violationNodes": 60,
+        "incompleteRules": 2,
+        "passedRules": 33,
+        "byImpact": {
+          "critical": 3,
+          "serious": 3,
+          "minor": 1,
+          "moderate": 3
+        },
+        "rules": [
+          "button-name(4)",
+          "color-contrast(12)",
+          "empty-table-header(2)",
+          "image-alt(1)",
+          "landmark-one-main(1)",
+          "link-name(5)",
+          "list(1)",
+          "page-has-heading-one(1)",
+          "region(30)",
+          "select-name(3)"
+        ],
+        "states": []
+      }
+    }
+  ],
+  "finishedAt": "2026-11-29T10:06:40.853Z"
+}

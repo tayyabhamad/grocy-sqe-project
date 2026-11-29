@@ -1,0 +1,7 @@
+$ E:\Fast_University\Semester 6\SQE\Final_Project\tools\php\php.exe E:\Fast_University\Semester 6\SQE\Final_Project\tools\composer.phar --version --no-ansi
+# exit code 0
+
+--- stderr ---
+PHP version 8.5.13 (E:\Fast_University\Semester 6\SQE\Final_Project\tools\php\php.exe)
+Run the "diagnose" command to get more detailed diagnostics output.
+

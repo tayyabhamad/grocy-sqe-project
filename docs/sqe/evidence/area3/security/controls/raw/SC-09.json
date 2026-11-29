@@ -1,0 +1,13 @@
+{
+  "id": "SC-09",
+  "control": "API-key handling",
+  "check": "GET /api/stock/products/1 with the key in the query string instead of the header",
+  "expected": "rejected (401) - keys only in the GROCY-API-KEY header",
+  "observed": "HTTP 200",
+  "meetsExpectation": false,
+  "evidence": "one GET request; key value is a synthetic seed key",
+  "source": "middleware/Auth/ApiKeyAuthMiddleware.php (\"Not recommended, but it's also possible…\"), services/ApiKeyService.php (plain-text compare)",
+  "defect": "D-SEC-05",
+  "recorded_at": "2026-11-29T10:53:43.142Z",
+  "base_url": "http://127.0.0.1:18084"
+}

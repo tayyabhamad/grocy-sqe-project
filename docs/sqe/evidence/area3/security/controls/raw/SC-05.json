@@ -1,0 +1,12 @@
+{
+  "id": "SC-05",
+  "control": "Error handling / information disclosure (A-03)",
+  "check": "Body of 400 business-rule rejection (BR-01)",
+  "expected": "HTTP 400 with a user-level message only",
+  "observed": "HTTP 400; leaks internals=false",
+  "meetsExpectation": true,
+  "evidence": "body: \"{\"error_message\":\"Amount to be consumed cannot be > current unopened stock amount (if supplied, at the desired location)\"}\"",
+  "source": "controllers/Api/BaseApiController.php GenericErrorResponse()",
+  "recorded_at": "2026-11-29T10:53:40.335Z",
+  "base_url": "http://127.0.0.1:18084"
+}

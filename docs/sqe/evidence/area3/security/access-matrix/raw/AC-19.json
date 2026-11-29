@@ -1,0 +1,15 @@
+{
+  "id": "AC-19",
+  "role": "manager — Inventory Manager (STOCK)",
+  "action": "GET /api/users (list users)",
+  "channel": "API",
+  "expected": "Denied",
+  "expectedDetail": "HTTP 403 (needs USERS_READ)",
+  "observed": "Denied",
+  "observedDetail": "HTTP 403",
+  "evidence": "body: \"{\"error_message\":\"Permission missing: USERS_READ\",\"error_details\":{\"stack_trace\":\"#0 E:\\\\F\"",
+  "linked": "Roles table (user admin denied)",
+  "verdict": "PASS",
+  "recorded_at": "2026-11-29T10:53:36.181Z",
+  "base_url": "http://127.0.0.1:18084"
+}

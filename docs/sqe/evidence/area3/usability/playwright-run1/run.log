@@ -1,0 +1,13 @@
+
+Running 8 tests using 1 worker
+
+  x  1 [chromium] › usability\keyboard-findings.spec.ts:26:1 › D-UX-02 purchase: Tab from the empty Product field moves on to the next field (9.4s)
+  x  2 [chromium] › usability\keyboard-findings.spec.ts:41:1 › D-UX-04 stock overview: menu entries without permission are not reachable/operable by keyboard (8.5s)
+  ok 3 [chromium] › usability\keyboard-findings.spec.ts:60:1 › Fix check /consume: greyed-out menu entries are out of the Tab order and marked aria-disabled (16.1s)
+  x  4 [chromium] › usability\keyboard-findings.spec.ts:76:3 › D-UX-05 /purchase: the typed amount stays visible when the amount is flagged invalid (9.1s)
+  ok 5 [chromium] › usability\keyboard-findings.spec.ts:76:3 › D-UX-05 /consume: the typed amount stays visible when the amount is flagged invalid (9.2s)
+  ok 6 [chromium] › usability\w1-purchase-keyboard.spec.ts:41:1 › W1 purchase - keyboard only: Tab/Shift+Tab order, Space/Enter submit, toast + API read-back (11.6s)
+  ok 7 [chromium] › usability\w2-consume-reject-correct.spec.ts:32:1 › W2 consume - BR-01 over-stock amount rejected with corrective message, then corrected and saved (8.0s)
+  x  8 [chromium] › usability\w2-consume-reject-correct.spec.ts:92:1 › W2 consume - server-side BR-01 rejection explains the available amount (known defect D-UX-01) (6.3s)
+
+  8 passed (1.4m)
