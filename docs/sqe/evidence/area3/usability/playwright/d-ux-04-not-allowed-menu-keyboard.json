@@ -1,0 +1,18 @@
+{
+  "screen": "/stockoverview",
+  "user": "manager",
+  "firstNotAllowedReached": {
+    "presses": 4,
+    "text": "Recipes",
+    "href": "http://127.0.0.1:18083/recipes",
+    "notAllowed": true
+  },
+  "tabSequence": [
+    "a.navbar-brand.py-0",
+    "Stock overview",
+    "Shopping list",
+    "Recipes"
+  ],
+  "urlAfterEnter": "/recipes",
+  "recordedAt": "2026-11-29T11:45:44.305Z"
+}

@@ -1,0 +1,12 @@
+{
+  "screen": "/purchase",
+  "pressedTab": 5,
+  "focusAfterEachTab": [
+    "#product_id_text_input",
+    "#product_id_text_input",
+    "#product_id_text_input",
+    "#product_id_text_input",
+    "#product_id_text_input"
+  ],
+  "recordedAt": "2026-11-29T11:45:40.121Z"
+}

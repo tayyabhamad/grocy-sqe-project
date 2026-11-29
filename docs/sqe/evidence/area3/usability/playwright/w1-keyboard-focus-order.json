@@ -1,0 +1,45 @@
+{
+  "test": "W1 purchase - keyboard only: Tab/Shift+Tab order, Space/Enter submit, toast + API read-back",
+  "screen": "/purchase",
+  "user": "manager",
+  "initialFocus": "#product_id_text_input",
+  "afterProductPicked": "#display_amount",
+  "expectedForward": [
+    "#best_before_date input",
+    "#price",
+    "#shopping_location_id_text_input",
+    "#location_id_text_input",
+    "#note",
+    "#save-purchase-button"
+  ],
+  "observedForward": [
+    "#best_before_date input",
+    "#price",
+    "#shopping_location_id_text_input",
+    "#location_id_text_input",
+    "#note",
+    "#save-purchase-button"
+  ],
+  "expectedBackward": [
+    "#note",
+    "#location_id_text_input",
+    "#shopping_location_id_text_input",
+    "#price",
+    "#best_before_date input",
+    "#display_amount"
+  ],
+  "observedBackward": [
+    "#note",
+    "#location_id_text_input",
+    "#shopping_location_id_text_input",
+    "#price",
+    "#best_before_date input",
+    "#display_amount"
+  ],
+  "controlsRemovedFromTabOrder": [
+    "#datetimepicker-shortcut",
+    "#price-type-unit-price",
+    "#price-type-total-price"
+  ],
+  "recordedAt": "2026-11-29T11:45:58.283Z"
+}
