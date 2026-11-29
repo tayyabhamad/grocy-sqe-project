@@ -138,8 +138,8 @@ test.describe('UC-02 Undo a stock booking', () => {
     expect(at(L.pantry)).toBe(4);
   });
 
-  test('UC-02-EXC3 [D-UC-01] purchase whose stock was partly consumed must not be undoable', async ({ page, api }, testInfo) => {
-    test.fail(true, 'D-UC-01: Grocy allows the undo (only later bookings with a correlation_id count as dependent), see docs/sqe/defects/found-e2e.md');
+  // D-UC-01 (= D-A1-01) was fixed in UndoBooking; this flow used test.fail() until the fix pull request.
+  test('UC-02-EXC3 [D-UC-01 fixed] purchase whose stock was partly consumed must not be undoable', async ({ page, api }, testInfo) => {
     const [purchase] = await api.purchase(P.keyboard, { amount: 10, best_before_date: '2999-12-31', location_id: L.warehouse });
     const [consume] = await api.consume(P.keyboard, { amount: 4 });
     expect(await api.stockAmount(P.keyboard)).toBe(6);

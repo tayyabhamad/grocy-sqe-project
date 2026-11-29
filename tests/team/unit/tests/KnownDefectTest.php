@@ -21,28 +21,8 @@ use PHPUnit\Framework\Attributes\TestDox;
 #[Group('known-defect')]
 final class KnownDefectTest extends StockTestCase
 {
-	#[Test]
-	#[TestDox('UT-KD-01 (D-A1-01, A-02, BR-04): undo of a purchase whose stock entry was partly consumed must be refused')]
-	public function undoPurchaseAfterPartialConsumeMustBeRefused(): void
-	{
-		$p = $this->fx->product();
-		$this->purchase($p, 10);
-		$purchase = $this->lastBookingId($p);
-		$this->consume($p, 4); // consume booking on the same stock_id, correlation_id = NULL
-
-		try
-		{
-			$this->stock()->UndoBooking($purchase);
-		}
-		catch (\Exception $e)
-		{
-			$this->assertSame('Booking has subsequent dependent bookings, undo not possible', $e->getMessage());
-		}
-
-		// Whatever happens, stock and journal must agree (shared-record invariant)
-		$this->assertSame($this->journalBalance($p), $this->stockAmount($p), 'stock and journal disagree after undo');
-		$this->assertEquals(0, $this->fx->scalar('SELECT undone FROM stock_log WHERE id = ?', [$purchase]), 'purchase must stay active');
-	}
+	// UT-KD-01 (D-A1-01) was moved to the default suite as UT-BR04-25 when the defect was fixed
+	// (pull request "Fix: undo of a partly consumed purchase"); see docs/sqe/defects/found-area1.md.
 
 	#[Test]
 	#[TestDox('UT-KD-02 (D-A1-02, FR-06/FR-08, BR-01): consume of more than the chosen stock entry holds must be rejected')]
