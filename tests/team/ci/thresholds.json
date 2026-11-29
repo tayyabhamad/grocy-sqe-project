@@ -1,23 +1,57 @@
 {
   "_comment": "Single source of truth for every CI gate threshold. Justification: docs/sqe/area1/ci-quality-gate.md",
   "coverage": {
-    "methods": ["AddProduct", "ConsumeProduct", "UndoBooking"],
+    "report": "build/coverage/cobertura.xml",
     "min_line": 100,
-    "min_branch": 100
+    "min_branch": 100,
+    "methods": "AddProduct:100:86,ConsumeProduct,UndoBooking,UndoTransaction,ProductExists,LocationExists",
+    "exclude_lines": "AddProduct:227-240,AddProduct:280-293",
+    "why": "100 % line+branch on every in-scope method; AddProduct branch floor 86 % because its 8 label-printer branches are out of scope (docs/sqe/area1/coverage.md section 3)"
   },
   "mutation": {
-    "min_msi": 0,
-    "min_covered_msi": 0
+    "min_msi": 97,
+    "min_covered_msi": 97,
+    "why": "floor of the measured 97.06 %; the remaining survivors are equivalent, so a lower MSI means a new real survivor (docs/sqe/area1/mutation.md)"
   },
   "sonar_gate": {
     "name": "SQE Gate",
     "conditions": [
-      {"metric": "bugs", "op": "GT", "error": "12", "why": "baseline has 12 upstream bugs; any new bug fails"},
-      {"metric": "vulnerabilities", "op": "GT", "error": "3", "why": "baseline has 3; any new vulnerability fails"},
-      {"metric": "security_rating", "op": "GT", "error": "3", "why": "baseline rating C (3); must not get worse"},
-      {"metric": "sqale_rating", "op": "GT", "error": "1", "why": "baseline maintainability A (1); must stay A"},
-      {"metric": "duplicated_lines_density", "op": "GT", "error": "14", "why": "baseline 13.6 %; allow < 0.5 pt drift"},
-      {"metric": "coverage", "op": "LT", "error": "0", "why": "set from the unit-test evidence"}
+      {
+        "metric": "bugs",
+        "op": "GT",
+        "error": "12",
+        "why": "baseline has 12 upstream bugs; any new bug fails"
+      },
+      {
+        "metric": "vulnerabilities",
+        "op": "GT",
+        "error": "3",
+        "why": "baseline has 3; any new vulnerability fails"
+      },
+      {
+        "metric": "security_rating",
+        "op": "GT",
+        "error": "3",
+        "why": "baseline rating C (3); must not get worse"
+      },
+      {
+        "metric": "sqale_rating",
+        "op": "GT",
+        "error": "1",
+        "why": "baseline maintainability A (1); must stay A"
+      },
+      {
+        "metric": "duplicated_lines_density",
+        "op": "GT",
+        "error": "14",
+        "why": "baseline 13.6 %; allow < 0.5 pt drift"
+      },
+      {
+        "metric": "coverage",
+        "op": "LT",
+        "error": "60",
+        "why": "StockService.php line coverage measured 61.7 % (in-scope methods 100 %, other stock actions out of scope); any drop below 60 % fails"
+      }
     ]
   }
 }

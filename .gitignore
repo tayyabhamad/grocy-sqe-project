@@ -16,3 +16,5 @@ __pycache__/
 .phpunit.result.cache
 /infection.log
 /docs/sqe/evidence/e2e/test-results/
+/tests/team/security/zap/.zap-home/
+.test-results/

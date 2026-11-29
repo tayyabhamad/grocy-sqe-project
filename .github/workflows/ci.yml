@@ -1,0 +1,144 @@
+# Area 1 quality gate: runs on every pull request to main and on every push to main.
+# Merge is blocked by branch protection unless every job below succeeds; "deploy" only runs
+# when all gates pass. Thresholds come from tests/team/ci/thresholds.json
+# (justified in docs/sqe/area1/ci-quality-gate.md). No continue-on-error, no "|| true".
+name: CI quality gate
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ secrets.GITHUB_TOKEN }}"}}'
+
+jobs:
+  unit-tests:
+    name: unit-tests (PHPUnit, statement + branch coverage)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.5"
+          extensions: pdo_sqlite, sqlite3, gd, intl, mbstring, fileinfo, curl, zip
+          coverage: xdebug
+          tools: composer:v2
+      - name: Tool versions
+        run: |
+          php -v
+          php -r 'echo "SQLite ", (new PDO("sqlite::memory:"))->query("select sqlite_version()")->fetchColumn(), PHP_EOL;'
+          composer --version
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/composer
+          key: composer-${{ hashFiles('composer.lock') }}
+      - run: composer install --no-interaction --no-progress --prefer-dist
+      - name: PHPUnit with Xdebug path/branch coverage
+        run: XDEBUG_MODE=coverage packages/bin/phpunit -c tests/team/unit/phpunit.xml
+      - name: Enforce per-method coverage thresholds
+        run: |
+          eval "$(python3 -c "import json,shlex;c=json.load(open('tests/team/ci/thresholds.json'))['coverage'];print('REPORT='+shlex.quote(c['report']),'LINE='+str(c['min_line']),'BRANCH='+str(c['min_branch']),'METHODS='+shlex.quote(c['methods']),'EXCL='+shlex.quote(c['exclude_lines']))")"
+          python3 tests/team/unit/check_coverage.py --report "$REPORT" --min-line "$LINE" --min-branch "$BRANCH" --methods "$METHODS" --exclude-lines "$EXCL"
+      - name: Per-method coverage table
+        run: php tests/team/unit/tools/method_coverage.php build/coverage/coverage.cov build/coverage/methods.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage
+          path: build/coverage
+
+  mutation:
+    name: mutation (Infection, MSI gate)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.5"
+          extensions: pdo_sqlite, sqlite3, gd, intl, mbstring, fileinfo, curl, zip
+          coverage: xdebug
+          tools: composer:v2
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/composer
+          key: composer-${{ hashFiles('composer.lock') }}
+      - run: composer install --no-interaction --no-progress --prefer-dist
+      - name: Infection on the business-rule code
+        run: |
+          MSI=$(python3 -c "import json;print(json.load(open('tests/team/ci/thresholds.json'))['mutation']['min_msi'])")
+          CMSI=$(python3 -c "import json;print(json.load(open('tests/team/ci/thresholds.json'))['mutation']['min_covered_msi'])")
+          XDEBUG_MODE=coverage packages/bin/infection -c tests/team/mutation/infection.json5 \
+            --threads=max --only-covering-test-cases --min-msi="$MSI" --min-covered-msi="$CMSI" --no-progress
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mutation
+          path: build/mutation
+
+  sonarqube:
+    name: sonarqube (static analysis + quality gate)
+    needs: unit-tests
+    runs-on: ubuntu-24.04
+    services:
+      sonarqube:
+        image: sonarqube:community
+        ports: ["9000:9000"]
+        env:
+          SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: coverage
+          path: build/coverage
+      - name: Prepare SonarQube (password, token, quality gate)
+        run: bash tests/team/ci/sonar_setup.sh
+      - name: Analyse and wait for the quality gate
+        run: |
+          docker run --rm --network host --user "$(id -u):$(id -g)" \
+            -e SONAR_HOST_URL=http://localhost:9000 -e SONAR_TOKEN -e SONAR_USER_HOME="$GITHUB_WORKSPACE/.sonar" \
+            -v "$GITHUB_WORKSPACE:$GITHUB_WORKSPACE" -w "$GITHUB_WORKSPACE" sonarsource/sonar-scanner-cli \
+            -Dsonar.projectBaseDir="$GITHUB_WORKSPACE" -Dsonar.working.directory="$GITHUB_WORKSPACE/.scannerwork" \
+            -Dsonar.qualitygate.wait=true -Dsonar.qualitygate.timeout=900
+      - name: Function complexity side analysis (StockService.php)
+        run: |
+          docker run --rm --network host --user "$(id -u):$(id -g)" \
+            -e SONAR_HOST_URL=http://localhost:9000 -e SONAR_TOKEN -e SONAR_USER_HOME="$GITHUB_WORKSPACE/.sonar" \
+            -v "$GITHUB_WORKSPACE:$GITHUB_WORKSPACE" -w "$GITHUB_WORKSPACE" sonarsource/sonar-scanner-cli \
+            -Dsonar.projectBaseDir="$GITHUB_WORKSPACE" -Dsonar.working.directory="$GITHUB_WORKSPACE/.scannerwork" \
+            -Dsonar.projectKey=grocy-sqe-complexity -Dsonar.sources=services/StockService.php -Dsonar.tests=tests/team/ci \
+            -Dsonar.qualitygate.wait=false -Dsonar.coverage.exclusions=**/*
+      - name: Export metrics
+        if: always()
+        run: python3 tests/team/ci/sonar_admin.py --host http://localhost:9000 --auth "$SONAR_AUTH" report --out build/sonar
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sonar-report
+          path: build/sonar
+
+  deploy:
+    name: deploy (release package, only after every gate passed)
+    needs: [unit-tests, mutation, sonarqube]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    environment: test-release
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build release package
+        run: |
+          mkdir -p build/release
+          git archive --format=zip -o "build/release/grocy-sqe-${GITHUB_SHA::7}.zip" HEAD
+          sha256sum build/release/*.zip | tee build/release/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ github.sha }}
+          path: build/release
