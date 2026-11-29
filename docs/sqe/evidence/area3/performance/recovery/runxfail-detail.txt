@@ -1,0 +1,52 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0
+rootdir: E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\tests\team\performance\recovery
+configfile: pytest.ini
+collected 5 items / 3 deselected / 2 selected
+
+tests\team\performance\recovery\test_storage_failure_recovery.py FF      [100%]
+
+================================== FAILURES ===================================
+________ test_w1_purchase_storage_failure_is_atomic_and_retry_is_clean ________
+
+api = <conftest.Api object at 0x000002C7D2F7A210>
+fresh_instance = 'E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\instances\\perf\\grocy.db'
+
+    @pytest.mark.xfail(strict=True, reason=D_PERF_01)
+    def test_w1_purchase_storage_failure_is_atomic_and_retry_is_clean(api, fresh_instance):
+        before, (fs, fb), during, (rs, rb), after = _run_purchase_failure_scenario(api, fresh_instance)
+        save_evidence("w1_expected_run", {"before": before, "failure": [fs, _short(fb)], "during": during,
+                                          "retry": [rs, rb], "after": after})
+        assert fs >= 400, "the failed write must be reported to the client"
+        # Atomicity: a failed purchase must leave no trace.
+>       assert during["stock_log_rows"] == before["stock_log_rows"], "failed purchase left a stock_log booking"
+E       AssertionError: failed purchase left a stock_log booking
+E       assert [{'amount': 3...240ba7', ...}] == []
+E         
+E         Left contains one more item: {'amount': 3, 'id': 3, 'stock_id': '6b0bf85240bae', 'transaction_id': '6b0bf85240ba7', ...}
+E         Use -v to get more diff
+
+tests\team\performance\recovery\test_storage_failure_recovery.py:72: AssertionError
+________ test_w2_consume_storage_failure_is_atomic_and_retry_is_clean _________
+
+api = <conftest.Api object at 0x000002C7D2F7A210>
+fresh_instance = 'E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\instances\\perf\\grocy.db'
+
+    @pytest.mark.xfail(strict=True, reason=D_PERF_01)
+    def test_w2_consume_storage_failure_is_atomic_and_retry_is_clean(api, fresh_instance):
+        before, (fs, fb), during, (rs, rb), after = _run_consume_failure_scenario(api, fresh_instance)
+        save_evidence("w2_expected_run", {"before": before, "failure": [fs, _short(fb)], "during": during,
+                                          "retry": [rs, rb], "after": after})
+        assert fs >= 400
+>       assert during["stock_log_rows"] == before["stock_log_rows"], "failed consume left a stock_log booking"
+E       AssertionError: failed consume left a stock_log booking
+E       assert [{'amount': 5...30442e', ...}] == [{'amount': 5...13622c', ...}]
+E         
+E         Left contains one more item: {'amount': -2, 'id': 3, 'stock_id': '6b0bf05136234', 'transaction_id': '6b0bf8530442e', ...}
+E         Use -v to get more diff
+
+tests\team\performance\recovery\test_storage_failure_recovery.py:121: AssertionError
+=========================== short test summary info ===========================
+FAILED tests\team\performance\recovery\test_storage_failure_recovery.py::test_w1_purchase_storage_failure_is_atomic_and_retry_is_clean
+FAILED tests\team\performance\recovery\test_storage_failure_recovery.py::test_w2_consume_storage_failure_is_atomic_and_retry_is_clean
+======================= 2 failed, 3 deselected in 1.66s =======================

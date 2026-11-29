@@ -1,0 +1,13 @@
+netstat -an | grep -c TIME_WAIT, sampled every 10 s during the diagnostic R4 run (2026-11-29)
+14
+20
+192
+526
+528
+807
+1127
+1400
+1699
+1731
+1730
+1731

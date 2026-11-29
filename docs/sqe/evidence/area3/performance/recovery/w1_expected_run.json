@@ -1,0 +1,146 @@
+{
+  "before": {
+    "api_status": 200,
+    "api_stock_amount": 0.0,
+    "stock_rows": [],
+    "stock_sum": 0.0,
+    "stock_log_rows": [],
+    "active_purchase_bookings": [],
+    "active_consume_bookings": [],
+    "journal_net_amount": 0.0,
+    "orphan_purchase_bookings": []
+  },
+  "failure": [
+    400,
+    {
+      "error_message": "SQLSTATE[23000]: Integrity constraint violation: 19 SQE fault injection: storage unavailable"
+    }
+  ],
+  "during": {
+    "api_status": 200,
+    "api_stock_amount": 0.0,
+    "stock_rows": [],
+    "stock_sum": 0.0,
+    "stock_log_rows": [
+      {
+        "id": 3,
+        "amount": 3,
+        "transaction_type": "purchase",
+        "stock_id": "6b0c043aefb9c",
+        "undone": 0,
+        "transaction_id": "6b0c043aefb84"
+      }
+    ],
+    "active_purchase_bookings": [
+      {
+        "id": 3,
+        "amount": 3,
+        "transaction_type": "purchase",
+        "stock_id": "6b0c043aefb9c",
+        "undone": 0,
+        "transaction_id": "6b0c043aefb84"
+      }
+    ],
+    "active_consume_bookings": [],
+    "journal_net_amount": 3.0,
+    "orphan_purchase_bookings": [
+      {
+        "id": 3,
+        "amount": 3,
+        "transaction_type": "purchase",
+        "stock_id": "6b0c043aefb9c",
+        "undone": 0,
+        "transaction_id": "6b0c043aefb84"
+      }
+    ]
+  },
+  "retry": [
+    200,
+    [
+      {
+        "id": 4,
+        "product_id": 1,
+        "amount": 3,
+        "best_before_date": "2999-12-31",
+        "purchased_date": "2026-11-29",
+        "used_date": null,
+        "spoiled": 0,
+        "stock_id": "6b0c043b2b6d7",
+        "transaction_type": "purchase",
+        "price": 4.5,
+        "undone": 0,
+        "undone_timestamp": null,
+        "opened_date": null,
+        "location_id": 3,
+        "recipe_id": null,
+        "correlation_id": null,
+        "transaction_id": "6b0c043b2b6d0",
+        "stock_row_id": null,
+        "shopping_location_id": null,
+        "user_id": 2,
+        "row_created_timestamp": "2026-11-29 15:53:47",
+        "note": null
+      }
+    ]
+  ],
+  "after": {
+    "api_status": 200,
+    "api_stock_amount": 3.0,
+    "stock_rows": [
+      {
+        "id": 3,
+        "amount": 3,
+        "stock_id": "6b0c043b2b6d7"
+      }
+    ],
+    "stock_sum": 3.0,
+    "stock_log_rows": [
+      {
+        "id": 3,
+        "amount": 3,
+        "transaction_type": "purchase",
+        "stock_id": "6b0c043aefb9c",
+        "undone": 0,
+        "transaction_id": "6b0c043aefb84"
+      },
+      {
+        "id": 4,
+        "amount": 3,
+        "transaction_type": "purchase",
+        "stock_id": "6b0c043b2b6d7",
+        "undone": 0,
+        "transaction_id": "6b0c043b2b6d0"
+      }
+    ],
+    "active_purchase_bookings": [
+      {
+        "id": 3,
+        "amount": 3,
+        "transaction_type": "purchase",
+        "stock_id": "6b0c043aefb9c",
+        "undone": 0,
+        "transaction_id": "6b0c043aefb84"
+      },
+      {
+        "id": 4,
+        "amount": 3,
+        "transaction_type": "purchase",
+        "stock_id": "6b0c043b2b6d7",
+        "undone": 0,
+        "transaction_id": "6b0c043b2b6d0"
+      }
+    ],
+    "active_consume_bookings": [],
+    "journal_net_amount": 6.0,
+    "orphan_purchase_bookings": [
+      {
+        "id": 3,
+        "amount": 3,
+        "transaction_type": "purchase",
+        "stock_id": "6b0c043aefb9c",
+        "undone": 0,
+        "transaction_id": "6b0c043aefb84"
+      }
+    ]
+  }
+}

@@ -1,0 +1,321 @@
+# started 2026-11-29T15:31:21
+# command: E:\Fast_University\Semester 6\SQE\Final_Project\tools\k6.exe run --summary-mode full --summary-export E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\docs\sqe\evidence\area3\performance\k6\R3-5vu-run1.summary.json -e BASE_URL=http://127.0.0.1:18085 -e VUS=5 -e RAMP_S=10 -e STEADY_S=60 -e P95_MS=1500 -e MAX_FAIL=0.01 -e RUN_LABEL=R3-5vu-run1 E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\tests\team\performance\k6\stock-read.js
+# exit code: 0 (99 = a threshold was crossed)
+# background load before run: {"cpu_load_percent": "9", "processes": "chrome=26 node=39 php=1"}
+
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\tests\team\performance\k6\stock-read.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 5 max VUs, 1m20s max duration (incl. graceful stop):
+              * stock_read: Up to 5 looping VUs for 1m10s over 2 stages (gracefulRampDown: 0s, gracefulStop: 10s)
+
+
+running (0m01.0s), 0/5 VUs, 0 complete and 0 interrupted iterations
+stock_read   [   1% ] 0/5 VUs  0m01.0s/1m10.0s
+
+running (0m02.0s), 0/5 VUs, 0 complete and 0 interrupted iterations
+stock_read   [   3% ] 0/5 VUs  0m02.0s/1m10.0s
+
+running (0m03.0s), 1/5 VUs, 81 complete and 0 interrupted iterations
+stock_read   [   4% ] 1/5 VUs  0m03.0s/1m10.0s
+
+running (0m04.0s), 1/5 VUs, 163 complete and 0 interrupted iterations
+stock_read   [   6% ] 1/5 VUs  0m04.0s/1m10.0s
+
+running (0m05.0s), 2/5 VUs, 250 complete and 0 interrupted iterations
+stock_read   [   7% ] 2/5 VUs  0m05.0s/1m10.0s
+
+running (0m06.0s), 2/5 VUs, 338 complete and 0 interrupted iterations
+stock_read   [   9% ] 2/5 VUs  0m06.0s/1m10.0s
+
+running (0m07.0s), 3/5 VUs, 427 complete and 0 interrupted iterations
+stock_read   [  10% ] 3/5 VUs  0m07.0s/1m10.0s
+
+running (0m08.0s), 3/5 VUs, 517 complete and 0 interrupted iterations
+stock_read   [  11% ] 3/5 VUs  0m08.0s/1m10.0s
+
+running (0m09.0s), 4/5 VUs, 607 complete and 0 interrupted iterations
+stock_read   [  13% ] 4/5 VUs  0m09.0s/1m10.0s
+
+running (0m10.0s), 4/5 VUs, 696 complete and 0 interrupted iterations
+stock_read   [  14% ] 4/5 VUs  0m10.0s/1m10.0s
+
+running (0m11.0s), 5/5 VUs, 787 complete and 0 interrupted iterations
+stock_read   [  16% ] 5/5 VUs  0m11.0s/1m10.0s
+
+running (0m12.0s), 5/5 VUs, 875 complete and 0 interrupted iterations
+stock_read   [  17% ] 5/5 VUs  0m12.0s/1m10.0s
+
+running (0m13.0s), 5/5 VUs, 963 complete and 0 interrupted iterations
+stock_read   [  19% ] 5/5 VUs  0m13.0s/1m10.0s
+
+running (0m14.0s), 5/5 VUs, 1051 complete and 0 interrupted iterations
+stock_read   [  20% ] 5/5 VUs  0m14.0s/1m10.0s
+
+running (0m15.0s), 5/5 VUs, 1140 complete and 0 interrupted iterations
+stock_read   [  21% ] 5/5 VUs  0m15.0s/1m10.0s
+
+running (0m16.0s), 5/5 VUs, 1230 complete and 0 interrupted iterations
+stock_read   [  23% ] 5/5 VUs  0m16.0s/1m10.0s
+
+running (0m17.0s), 5/5 VUs, 1319 complete and 0 interrupted iterations
+stock_read   [  24% ] 5/5 VUs  0m17.0s/1m10.0s
+
+running (0m18.0s), 5/5 VUs, 1408 complete and 0 interrupted iterations
+stock_read   [  26% ] 5/5 VUs  0m18.0s/1m10.0s
+
+running (0m19.0s), 5/5 VUs, 1497 complete and 0 interrupted iterations
+stock_read   [  27% ] 5/5 VUs  0m19.0s/1m10.0s
+
+running (0m20.0s), 5/5 VUs, 1585 complete and 0 interrupted iterations
+stock_read   [  29% ] 5/5 VUs  0m20.0s/1m10.0s
+
+running (0m21.0s), 5/5 VUs, 1672 complete and 0 interrupted iterations
+stock_read   [  30% ] 5/5 VUs  0m21.0s/1m10.0s
+
+running (0m22.0s), 5/5 VUs, 1760 complete and 0 interrupted iterations
+stock_read   [  31% ] 5/5 VUs  0m22.0s/1m10.0s
+
+running (0m23.0s), 5/5 VUs, 1850 complete and 0 interrupted iterations
+stock_read   [  33% ] 5/5 VUs  0m23.0s/1m10.0s
+
+running (0m24.0s), 5/5 VUs, 1940 complete and 0 interrupted iterations
+stock_read   [  34% ] 5/5 VUs  0m24.0s/1m10.0s
+
+running (0m25.0s), 5/5 VUs, 2029 complete and 0 interrupted iterations
+stock_read   [  36% ] 5/5 VUs  0m25.0s/1m10.0s
+
+running (0m26.0s), 5/5 VUs, 2114 complete and 0 interrupted iterations
+stock_read   [  37% ] 5/5 VUs  0m26.0s/1m10.0s
+
+running (0m27.0s), 5/5 VUs, 2204 complete and 0 interrupted iterations
+stock_read   [  39% ] 5/5 VUs  0m27.0s/1m10.0s
+
+running (0m28.0s), 5/5 VUs, 2293 complete and 0 interrupted iterations
+stock_read   [  40% ] 5/5 VUs  0m28.0s/1m10.0s
+
+running (0m29.0s), 5/5 VUs, 2383 complete and 0 interrupted iterations
+stock_read   [  41% ] 5/5 VUs  0m29.0s/1m10.0s
+
+running (0m30.0s), 5/5 VUs, 2471 complete and 0 interrupted iterations
+stock_read   [  43% ] 5/5 VUs  0m30.0s/1m10.0s
+
+running (0m31.0s), 5/5 VUs, 2560 complete and 0 interrupted iterations
+stock_read   [  44% ] 5/5 VUs  0m31.0s/1m10.0s
+
+running (0m32.0s), 5/5 VUs, 2649 complete and 0 interrupted iterations
+stock_read   [  46% ] 5/5 VUs  0m32.0s/1m10.0s
+
+running (0m33.0s), 5/5 VUs, 2739 complete and 0 interrupted iterations
+stock_read   [  47% ] 5/5 VUs  0m33.0s/1m10.0s
+
+running (0m34.0s), 5/5 VUs, 2827 complete and 0 interrupted iterations
+stock_read   [  49% ] 5/5 VUs  0m34.0s/1m10.0s
+
+running (0m35.0s), 5/5 VUs, 2916 complete and 0 interrupted iterations
+stock_read   [  50% ] 5/5 VUs  0m35.0s/1m10.0s
+
+running (0m36.0s), 5/5 VUs, 3005 complete and 0 interrupted iterations
+stock_read   [  51% ] 5/5 VUs  0m36.0s/1m10.0s
+
+running (0m37.0s), 5/5 VUs, 3095 complete and 0 interrupted iterations
+stock_read   [  53% ] 5/5 VUs  0m37.0s/1m10.0s
+
+running (0m38.0s), 5/5 VUs, 3184 complete and 0 interrupted iterations
+stock_read   [  54% ] 5/5 VUs  0m38.0s/1m10.0s
+
+running (0m39.0s), 5/5 VUs, 3274 complete and 0 interrupted iterations
+stock_read   [  56% ] 5/5 VUs  0m39.0s/1m10.0s
+
+running (0m40.0s), 5/5 VUs, 3363 complete and 0 interrupted iterations
+stock_read   [  57% ] 5/5 VUs  0m40.0s/1m10.0s
+
+running (0m41.0s), 5/5 VUs, 3452 complete and 0 interrupted iterations
+stock_read   [  59% ] 5/5 VUs  0m41.0s/1m10.0s
+
+running (0m42.0s), 5/5 VUs, 3541 complete and 0 interrupted iterations
+stock_read   [  60% ] 5/5 VUs  0m42.0s/1m10.0s
+
+running (0m43.0s), 5/5 VUs, 3630 complete and 0 interrupted iterations
+stock_read   [  61% ] 5/5 VUs  0m43.0s/1m10.0s
+
+running (0m44.0s), 5/5 VUs, 3718 complete and 0 interrupted iterations
+stock_read   [  63% ] 5/5 VUs  0m44.0s/1m10.0s
+
+running (0m45.0s), 5/5 VUs, 3804 complete and 0 interrupted iterations
+stock_read   [  64% ] 5/5 VUs  0m45.0s/1m10.0s
+
+running (0m46.0s), 5/5 VUs, 3894 complete and 0 interrupted iterations
+stock_read   [  66% ] 5/5 VUs  0m46.0s/1m10.0s
+
+running (0m47.0s), 5/5 VUs, 3983 complete and 0 interrupted iterations
+stock_read   [  67% ] 5/5 VUs  0m47.0s/1m10.0s
+
+running (0m48.0s), 5/5 VUs, 4074 complete and 0 interrupted iterations
+stock_read   [  69% ] 5/5 VUs  0m48.0s/1m10.0s
+
+running (0m49.0s), 5/5 VUs, 4162 complete and 0 interrupted iterations
+stock_read   [  70% ] 5/5 VUs  0m49.0s/1m10.0s
+
+running (0m50.0s), 5/5 VUs, 4251 complete and 0 interrupted iterations
+stock_read   [  71% ] 5/5 VUs  0m50.0s/1m10.0s
+
+running (0m51.0s), 5/5 VUs, 4340 complete and 0 interrupted iterations
+stock_read   [  73% ] 5/5 VUs  0m51.0s/1m10.0s
+
+running (0m52.0s), 5/5 VUs, 4430 complete and 0 interrupted iterations
+stock_read   [  74% ] 5/5 VUs  0m52.0s/1m10.0s
+
+running (0m53.0s), 5/5 VUs, 4519 complete and 0 interrupted iterations
+stock_read   [  76% ] 5/5 VUs  0m53.0s/1m10.0s
+
+running (0m54.0s), 5/5 VUs, 4608 complete and 0 interrupted iterations
+stock_read   [  77% ] 5/5 VUs  0m54.0s/1m10.0s
+
+running (0m55.0s), 5/5 VUs, 4697 complete and 0 interrupted iterations
+stock_read   [  79% ] 5/5 VUs  0m55.0s/1m10.0s
+
+running (0m56.0s), 5/5 VUs, 4787 complete and 0 interrupted iterations
+stock_read   [  80% ] 5/5 VUs  0m56.0s/1m10.0s
+
+running (0m57.0s), 5/5 VUs, 4876 complete and 0 interrupted iterations
+stock_read   [  81% ] 5/5 VUs  0m57.0s/1m10.0s
+
+running (0m58.0s), 5/5 VUs, 4965 complete and 0 interrupted iterations
+stock_read   [  83% ] 5/5 VUs  0m58.0s/1m10.0s
+
+running (0m59.0s), 5/5 VUs, 5052 complete and 0 interrupted iterations
+stock_read   [  84% ] 5/5 VUs  0m59.0s/1m10.0s
+
+running (1m00.0s), 5/5 VUs, 5141 complete and 0 interrupted iterations
+stock_read   [  86% ] 5/5 VUs  1m00.0s/1m10.0s
+
+running (1m01.0s), 5/5 VUs, 5229 complete and 0 interrupted iterations
+stock_read   [  87% ] 5/5 VUs  1m01.0s/1m10.0s
+
+running (1m02.0s), 5/5 VUs, 5320 complete and 0 interrupted iterations
+stock_read   [  89% ] 5/5 VUs  1m02.0s/1m10.0s
+
+running (1m03.0s), 5/5 VUs, 5409 complete and 0 interrupted iterations
+stock_read   [  90% ] 5/5 VUs  1m03.0s/1m10.0s
+
+running (1m04.0s), 5/5 VUs, 5499 complete and 0 interrupted iterations
+stock_read   [  91% ] 5/5 VUs  1m04.0s/1m10.0s
+
+running (1m05.0s), 5/5 VUs, 5587 complete and 0 interrupted iterations
+stock_read   [  93% ] 5/5 VUs  1m05.0s/1m10.0s
+
+running (1m06.0s), 5/5 VUs, 5676 complete and 0 interrupted iterations
+stock_read   [  94% ] 5/5 VUs  1m06.0s/1m10.0s
+
+running (1m07.0s), 5/5 VUs, 5764 complete and 0 interrupted iterations
+stock_read   [  96% ] 5/5 VUs  1m07.0s/1m10.0s
+
+running (1m08.0s), 5/5 VUs, 5854 complete and 0 interrupted iterations
+stock_read   [  97% ] 5/5 VUs  1m08.0s/1m10.0s
+
+running (1m09.0s), 5/5 VUs, 5938 complete and 0 interrupted iterations
+stock_read   [  99% ] 5/5 VUs  1m09.0s/1m10.0s
+
+running (1m10.0s), 5/5 VUs, 6028 complete and 0 interrupted iterations
+stock_read   [ 100% ] 5/5 VUs  1m10.0s/1m10.0s
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{phase:steady}
+    ✓ 'p(95)<=1500' p(95)=59.13ms
+
+    http_reqs{phase:steady}
+    ✓ 'count>0' count=5333
+
+    steady_requests
+    ✓ 'count>0' count=5333
+
+    unexpected_failures{phase:steady}
+    ✓ 'rate<=0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 6033    86.127509/s
+    checks_succeeded...: 100.00% 6033 out of 6033
+    checks_failed......: 0.00%   0 out of 6033
+
+    ✓ status 200 and body has product + stock_amount
+
+    CUSTOM
+    steady_requests................: 5333   76.134262/s
+    unexpected_failures............: 0.00%  0 out of 6033
+      { phase:steady }.............: 0.00%  0 out of 5333
+
+    HTTP
+    http_req_blocked...............: avg=567.34µs min=0s      med=587.2µs p(90)=747.2µs p(95)=923.55µs p(99)=1.33ms   max=3.31ms 
+    http_req_connecting............: avg=543.08µs min=0s      med=583µs   p(90)=736.1µs p(95)=799.85µs p(99)=1.11ms   max=3.15ms 
+    http_req_duration..............: avg=52.4ms   min=9.96ms  med=55.04ms p(90)=57.59ms p(95)=58.9ms   p(99)=62.91ms  max=89.49ms
+      { expected_response:true }...: avg=52.4ms   min=9.96ms  med=55.04ms p(90)=57.59ms p(95)=58.9ms   p(99)=62.91ms  max=89.49ms
+      { phase:steady }.............: avg=55.6ms   min=47.94ms med=55.3ms  p(90)=57.79ms p(95)=59.13ms  p(99)=63.5ms   max=89.49ms
+    http_req_failed................: 0.00%  0 out of 6033
+    http_req_receiving.............: avg=1.02ms   min=0s      med=1.01ms  p(90)=1.53ms  p(95)=1.67ms   p(99)=2.15ms   max=4.01ms 
+    http_req_sending...............: avg=9.59µs   min=0s      med=0s      p(90)=0s      p(95)=0s       p(99)=541.46µs max=1.62ms 
+    http_req_tls_handshaking.......: avg=0s       min=0s      med=0s      p(90)=0s      p(95)=0s       p(99)=0s       max=0s     
+    http_req_waiting...............: avg=51.36ms  min=8.53ms  med=54.03ms p(90)=56.59ms p(95)=57.8ms   p(99)=61.73ms  max=87.95ms
+    http_reqs......................: 6033   86.127509/s
+      { phase:steady }.............: 5333   76.134262/s
+
+    EXECUTION
+    iteration_duration.............: avg=53.05ms  min=10.73ms med=55.7ms  p(90)=58.22ms p(95)=59.55ms  p(99)=63.54ms  max=90.16ms
+    iterations.....................: 6033   86.127509/s
+    vus............................: 5      min=0         max=5
+    vus_max........................: 5      min=5         max=5
+
+    NETWORK
+    data_received..................: 17 MB  239 kB/s
+    data_sent......................: 1.1 MB 16 kB/s
+
+
+  █ SCENARIO: stock_read 
+
+    checks_total.......: 6033    86.127509/s
+    checks_succeeded...: 100.00% 6033 out of 6033
+    checks_failed......: 0.00%   0 out of 6033
+
+    ✓ status 200 and body has product + stock_amount
+
+    CUSTOM
+    steady_requests............: 5333   76.134262/s
+    unexpected_failures........: 0.00%  0 out of 6033
+
+    HTTP
+    http_req_blocked...........: avg=567.34µs min=0s      med=587.2µs p(90)=747.2µs p(95)=923.55µs p(99)=1.33ms   max=3.31ms 
+    http_req_connecting........: avg=543.08µs min=0s      med=583µs   p(90)=736.1µs p(95)=799.85µs p(99)=1.11ms   max=3.15ms 
+    http_req_duration..........: avg=52.4ms   min=9.96ms  med=55.04ms p(90)=57.59ms p(95)=58.9ms   p(99)=62.91ms  max=89.49ms
+    http_req_failed............: 0.00%  0 out of 6033
+    http_req_receiving.........: avg=1.02ms   min=0s      med=1.01ms  p(90)=1.53ms  p(95)=1.67ms   p(99)=2.15ms   max=4.01ms 
+    http_req_sending...........: avg=9.59µs   min=0s      med=0s      p(90)=0s      p(95)=0s       p(99)=541.46µs max=1.62ms 
+    http_req_tls_handshaking...: avg=0s       min=0s      med=0s      p(90)=0s      p(95)=0s       p(99)=0s       max=0s     
+    http_req_waiting...........: avg=51.36ms  min=8.53ms  med=54.03ms p(90)=56.59ms p(95)=57.8ms   p(99)=61.73ms  max=87.95ms
+    http_reqs..................: 6033   86.127509/s
+
+    EXECUTION
+    iteration_duration.........: avg=53.05ms  min=10.73ms med=55.7ms  p(90)=58.22ms p(95)=59.55ms  p(99)=63.54ms  max=90.16ms
+    iterations.................: 6033   86.127509/s
+
+    NETWORK
+    data_received..............: 17 MB  239 kB/s
+    data_sent..................: 1.1 MB 16 kB/s
+
+
+
+
+running (1m10.0s), 0/5 VUs, 6033 complete and 0 interrupted iterations
+stock_read ✓ [ 100% ] 0/5 VUs  1m10s

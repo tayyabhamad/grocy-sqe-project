@@ -1,0 +1,98 @@
+[
+  {
+    "run": "R1-1vu-run1",
+    "vus": 1,
+    "steady_seconds": 60,
+    "steady_requests": 4914,
+    "rps": 81.9,
+    "p95_ms": 13.2,
+    "p90_ms": 12.4,
+    "median_ms": 11.3,
+    "avg_ms": 11.5,
+    "max_ms": 28.1,
+    "unexpected_failures": 0,
+    "unexpected_failure_pct": 0.0,
+    "limit_p95_ms": 500,
+    "limit_fail_pct": 0.1,
+    "p95_within_limit": true,
+    "fail_within_limit": true,
+    "started": "2026-11-29T15:28:50",
+    "k6_exit_code": 0,
+    "background_load_before": {
+      "cpu_load_percent": "30",
+      "processes": "chrome=28 node=35 php=1"
+    }
+  },
+  {
+    "run": "R2-1vu-run2",
+    "vus": 1,
+    "steady_seconds": 60,
+    "steady_requests": 4897,
+    "rps": 81.62,
+    "p95_ms": 13.3,
+    "p90_ms": 12.5,
+    "median_ms": 11.3,
+    "avg_ms": 11.5,
+    "max_ms": 27.9,
+    "unexpected_failures": 0,
+    "unexpected_failure_pct": 0.0,
+    "limit_p95_ms": 500,
+    "limit_fail_pct": 0.1,
+    "p95_within_limit": true,
+    "fail_within_limit": true,
+    "started": "2026-11-29T15:30:06",
+    "k6_exit_code": 0,
+    "background_load_before": {
+      "cpu_load_percent": "77",
+      "processes": "chrome=28 node=38 php=1"
+    }
+  },
+  {
+    "run": "R3-5vu-run1",
+    "vus": 5,
+    "steady_seconds": 60,
+    "steady_requests": 5333,
+    "rps": 88.88,
+    "p95_ms": 59.1,
+    "p90_ms": 57.8,
+    "median_ms": 55.3,
+    "avg_ms": 55.6,
+    "max_ms": 89.5,
+    "unexpected_failures": 0,
+    "unexpected_failure_pct": 0.0,
+    "limit_p95_ms": 1500,
+    "limit_fail_pct": 1.0,
+    "p95_within_limit": true,
+    "fail_within_limit": true,
+    "started": "2026-11-29T15:31:21",
+    "k6_exit_code": 0,
+    "background_load_before": {
+      "cpu_load_percent": "9",
+      "processes": "chrome=26 node=39 php=1"
+    }
+  },
+  {
+    "run": "R4-5vu-run2",
+    "vus": 5,
+    "steady_seconds": 60,
+    "steady_requests": 1519,
+    "rps": 25.32,
+    "p95_ms": 320.0,
+    "p90_ms": 267.4,
+    "median_ms": 199.2,
+    "avg_ms": 195.7,
+    "max_ms": 1869.8,
+    "unexpected_failures": 0,
+    "unexpected_failure_pct": 0.0,
+    "limit_p95_ms": 1500,
+    "limit_fail_pct": 1.0,
+    "p95_within_limit": true,
+    "fail_within_limit": true,
+    "started": "2026-11-29T15:32:36",
+    "k6_exit_code": 0,
+    "background_load_before": {
+      "cpu_load_percent": "37",
+      "processes": "chrome=26 node=39 php=1"
+    }
+  }
+]

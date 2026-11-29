@@ -1,0 +1,49 @@
+{
+  "undo_orphan": [
+    204,
+    null
+  ],
+  "after_cleanup": {
+    "api_status": 200,
+    "api_stock_amount": 3.0,
+    "stock_rows": [
+      {
+        "id": 3,
+        "amount": 3,
+        "stock_id": "6b0c043be359f"
+      }
+    ],
+    "stock_sum": 3.0,
+    "stock_log_rows": [
+      {
+        "id": 3,
+        "amount": 3,
+        "transaction_type": "purchase",
+        "stock_id": "6b0c043bd0635",
+        "undone": 1,
+        "transaction_id": "6b0c043bd062f"
+      },
+      {
+        "id": 4,
+        "amount": 3,
+        "transaction_type": "purchase",
+        "stock_id": "6b0c043be359f",
+        "undone": 0,
+        "transaction_id": "6b0c043be3599"
+      }
+    ],
+    "active_purchase_bookings": [
+      {
+        "id": 4,
+        "amount": 3,
+        "transaction_type": "purchase",
+        "stock_id": "6b0c043be359f",
+        "undone": 0,
+        "transaction_id": "6b0c043be3599"
+      }
+    ],
+    "active_consume_bookings": [],
+    "journal_net_amount": 3.0,
+    "orphan_purchase_bookings": []
+  }
+}
