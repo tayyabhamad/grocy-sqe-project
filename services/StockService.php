@@ -374,6 +374,13 @@ class StockService extends BaseService
 			throw new \Exception('Amount can\'t be <= 0');
 		}
 
+		// New business rule (demo of a blocked pull request): a single consume may not exceed 1000 units.
+		// Deliberately committed WITHOUT a test - the CI coverage gate must block this change.
+		if ($amount > 1000)
+		{
+			throw new \Exception('Amount to be consumed cannot be > 1000 per booking');
+		}
+
 		if ($locationId !== null && !$this->LocationExists($locationId))
 		{
 			throw new \Exception('Location does not exist');
