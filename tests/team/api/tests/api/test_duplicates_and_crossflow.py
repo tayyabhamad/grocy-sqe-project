@@ -72,7 +72,8 @@ def test_rejected_consume_sent_twice_changes_nothing(api):
 def test_repeated_reads_are_safe(api):
     a, b = api.product(MOUSE), api.product(MOUSE)
     assert a.status == b.status == 200 and a.body["stock_amount"] == b.body["stock_amount"] == 5
-    assert api.entries(MOUSE).body == api.entries(MOUSE).body
+    e1, e2 = api.entries(MOUSE), api.entries(MOUSE)
+    assert e1.body == e2.body
 
 
 # ----------------------------------------------------------------------------- cross-workflow
