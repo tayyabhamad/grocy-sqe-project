@@ -1,0 +1,54 @@
+# Use-case tests (Playwright + Chromium) for UC-01 … UC-06 on every pull request and push to main.
+name: E2E use-case tests
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ secrets.GITHUB_TOKEN }}"}}'
+  PHP_BIN: php
+
+jobs:
+  e2e-use-cases:
+    name: e2e-use-cases (Playwright)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.5"
+          extensions: pdo_sqlite, sqlite3, gd, intl, mbstring, fileinfo, curl, zip
+          coverage: none
+          tools: composer:v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: composer install --no-interaction --no-progress --prefer-dist
+      - run: npx --yes yarn@1.22.22 install --frozen-lockfile
+      - name: Install Playwright and Chromium
+        working-directory: tests/team
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Start seeded Grocy instance
+        run: python3 -I tests/team/scripts/grocyctl.py up e2e 18082
+      - name: Run use-case tests
+        working-directory: tests/team
+        run: npx playwright test -c e2e/playwright.config.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-report
+          path: |
+            docs/sqe/evidence/e2e
+            instances/e2e.log

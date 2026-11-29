@@ -1,0 +1,180 @@
+<testsuites id="" name="" tests="41" failures="0" skipped="0" errors="0" time="150.95289700000004">
+<testsuite name="member1-23I-0053\uc01.spec.ts" timestamp="2026-11-29T09:55:29.545Z" hostname="chromium" tests="6" failures="0" skipped="0" time="19.105" errors="0">
+<testcase name="UC-01 Receive purchased stock › UC-01-MAIN manager purchases 10 SQE Keyboard with price and default location / due date" classname="member1-23I-0053\uc01.spec.ts" time="3.944">
+</testcase>
+<testcase name="UC-01 Receive purchased stock › UC-01-ALT1 no due date entered - product default (today + 7 days) is proposed and stored" classname="member1-23I-0053\uc01.spec.ts" time="3.254">
+</testcase>
+<testcase name="UC-01 Receive purchased stock › UC-01-ALT2 purchase into a freezer location - due date switches to the after-freezing default (today + 30)" classname="member1-23I-0053\uc01.spec.ts" time="3.336">
+</testcase>
+<testcase name="UC-01 Receive purchased stock › UC-01-ALT3 price entered as total price - unit price is derived and stored" classname="member1-23I-0053\uc01.spec.ts" time="3.206">
+</testcase>
+<testcase name="UC-01 Receive purchased stock › UC-01-EXC1 amount 0 (lower boundary) is rejected - no booking, stock unchanged" classname="member1-23I-0053\uc01.spec.ts" time="3.079">
+</testcase>
+<testcase name="UC-01 Receive purchased stock › UC-01-EXC2 inactive product (SQE Discontinued) cannot be purchased" classname="member1-23I-0053\uc01.spec.ts" time="2.286">
+</testcase>
+</testsuite>
+<testsuite name="member1-23I-0053\uc02.spec.ts" timestamp="2026-11-29T09:55:29.545Z" hostname="chromium" tests="7" failures="0" skipped="0" time="16.268" errors="0">
+<testcase name="UC-02 Undo a stock booking › UC-02-MAIN manager undoes a purchase booking in the stock journal" classname="member1-23I-0053\uc02.spec.ts" time="2.07">
+</testcase>
+<testcase name="UC-02 Undo a stock booking › UC-02-ALT1 manager undoes a consume booking - consumed amount returns to stock" classname="member1-23I-0053\uc02.spec.ts" time="1.873">
+</testcase>
+<testcase name="UC-02 Undo a stock booking › UC-02-ALT2 undo directly from the purchase confirmation (toast Undo button)" classname="member1-23I-0053\uc02.spec.ts" time="3.131">
+</testcase>
+<testcase name="UC-02 Undo a stock booking › UC-02-ALT3 undo directly from the consume confirmation (toast Undo button)" classname="member1-23I-0053\uc02.spec.ts" time="3.394">
+</testcase>
+<testcase name="UC-02 Undo a stock booking › UC-02-EXC1 booking was already undone in another session - second undo is refused" classname="member1-23I-0053\uc02.spec.ts" time="2.089">
+</testcase>
+<testcase name="UC-02 Undo a stock booking › UC-02-EXC2 purchase with a later dependent booking (transfer) cannot be undone" classname="member1-23I-0053\uc02.spec.ts" time="1.796">
+</testcase>
+<testcase name="UC-02 Undo a stock booking › UC-02-EXC3 [D-UC-01] purchase whose stock was partly consumed must not be undoable" classname="member1-23I-0053\uc02.spec.ts" time="1.915">
+<properties>
+<property name="fail" value="D-UC-01: Grocy allows the undo (only later bookings with a correlation_id count as dependent), see docs/sqe/defects/found-e2e.md">
+</property>
+<property name="observed" value="purchase booking undone=1, stock_amount=0, consume booking 4 undone=0">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\member1-23I-0053-uc02-UC-0-3cac8-nsumed-must-not-be-undoable-chromium\attachments\UC-02-EXC3-D-UC-01-undo-after-consume-2245a47a155835ea6bde2edc18504c2e698913a9.png]]
+
+[[ATTACHMENT|test-results\member1-23I-0053-uc02-UC-0-3cac8-nsumed-must-not-be-undoable-chromium\error-context.md]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="member2-24P-3039\uc03.spec.ts" timestamp="2026-11-29T09:55:29.545Z" hostname="chromium" tests="7" failures="0" skipped="0" time="25.386" errors="0">
+<testcase name="UC-03 Consume stock › UC-03-MAIN manager consumes 2 of 5 SQE Mouse" classname="member2-24P-3039\uc03.spec.ts" time="3.744">
+</testcase>
+<testcase name="UC-03 Consume stock › UC-03-ALT1 consume the whole stock (upper boundary = current stock 5)" classname="member2-24P-3039\uc03.spec.ts" time="3.818">
+</testcase>
+<testcase name="UC-03 Consume stock › UC-03-ALT2 stock spread over several entries is consumed first-due-first-out" classname="member2-24P-3039\uc03.spec.ts" time="3.208">
+</testcase>
+<testcase name="UC-03 Consume stock › UC-03-EXC1 amount larger than the stock (6 &gt; 5) is rejected, stock unchanged" classname="member2-24P-3039\uc03.spec.ts" time="3.041">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\member2-24P-3039-uc03-UC-0-f2979-is-rejected-stock-unchanged-chromium\attachments\UC-03-EXC1-amount-above-stock-5d76dd6b14e225e10ae121e79da6dd9b4af3ca50.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="UC-03 Consume stock › UC-03-EXC2 amount 0 (lower boundary) is rejected, stock unchanged" classname="member2-24P-3039\uc03.spec.ts" time="2.96">
+</testcase>
+<testcase name="UC-03 Consume stock › UC-03-EXC3 stock reduced by another user after the form was opened - server rejects the consume" classname="member2-24P-3039\uc03.spec.ts" time="3.365">
+</testcase>
+<testcase name="UC-03 Consume stock › UC-03-EXC3-D [D-UC-03] the rejection message itself states the reason" classname="member2-24P-3039\uc03.spec.ts" time="5.25">
+<properties>
+<property name="fail" value="D-UC-03: consume errors are shown as &quot;Error while saving, probably this item already exists&quot;">
+</property>
+<property name="observed" value="toast text: ×
+Error while saving, probably this item already exists
+
+Click to show technical details">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\member2-24P-3039-uc03-UC-0-24118-ge-itself-states-the-reason-chromium\attachments\UC-03-EXC3-D-D-UC-03-misleading-error-aaf03ca1e27e65158a7487626cb3d3ccb87c2844.png]]
+
+[[ATTACHMENT|test-results\member2-24P-3039-uc03-UC-0-24118-ge-itself-states-the-reason-chromium\error-context.md]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="member2-24P-3039\uc04.spec.ts" timestamp="2026-11-29T09:55:29.545Z" hostname="chromium" tests="5" failures="0" skipped="0" time="17.996" errors="0">
+<testcase name="UC-04 Consume with options › UC-04-MAIN consume 2 from a chosen location (Pantry) - other locations untouched" classname="member2-24P-3039\uc04.spec.ts" time="3.578">
+</testcase>
+<testcase name="UC-04 Consume with options › UC-04-ALT1 consume from a specific stock entry instead of the FIFO default" classname="member2-24P-3039\uc04.spec.ts" time="3.553">
+</testcase>
+<testcase name="UC-04 Consume with options › UC-04-ALT2 consume flagged as spoiled - booking and journal carry the flag" classname="member2-24P-3039\uc04.spec.ts" time="3.917">
+</testcase>
+<testcase name="UC-04 Consume with options › UC-04-EXC1 amount above the stock at the chosen location (4 &gt; 3 in Pantry) is rejected" classname="member2-24P-3039\uc04.spec.ts" time="3.396">
+</testcase>
+<testcase name="UC-04 Consume with options › UC-04-EXC2 [D-UC-04] amount above the selected stock entry (3 &gt; 2) must be rejected" classname="member2-24P-3039\uc04.spec.ts" time="3.552">
+<properties>
+<property name="fail" value="D-UC-04: the entry limit is lost on keyup and the server books only 2 of 3 while reporting success, see docs/sqe/defects/found-e2e.md">
+</property>
+<property name="observed" value="max after typing=4.0000; requests=[&quot;POST /api/stock/products/1/consume&quot;]; toast=&quot;× Removed 3 Pieces of SQE Keyboard from stock Undo&quot;; consume bookings=[-2]; stock=5">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\member2-24P-3039-uc04-UC-0-ffef5--entry-3-2-must-be-rejected-chromium\attachments\UC-04-EXC2-D-UC-04-specific-entry-over-consume-f8bac31a38b75e4d940f321fb7f4dae705a58541.png]]
+
+[[ATTACHMENT|test-results\member2-24P-3039-uc04-UC-0-ffef5--entry-3-2-must-be-rejected-chromium\error-context.md]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="member3-24I-3061\uc05.spec.ts" timestamp="2026-11-29T09:55:29.545Z" hostname="chromium" tests="8" failures="0" skipped="0" time="29.854" errors="0">
+<testcase name="UC-05 Tare-weight weigh-in › UC-05-MAIN purchase by weighing the whole container (gross 1500 g -&gt; 300 g added)" classname="member3-24I-3061\uc05.spec.ts" time="3.566">
+</testcase>
+<testcase name="UC-05 Tare-weight weigh-in › UC-05-ALT1 consume by weighing the remaining container (gross 900 g -&gt; 300 g consumed)" classname="member3-24I-3061\uc05.spec.ts" time="3.504">
+</testcase>
+<testcase name="UC-05 Tare-weight weigh-in › UC-05-ALT2 consume an exact net amount (checkbox &quot;Consume exact amount&quot;, 250 g)" classname="member3-24I-3061\uc05.spec.ts" time="3.413">
+</testcase>
+<testcase name="UC-05 Tare-weight weigh-in › UC-05-ALT3 empty container weighed (gross = tare 200 g) consumes the whole stock" classname="member3-24I-3061\uc05.spec.ts" time="2.72">
+</testcase>
+<testcase name="UC-05 Tare-weight weigh-in › UC-05-EXC1 purchase gross weight below tare + stock (1100 g &lt; 1200 g) is rejected" classname="member3-24I-3061\uc05.spec.ts" time="3.176">
+</testcase>
+<testcase name="UC-05 Tare-weight weigh-in › UC-05-EXC2 [D-UC-02] purchase gross weight equal to tare + stock (1200 g) - rejection must be shown" classname="member3-24I-3061\uc05.spec.ts" time="6.63">
+<properties>
+<property name="fail" value="D-UC-02: the page accepts 1200 (min is inclusive), the server answers 400 and the page shows no message at all">
+</property>
+<property name="observed" value="POST /add statuses=[400]; toasts=0; amount field valid=true">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\member3-24I-3061-uc05-UC-0-66716-g---rejection-must-be-shown-chromium\attachments\UC-05-EXC2-D-UC-02-silent-rejection-f5ef003af47c31784ba77d3695f259c0df2e732e.png]]
+
+[[ATTACHMENT|test-results\member3-24I-3061-uc05-UC-0-66716-g---rejection-must-be-shown-chromium\error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="UC-05 Tare-weight weigh-in › UC-05-EXC3 consume gross weight below the tare (150 g &lt; 200 g) is rejected" classname="member3-24I-3061\uc05.spec.ts" time="3.573">
+</testcase>
+<testcase name="UC-05 Tare-weight weigh-in › UC-05-EXC4 consume gross weight above tare + stock (1300 g &gt; 1200 g) is rejected" classname="member3-24I-3061\uc05.spec.ts" time="3.272">
+</testcase>
+</testsuite>
+<testsuite name="member3-24I-3061\uc06.spec.ts" timestamp="2026-11-29T09:55:29.545Z" hostname="chromium" tests="8" failures="0" skipped="0" time="32.044" errors="0">
+<testcase name="UC-06 Role-restricted stock handling › UC-06-MAIN clerk receives 5 SQE Keyboard (purchase is allowed for STOCK_PURCHASE)" classname="member3-24I-3061\uc06.spec.ts" time="3.196">
+</testcase>
+<testcase name="UC-06 Role-restricted stock handling › UC-06-ALT1 clerk checks the stock overview - stock visible, consume actions disabled" classname="member3-24I-3061\uc06.spec.ts" time="1.963">
+</testcase>
+<testcase name="UC-06 Role-restricted stock handling › UC-06-ALT2 manager consumes the stock the clerk received (hand-over between roles)" classname="member3-24I-3061\uc06.spec.ts" time="4.271">
+</testcase>
+<testcase name="UC-06 Role-restricted stock handling › UC-06-EXC1 clerk tries to consume on the consume page - refused (403), stock unchanged" classname="member3-24I-3061\uc06.spec.ts" time="4.783">
+</testcase>
+<testcase name="UC-06 Role-restricted stock handling › UC-06-EXC1-D [D-UC-05] clerk is not offered a usable consume form / is told the permission is missing" classname="member3-24I-3061\uc06.spec.ts" time="9.963">
+<properties>
+<property name="fail" value="D-UC-05: /consume is fully usable for a clerk and the 403 is shown as &quot;probably this item already exists&quot;">
+</property>
+<property name="observed" value="OK button enabled for clerk=true; toast=&quot;× Error while saving, probably this item already exists Click to show technical details&quot;">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\member3-24I-3061-uc06-UC-0-3aa88-d-the-permission-is-missing-chromium\attachments\UC-06-EXC1-D-D-UC-05-clerk-consume-message-c54301407ad0c90488fe77eeef189d533c68ade9.png]]
+
+[[ATTACHMENT|test-results\member3-24I-3061-uc06-UC-0-3aa88-d-the-permission-is-missing-chromium\error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="UC-06 Role-restricted stock handling › UC-06-EXC2 clerk tries to undo a booking in the stock journal - refused, booking stays active" classname="member3-24I-3061\uc06.spec.ts" time="6.683">
+</testcase>
+<testcase name="UC-06 Role-restricted stock handling › UC-06-EXC3 clerk calls the consume API directly - HTTP 403, nothing changes" classname="member3-24I-3061\uc06.spec.ts" time="0.691">
+</testcase>
+<testcase name="UC-06 Role-restricted stock handling › UC-06-EXC3-D [D-UC-06] the 403 response must not disclose server internals (A-03)" classname="member3-24I-3061\uc06.spec.ts" time="0.494">
+<properties>
+<property name="fail" value="D-UC-06: error_details.stack_trace and absolute file paths are returned to the client">
+</property>
+<property name="observed" value="status=403; keys=error_message,error_details; has stack_trace=true; body length=6066">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\member3-24I-3061-uc06-UC-0-0321a-lose-server-internals-A-03--chromium\error-context.md]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

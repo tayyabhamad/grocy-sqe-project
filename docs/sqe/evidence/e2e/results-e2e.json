@@ -1,0 +1,2015 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "-c",
+      "e2e/playwright.config.ts"
+    ],
+    "configFile": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\playwright.config.ts",
+    "rootDir": "E:/Fast_University/Semester 6/SQE/Final_Project/grocy-sqe-project/tests/team/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/Fast_University/Semester 6/SQE/Final_Project/grocy-sqe-project/docs/sqe/evidence/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "E:/Fast_University/Semester 6/SQE/Final_Project/grocy-sqe-project/tests/team/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/member\\d-[^/\\\\]+[/\\\\]uc0\\d\\.spec\\.ts$/"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\docs\\sqe\\evidence\\e2e\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e",
+        "snapshotDir": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:18082",
+          "timezoneId": "UTC",
+          "locale": "en-US",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "video": "off",
+          "actionTimeout": 15000,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\docs\\sqe\\evidence\\e2e\\html-report",
+          "open": "never"
+        }
+      ],
+      [
+        "junit",
+        {
+          "outputFile": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\docs\\sqe\\evidence\\e2e\\junit-e2e.xml"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\docs\\sqe\\evidence\\e2e\\results-e2e.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "member1-23I-0053\\uc01.spec.ts",
+      "file": "member1-23I-0053/uc01.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "UC-01 Receive purchased stock",
+          "file": "member1-23I-0053/uc01.spec.ts",
+          "line": 12,
+          "column": 6,
+          "specs": [
+            {
+              "title": "UC-01-MAIN manager purchases 10 SQE Keyboard with price and default location / due date",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3944,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:55:30.218Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a2ffe90ea956c39271f-47d91013b38922954d8c",
+              "file": "member1-23I-0053/uc01.spec.ts",
+              "line": 21,
+              "column": 3
+            },
+            {
+              "title": "UC-01-ALT1 no due date entered - product default (today + 7 days) is proposed and stored",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3254,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:55:34.499Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a2ffe90ea956c39271f-d2896364db138723d8db",
+              "file": "member1-23I-0053/uc01.spec.ts",
+              "line": 46,
+              "column": 3
+            },
+            {
+              "title": "UC-01-ALT2 purchase into a freezer location - due date switches to the after-freezing default (today + 30)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3336,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:55:37.764Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a2ffe90ea956c39271f-c37c33e16b66a0a23a22",
+              "file": "member1-23I-0053/uc01.spec.ts",
+              "line": 66,
+              "column": 3
+            },
+            {
+              "title": "UC-01-ALT3 price entered as total price - unit price is derived and stored",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3206,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:55:41.110Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a2ffe90ea956c39271f-1b2edab93b664e72c7d6",
+              "file": "member1-23I-0053/uc01.spec.ts",
+              "line": 84,
+              "column": 3
+            },
+            {
+              "title": "UC-01-EXC1 amount 0 (lower boundary) is rejected - no booking, stock unchanged",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3079,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:55:44.323Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a2ffe90ea956c39271f-50c1371c0662e9e1bfe3",
+              "file": "member1-23I-0053/uc01.spec.ts",
+              "line": 101,
+              "column": 3
+            },
+            {
+              "title": "UC-01-EXC2 inactive product (SQE Discontinued) cannot be purchased",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2286,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:55:47.410Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a2ffe90ea956c39271f-aa91299bd580b03f5219",
+              "file": "member1-23I-0053/uc01.spec.ts",
+              "line": 120,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "member1-23I-0053\\uc02.spec.ts",
+      "file": "member1-23I-0053/uc02.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "UC-02 Undo a stock booking",
+          "file": "member1-23I-0053/uc02.spec.ts",
+          "line": 10,
+          "column": 6,
+          "specs": [
+            {
+              "title": "UC-02-MAIN manager undoes a purchase booking in the stock journal",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2070,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:55:49.711Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "fa0d2837a267200614bb-4b6e6fdf9b72a209e323",
+              "file": "member1-23I-0053/uc02.spec.ts",
+              "line": 11,
+              "column": 3
+            },
+            {
+              "title": "UC-02-ALT1 manager undoes a consume booking - consumed amount returns to stock",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1873,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:55:51.788Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "fa0d2837a267200614bb-c053047d8c6fead173fc",
+              "file": "member1-23I-0053/uc02.spec.ts",
+              "line": 41,
+              "column": 3
+            },
+            {
+              "title": "UC-02-ALT2 undo directly from the purchase confirmation (toast Undo button)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3131,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:55:53.670Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "fa0d2837a267200614bb-a066fc48ab5bd99ae161",
+              "file": "member1-23I-0053/uc02.spec.ts",
+              "line": 62,
+              "column": 3
+            },
+            {
+              "title": "UC-02-ALT3 undo directly from the consume confirmation (toast Undo button)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3394,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:55:56.807Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "fa0d2837a267200614bb-f0e892060799d5713cf1",
+              "file": "member1-23I-0053/uc02.spec.ts",
+              "line": 81,
+              "column": 3
+            },
+            {
+              "title": "UC-02-EXC1 booking was already undone in another session - second undo is refused",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2089,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:56:00.208Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "fa0d2837a267200614bb-f2efcb5dda98ca498a83",
+              "file": "member1-23I-0053/uc02.spec.ts",
+              "line": 99,
+              "column": 3
+            },
+            {
+              "title": "UC-02-EXC2 purchase with a later dependent booking (transfer) cannot be undone",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1796,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:56:02.304Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "fa0d2837a267200614bb-b67eb634789e067e90e7",
+              "file": "member1-23I-0053/uc02.spec.ts",
+              "line": 120,
+              "column": 3
+            },
+            {
+              "title": "UC-02-EXC3 [D-UC-01] purchase whose stock was partly consumed must not be undoable",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "fail",
+                      "description": "D-UC-01: Grocy allows the undo (only later bookings with a correlation_id count as dependent), see docs/sqe/defects/found-e2e.md",
+                      "location": {
+                        "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member1-23I-0053\\uc02.spec.ts",
+                        "line": 142,
+                        "column": 10
+                      }
+                    },
+                    {
+                      "type": "observed",
+                      "description": "purchase booking undone=1, stock_amount=0, consume booking 4 undone=0"
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1915,
+                      "error": {
+                        "message": "Error: purchase booking must stay Active\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                        "stack": "Error: purchase booking must stay Active\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n    at E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member1-23I-0053\\uc02.spec.ts:158:59",
+                        "location": {
+                          "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member1-23I-0053\\uc02.spec.ts",
+                          "column": 59,
+                          "line": 158
+                        },
+                        "snippet": " \u001b[90m 156 |\u001b[39m\n \u001b[90m 157 |\u001b[39m     \u001b[90m// Expected (A-02 / BR-04): refused like any other dependent booking; stock and journal stay consistent\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 158 |\u001b[39m     expect(b\u001b[33m.\u001b[39mundone\u001b[33m,\u001b[39m \u001b[32m'purchase booking must stay Active'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 159 |\u001b[39m     expect(stock\u001b[33m,\u001b[39m \u001b[32m'stock must stay 6'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m6\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 160 |\u001b[39m     \u001b[36mawait\u001b[39m expect(ui\u001b[33m.\u001b[39merrorToast(page))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'undo not possible'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 161 |\u001b[39m   })\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member1-23I-0053\\uc02.spec.ts",
+                            "column": 59,
+                            "line": 158
+                          },
+                          "message": "Error: purchase booking must stay Active\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n\n  156 |\n  157 |     // Expected (A-02 / BR-04): refused like any other dependent booking; stock and journal stay consistent\n> 158 |     expect(b.undone, 'purchase booking must stay Active').toBe(0);\n      |                                                           ^\n  159 |     expect(stock, 'stock must stay 6').toBe(6);\n  160 |     await expect(ui.errorToast(page)).toContainText('undo not possible');\n  161 |   });\n    at E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member1-23I-0053\\uc02.spec.ts:158:59"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:56:04.108Z",
+                      "annotations": [
+                        {
+                          "type": "fail",
+                          "description": "D-UC-01: Grocy allows the undo (only later bookings with a correlation_id count as dependent), see docs/sqe/defects/found-e2e.md",
+                          "location": {
+                            "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member1-23I-0053\\uc02.spec.ts",
+                            "line": 142,
+                            "column": 10
+                          }
+                        },
+                        {
+                          "type": "observed",
+                          "description": "purchase booking undone=1, stock_amount=0, consume booking 4 undone=0"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "UC-02-EXC3_D-UC-01_undo-after-consume",
+                          "contentType": "image/png",
+                          "path": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\docs\\sqe\\evidence\\e2e\\test-results\\member1-23I-0053-uc02-UC-0-3cac8-nsumed-must-not-be-undoable-chromium\\attachments\\UC-02-EXC3-D-UC-01-undo-after-consume-2245a47a155835ea6bde2edc18504c2e698913a9.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\docs\\sqe\\evidence\\e2e\\test-results\\member1-23I-0053-uc02-UC-0-3cac8-nsumed-must-not-be-undoable-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member1-23I-0053\\uc02.spec.ts",
+                        "column": 59,
+                        "line": 158
+                      }
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "fa0d2837a267200614bb-556868a66bfcfdbcaed9",
+              "file": "member1-23I-0053/uc02.spec.ts",
+              "line": 141,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "member2-24P-3039\\uc03.spec.ts",
+      "file": "member2-24P-3039/uc03.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "UC-03 Consume stock",
+          "file": "member2-24P-3039/uc03.spec.ts",
+          "line": 11,
+          "column": 6,
+          "specs": [
+            {
+              "title": "UC-03-MAIN manager consumes 2 of 5 SQE Mouse",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3744,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:56:06.047Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a83f438c4e22f1481a69-0a121c3d21369e8de48e",
+              "file": "member2-24P-3039/uc03.spec.ts",
+              "line": 16,
+              "column": 3
+            },
+            {
+              "title": "UC-03-ALT1 consume the whole stock (upper boundary = current stock 5)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3818,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:56:09.799Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a83f438c4e22f1481a69-1a9cb17a980ff4e5f57c",
+              "file": "member2-24P-3039/uc03.spec.ts",
+              "line": 43,
+              "column": 3
+            },
+            {
+              "title": "UC-03-ALT2 stock spread over several entries is consumed first-due-first-out",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3208,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:56:13.624Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a83f438c4e22f1481a69-2c446384869042d551cc",
+              "file": "member2-24P-3039/uc03.spec.ts",
+              "line": 61,
+              "column": 3
+            },
+            {
+              "title": "UC-03-EXC1 amount larger than the stock (6 > 5) is rejected, stock unchanged",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3041,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:56:16.841Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "UC-03-EXC1_amount-above-stock",
+                          "contentType": "image/png",
+                          "path": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\docs\\sqe\\evidence\\e2e\\test-results\\member2-24P-3039-uc03-UC-0-f2979-is-rejected-stock-unchanged-chromium\\attachments\\UC-03-EXC1-amount-above-stock-5d76dd6b14e225e10ae121e79da6dd9b4af3ca50.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a83f438c4e22f1481a69-805cc0b4326a0b23f552",
+              "file": "member2-24P-3039/uc03.spec.ts",
+              "line": 83,
+              "column": 3
+            },
+            {
+              "title": "UC-03-EXC2 amount 0 (lower boundary) is rejected, stock unchanged",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2960,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:56:19.890Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a83f438c4e22f1481a69-f10d762d680cb860d877",
+              "file": "member2-24P-3039/uc03.spec.ts",
+              "line": 101,
+              "column": 3
+            },
+            {
+              "title": "UC-03-EXC3 stock reduced by another user after the form was opened - server rejects the consume",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3365,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:56:22.857Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a83f438c4e22f1481a69-46ec0518c652c5a97c21",
+              "file": "member2-24P-3039/uc03.spec.ts",
+              "line": 116,
+              "column": 3
+            },
+            {
+              "title": "UC-03-EXC3-D [D-UC-03] the rejection message itself states the reason",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "fail",
+                      "description": "D-UC-03: consume errors are shown as \"Error while saving, probably this item already exists\"",
+                      "location": {
+                        "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member2-24P-3039\\uc03.spec.ts",
+                        "line": 140,
+                        "column": 10
+                      }
+                    },
+                    {
+                      "type": "observed",
+                      "description": "toast text: ×\nError while saving, probably this item already exists\n\nClick to show technical details"
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5250,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#toast-container .toast-error')\nExpected pattern: \u001b[32m/cannot be >|not enough|stock/i\u001b[39m\nReceived string:  \u001b[31m\"×Error while saving, probably this item already existsClick to show technical details\"\u001b[39m\nTimeout: 2000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('#toast-container .toast-error') with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#toast-container .toast-error')\u001b[22m\n\u001b[2m    21 × locator resolved to <div aria-live=\"assertive\" class=\"alert toast-error\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"×Error while saving, probably this item already existsClick to show technical details\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#toast-container .toast-error')\nExpected pattern: \u001b[32m/cannot be >|not enough|stock/i\u001b[39m\nReceived string:  \u001b[31m\"×Error while saving, probably this item already existsClick to show technical details\"\u001b[39m\nTimeout: 2000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('#toast-container .toast-error') with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#toast-container .toast-error')\u001b[22m\n\u001b[2m    21 × locator resolved to <div aria-live=\"assertive\" class=\"alert toast-error\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"×Error while saving, probably this item already existsClick to show technical details\"\u001b[22m\n\n    at E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member2-24P-3039\\uc03.spec.ts:150:39",
+                        "location": {
+                          "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member2-24P-3039\\uc03.spec.ts",
+                          "column": 39,
+                          "line": 150
+                        },
+                        "snippet": " \u001b[90m 148 |\u001b[39m     testInfo\u001b[33m.\u001b[39mannotations\u001b[33m.\u001b[39mpush({ type\u001b[33m:\u001b[39m \u001b[32m'observed'\u001b[39m\u001b[33m,\u001b[39m description\u001b[33m:\u001b[39m \u001b[32m`toast text: ${await ui.errorToast(page).innerText()}`\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 149 |\u001b[39m     \u001b[90m// Expected: the visible message explains the limit (not \"item already exists\")\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 150 |\u001b[39m     \u001b[36mawait\u001b[39m expect(ui\u001b[33m.\u001b[39merrorToast(page))\u001b[33m.\u001b[39mtoContainText(\u001b[35m/cannot be >|not enough|stock/i\u001b[39m\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m2000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 151 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 152 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 153 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member2-24P-3039\\uc03.spec.ts",
+                            "column": 39,
+                            "line": 150
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#toast-container .toast-error')\nExpected pattern: \u001b[32m/cannot be >|not enough|stock/i\u001b[39m\nReceived string:  \u001b[31m\"×Error while saving, probably this item already existsClick to show technical details\"\u001b[39m\nTimeout: 2000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('#toast-container .toast-error') with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#toast-container .toast-error')\u001b[22m\n\u001b[2m    21 × locator resolved to <div aria-live=\"assertive\" class=\"alert toast-error\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"×Error while saving, probably this item already existsClick to show technical details\"\u001b[22m\n\n\n  148 |     testInfo.annotations.push({ type: 'observed', description: `toast text: ${await ui.errorToast(page).innerText()}` });\n  149 |     // Expected: the visible message explains the limit (not \"item already exists\")\n> 150 |     await expect(ui.errorToast(page)).toContainText(/cannot be >|not enough|stock/i, { timeout: 2000 });\n      |                                       ^\n  151 |   });\n  152 | });\n  153 |\n    at E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member2-24P-3039\\uc03.spec.ts:150:39"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:56:26.230Z",
+                      "annotations": [
+                        {
+                          "type": "fail",
+                          "description": "D-UC-03: consume errors are shown as \"Error while saving, probably this item already exists\"",
+                          "location": {
+                            "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member2-24P-3039\\uc03.spec.ts",
+                            "line": 140,
+                            "column": 10
+                          }
+                        },
+                        {
+                          "type": "observed",
+                          "description": "toast text: ×\nError while saving, probably this item already exists\n\nClick to show technical details"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "UC-03-EXC3-D_D-UC-03_misleading-error",
+                          "contentType": "image/png",
+                          "path": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\docs\\sqe\\evidence\\e2e\\test-results\\member2-24P-3039-uc03-UC-0-24118-ge-itself-states-the-reason-chromium\\attachments\\UC-03-EXC3-D-D-UC-03-misleading-error-aaf03ca1e27e65158a7487626cb3d3ccb87c2844.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\docs\\sqe\\evidence\\e2e\\test-results\\member2-24P-3039-uc03-UC-0-24118-ge-itself-states-the-reason-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member2-24P-3039\\uc03.spec.ts",
+                        "column": 39,
+                        "line": 150
+                      }
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a83f438c4e22f1481a69-c6e827593964df4a245a",
+              "file": "member2-24P-3039/uc03.spec.ts",
+              "line": 139,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "member2-24P-3039\\uc04.spec.ts",
+      "file": "member2-24P-3039/uc04.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "UC-04 Consume with options",
+          "file": "member2-24P-3039/uc04.spec.ts",
+          "line": 43,
+          "column": 6,
+          "specs": [
+            {
+              "title": "UC-04-MAIN consume 2 from a chosen location (Pantry) - other locations untouched",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3578,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:56:31.507Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "dec5741dc64861ea3461-70af9cb8f5422851f151",
+              "file": "member2-24P-3039/uc04.spec.ts",
+              "line": 48,
+              "column": 3
+            },
+            {
+              "title": "UC-04-ALT1 consume from a specific stock entry instead of the FIFO default",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3553,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:56:35.097Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "dec5741dc64861ea3461-e3314df2c108fd61294e",
+              "file": "member2-24P-3039/uc04.spec.ts",
+              "line": 66,
+              "column": 3
+            },
+            {
+              "title": "UC-04-ALT2 consume flagged as spoiled - booking and journal carry the flag",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3917,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:56:38.661Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "dec5741dc64861ea3461-041e2f9cc78a15ac8c7d",
+              "file": "member2-24P-3039/uc04.spec.ts",
+              "line": 83,
+              "column": 3
+            },
+            {
+              "title": "UC-04-EXC1 amount above the stock at the chosen location (4 > 3 in Pantry) is rejected",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3396,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:56:42.587Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "dec5741dc64861ea3461-b4f00605ab774be7fb18",
+              "file": "member2-24P-3039/uc04.spec.ts",
+              "line": 101,
+              "column": 3
+            },
+            {
+              "title": "UC-04-EXC2 [D-UC-04] amount above the selected stock entry (3 > 2) must be rejected",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "fail",
+                      "description": "D-UC-04: the entry limit is lost on keyup and the server books only 2 of 3 while reporting success, see docs/sqe/defects/found-e2e.md",
+                      "location": {
+                        "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member2-24P-3039\\uc04.spec.ts",
+                        "line": 125,
+                        "column": 10
+                      }
+                    },
+                    {
+                      "type": "observed",
+                      "description": "max after typing=4.0000; requests=[\"POST /api/stock/products/1/consume\"]; toast=\"× Removed 3 Pieces of SQE Keyboard from stock Undo\"; consume bookings=[-2]; stock=5"
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 3552,
+                      "error": {
+                        "message": "Error: no consume booking\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m0\u001b[39m\nReceived length: \u001b[31m1\u001b[39m\nReceived array:  \u001b[31m[{\"amount\": -2, \"best_before_date\": \"2031-01-01\", \"correlation_id\": null, \"id\": 6, \"location_id\": 3, \"note\": null, \"opened_date\": null, \"price\": null, \"product_id\": 1, \"purchased_date\": \"2026-11-29\", \"recipe_id\": null, \"row_created_timestamp\": \"2026-11-29 14:56:49\", \"shopping_location_id\": null, \"spoiled\": 0, \"stock_id\": \"6b0bf6df046c6\", \"stock_row_id\": null, \"transaction_id\": \"6b0bf6e1483c7\", \"transaction_type\": \"consume\", \"undone\": 0, \"undone_timestamp\": null, \"used_date\": \"2026-11-29\", \"user_id\": 2}]\u001b[39m",
+                        "stack": "Error: no consume booking\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m0\u001b[39m\nReceived length: \u001b[31m1\u001b[39m\nReceived array:  \u001b[31m[{\"amount\": -2, \"best_before_date\": \"2031-01-01\", \"correlation_id\": null, \"id\": 6, \"location_id\": 3, \"note\": null, \"opened_date\": null, \"price\": null, \"product_id\": 1, \"purchased_date\": \"2026-11-29\", \"recipe_id\": null, \"row_created_timestamp\": \"2026-11-29 14:56:49\", \"shopping_location_id\": null, \"spoiled\": 0, \"stock_id\": \"6b0bf6df046c6\", \"stock_row_id\": null, \"transaction_id\": \"6b0bf6e1483c7\", \"transaction_type\": \"consume\", \"undone\": 0, \"undone_timestamp\": null, \"used_date\": \"2026-11-29\", \"user_id\": 2}]\u001b[39m\n    at E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member2-24P-3039\\uc04.spec.ts:142:43",
+                        "location": {
+                          "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member2-24P-3039\\uc04.spec.ts",
+                          "column": 43,
+                          "line": 142
+                        },
+                        "snippet": " \u001b[90m 140 |\u001b[39m\n \u001b[90m 141 |\u001b[39m     \u001b[90m// Expected: rejected like any amount above the available quantity (FR-06/FR-08, BR-01); nothing booked\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 142 |\u001b[39m     expect(consume\u001b[33m,\u001b[39m \u001b[32m'no consume booking'\u001b[39m)\u001b[33m.\u001b[39mtoHaveLength(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 143 |\u001b[39m     expect(\u001b[36mawait\u001b[39m amountsByStockId(api))\u001b[33m.\u001b[39mtoEqual({ [a\u001b[33m.\u001b[39mwEarly\u001b[33m.\u001b[39mstock_id]\u001b[33m:\u001b[39m \u001b[35m2\u001b[39m\u001b[33m,\u001b[39m [a\u001b[33m.\u001b[39mwLate\u001b[33m.\u001b[39mstock_id]\u001b[33m:\u001b[39m \u001b[35m2\u001b[39m\u001b[33m,\u001b[39m [a\u001b[33m.\u001b[39mpantry\u001b[33m.\u001b[39mstock_id]\u001b[33m:\u001b[39m \u001b[35m3\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 144 |\u001b[39m     \u001b[36mawait\u001b[39m expect(ui\u001b[33m.\u001b[39msuccessToast(page))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 145 |\u001b[39m     expect(consumeCalls)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member2-24P-3039\\uc04.spec.ts",
+                            "column": 43,
+                            "line": 142
+                          },
+                          "message": "Error: no consume booking\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m0\u001b[39m\nReceived length: \u001b[31m1\u001b[39m\nReceived array:  \u001b[31m[{\"amount\": -2, \"best_before_date\": \"2031-01-01\", \"correlation_id\": null, \"id\": 6, \"location_id\": 3, \"note\": null, \"opened_date\": null, \"price\": null, \"product_id\": 1, \"purchased_date\": \"2026-11-29\", \"recipe_id\": null, \"row_created_timestamp\": \"2026-11-29 14:56:49\", \"shopping_location_id\": null, \"spoiled\": 0, \"stock_id\": \"6b0bf6df046c6\", \"stock_row_id\": null, \"transaction_id\": \"6b0bf6e1483c7\", \"transaction_type\": \"consume\", \"undone\": 0, \"undone_timestamp\": null, \"used_date\": \"2026-11-29\", \"user_id\": 2}]\u001b[39m\n\n  140 |\n  141 |     // Expected: rejected like any amount above the available quantity (FR-06/FR-08, BR-01); nothing booked\n> 142 |     expect(consume, 'no consume booking').toHaveLength(0);\n      |                                           ^\n  143 |     expect(await amountsByStockId(api)).toEqual({ [a.wEarly.stock_id]: 2, [a.wLate.stock_id]: 2, [a.pantry.stock_id]: 3 });\n  144 |     await expect(ui.successToast(page)).toHaveCount(0);\n  145 |     expect(consumeCalls).toEqual([]);\n    at E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member2-24P-3039\\uc04.spec.ts:142:43"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:56:45.993Z",
+                      "annotations": [
+                        {
+                          "type": "fail",
+                          "description": "D-UC-04: the entry limit is lost on keyup and the server books only 2 of 3 while reporting success, see docs/sqe/defects/found-e2e.md",
+                          "location": {
+                            "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member2-24P-3039\\uc04.spec.ts",
+                            "line": 125,
+                            "column": 10
+                          }
+                        },
+                        {
+                          "type": "observed",
+                          "description": "max after typing=4.0000; requests=[\"POST /api/stock/products/1/consume\"]; toast=\"× Removed 3 Pieces of SQE Keyboard from stock Undo\"; consume bookings=[-2]; stock=5"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "UC-04-EXC2_D-UC-04_specific-entry-over-consume",
+                          "contentType": "image/png",
+                          "path": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\docs\\sqe\\evidence\\e2e\\test-results\\member2-24P-3039-uc04-UC-0-ffef5--entry-3-2-must-be-rejected-chromium\\attachments\\UC-04-EXC2-D-UC-04-specific-entry-over-consume-f8bac31a38b75e4d940f321fb7f4dae705a58541.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\docs\\sqe\\evidence\\e2e\\test-results\\member2-24P-3039-uc04-UC-0-ffef5--entry-3-2-must-be-rejected-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member2-24P-3039\\uc04.spec.ts",
+                        "column": 43,
+                        "line": 142
+                      }
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "dec5741dc64861ea3461-2fd1040b26998810c965",
+              "file": "member2-24P-3039/uc04.spec.ts",
+              "line": 124,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "member3-24I-3061\\uc05.spec.ts",
+      "file": "member3-24I-3061/uc05.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "UC-05 Tare-weight weigh-in",
+          "file": "member3-24I-3061/uc05.spec.ts",
+          "line": 21,
+          "column": 6,
+          "specs": [
+            {
+              "title": "UC-05-MAIN purchase by weighing the whole container (gross 1500 g -> 300 g added)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3566,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:56:49.570Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6442cdd7bf4bf7672e8c-b06ff6279fc9edaff25c",
+              "file": "member3-24I-3061/uc05.spec.ts",
+              "line": 29,
+              "column": 3
+            },
+            {
+              "title": "UC-05-ALT1 consume by weighing the remaining container (gross 900 g -> 300 g consumed)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3504,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:56:53.145Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6442cdd7bf4bf7672e8c-544b7f3ba2f43c060792",
+              "file": "member3-24I-3061/uc05.spec.ts",
+              "line": 45,
+              "column": 3
+            },
+            {
+              "title": "UC-05-ALT2 consume an exact net amount (checkbox \"Consume exact amount\", 250 g)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3413,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:56:56.658Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6442cdd7bf4bf7672e8c-82a6bccaa6aede6f68f5",
+              "file": "member3-24I-3061/uc05.spec.ts",
+              "line": 60,
+              "column": 3
+            },
+            {
+              "title": "UC-05-ALT3 empty container weighed (gross = tare 200 g) consumes the whole stock",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2720,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:57:00.080Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6442cdd7bf4bf7672e8c-89559d8d92595a59822f",
+              "file": "member3-24I-3061/uc05.spec.ts",
+              "line": 75,
+              "column": 3
+            },
+            {
+              "title": "UC-05-EXC1 purchase gross weight below tare + stock (1100 g < 1200 g) is rejected",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3176,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:57:02.809Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6442cdd7bf4bf7672e8c-c6305400e2e0b28a9c53",
+              "file": "member3-24I-3061/uc05.spec.ts",
+              "line": 87,
+              "column": 3
+            },
+            {
+              "title": "UC-05-EXC2 [D-UC-02] purchase gross weight equal to tare + stock (1200 g) - rejection must be shown",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "fail",
+                      "description": "D-UC-02: the page accepts 1200 (min is inclusive), the server answers 400 and the page shows no message at all",
+                      "location": {
+                        "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member3-24I-3061\\uc05.spec.ts",
+                        "line": 103,
+                        "column": 10
+                      }
+                    },
+                    {
+                      "type": "observed",
+                      "description": "POST /add statuses=[400]; toasts=0; amount field valid=true"
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 6630,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#toast-container .toast-error').or(locator('#display_amount').locator('xpath=ancestor::div[contains(@class,\"form-group\")][1]').locator('.invalid-feedback').first())\nExpected: visible\nReceived: hidden\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#toast-container .toast-error').or(locator('#display_amount').locator('xpath=ancestor::div[contains(@class,\"form-group\")][1]').locator('.invalid-feedback').first()) with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#toast-container .toast-error').or(locator('#display_amount').locator('xpath=ancestor::div[contains(@class,\"form-group\")][1]').locator('.invalid-feedback').first())\u001b[22m\n\u001b[2m    10 × locator resolved to <div class=\"invalid-feedback\">This cannot be lower than 1,200 and needs to be a…</div>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#toast-container .toast-error').or(locator('#display_amount').locator('xpath=ancestor::div[contains(@class,\"form-group\")][1]').locator('.invalid-feedback').first())\nExpected: visible\nReceived: hidden\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#toast-container .toast-error').or(locator('#display_amount').locator('xpath=ancestor::div[contains(@class,\"form-group\")][1]').locator('.invalid-feedback').first()) with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#toast-container .toast-error').or(locator('#display_amount').locator('xpath=ancestor::div[contains(@class,\"form-group\")][1]').locator('.invalid-feedback').first())\u001b[22m\n\u001b[2m    10 × locator resolved to <div class=\"invalid-feedback\">This cannot be lower than 1,200 and needs to be a…</div>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n\n    at E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member3-24I-3061\\uc05.spec.ts:121:82",
+                        "location": {
+                          "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member3-24I-3061\\uc05.spec.ts",
+                          "column": 82,
+                          "line": 121
+                        },
+                        "snippet": " \u001b[90m 119 |\u001b[39m     \u001b[36mawait\u001b[39m assertUnchanged(api)\u001b[33m;\u001b[39m\n \u001b[90m 120 |\u001b[39m     \u001b[90m// Expected: the actor is told why nothing happened (error toast or field feedback)\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 121 |\u001b[39m     \u001b[36mawait\u001b[39m expect(ui\u001b[33m.\u001b[39merrorToast(page)\u001b[33m.\u001b[39mor(ui\u001b[33m.\u001b[39mfeedbackFor(page\u001b[33m,\u001b[39m \u001b[32m'display_amount'\u001b[39m)))\u001b[33m.\u001b[39mtoBeVisible({ timeout\u001b[33m:\u001b[39m \u001b[35m3000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                  \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 122 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 123 |\u001b[39m\n \u001b[90m 124 |\u001b[39m   test(\u001b[32m'UC-05-EXC3 consume gross weight below the tare (150 g < 200 g) is rejected'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page\u001b[33m,\u001b[39m api }) \u001b[33m=>\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member3-24I-3061\\uc05.spec.ts",
+                            "column": 82,
+                            "line": 121
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#toast-container .toast-error').or(locator('#display_amount').locator('xpath=ancestor::div[contains(@class,\"form-group\")][1]').locator('.invalid-feedback').first())\nExpected: visible\nReceived: hidden\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#toast-container .toast-error').or(locator('#display_amount').locator('xpath=ancestor::div[contains(@class,\"form-group\")][1]').locator('.invalid-feedback').first()) with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#toast-container .toast-error').or(locator('#display_amount').locator('xpath=ancestor::div[contains(@class,\"form-group\")][1]').locator('.invalid-feedback').first())\u001b[22m\n\u001b[2m    10 × locator resolved to <div class=\"invalid-feedback\">This cannot be lower than 1,200 and needs to be a…</div>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n\n\n  119 |     await assertUnchanged(api);\n  120 |     // Expected: the actor is told why nothing happened (error toast or field feedback)\n> 121 |     await expect(ui.errorToast(page).or(ui.feedbackFor(page, 'display_amount'))).toBeVisible({ timeout: 3000 });\n      |                                                                                  ^\n  122 |   });\n  123 |\n  124 |   test('UC-05-EXC3 consume gross weight below the tare (150 g < 200 g) is rejected', async ({ page, api }) => {\n    at E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member3-24I-3061\\uc05.spec.ts:121:82"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:57:05.998Z",
+                      "annotations": [
+                        {
+                          "type": "fail",
+                          "description": "D-UC-02: the page accepts 1200 (min is inclusive), the server answers 400 and the page shows no message at all",
+                          "location": {
+                            "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member3-24I-3061\\uc05.spec.ts",
+                            "line": 103,
+                            "column": 10
+                          }
+                        },
+                        {
+                          "type": "observed",
+                          "description": "POST /add statuses=[400]; toasts=0; amount field valid=true"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "UC-05-EXC2_D-UC-02_silent-rejection",
+                          "contentType": "image/png",
+                          "path": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\docs\\sqe\\evidence\\e2e\\test-results\\member3-24I-3061-uc05-UC-0-66716-g---rejection-must-be-shown-chromium\\attachments\\UC-05-EXC2-D-UC-02-silent-rejection-f5ef003af47c31784ba77d3695f259c0df2e732e.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\docs\\sqe\\evidence\\e2e\\test-results\\member3-24I-3061-uc05-UC-0-66716-g---rejection-must-be-shown-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member3-24I-3061\\uc05.spec.ts",
+                        "column": 82,
+                        "line": 121
+                      }
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6442cdd7bf4bf7672e8c-03bfb307d4d358014470",
+              "file": "member3-24I-3061/uc05.spec.ts",
+              "line": 102,
+              "column": 3
+            },
+            {
+              "title": "UC-05-EXC3 consume gross weight below the tare (150 g < 200 g) is rejected",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3573,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:57:12.640Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6442cdd7bf4bf7672e8c-960d1a046f8fcf83cf38",
+              "file": "member3-24I-3061/uc05.spec.ts",
+              "line": 124,
+              "column": 3
+            },
+            {
+              "title": "UC-05-EXC4 consume gross weight above tare + stock (1300 g > 1200 g) is rejected",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3272,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:57:16.225Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6442cdd7bf4bf7672e8c-000fc4bc20b94f6d7b23",
+              "file": "member3-24I-3061/uc05.spec.ts",
+              "line": 138,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "member3-24I-3061\\uc06.spec.ts",
+      "file": "member3-24I-3061/uc06.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "UC-06 Role-restricted stock handling",
+          "file": "member3-24I-3061/uc06.spec.ts",
+          "line": 11,
+          "column": 6,
+          "specs": [
+            {
+              "title": "UC-06-MAIN clerk receives 5 SQE Keyboard (purchase is allowed for STOCK_PURCHASE)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3196,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:57:19.518Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "221fd867578290c4d790-0e44e725b94b5002caa7",
+              "file": "member3-24I-3061/uc06.spec.ts",
+              "line": 12,
+              "column": 3
+            },
+            {
+              "title": "UC-06-ALT1 clerk checks the stock overview - stock visible, consume actions disabled",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1963,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:57:22.723Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "221fd867578290c4d790-3cec15bfbc9301173619",
+              "file": "member3-24I-3061/uc06.spec.ts",
+              "line": 26,
+              "column": 3
+            },
+            {
+              "title": "UC-06-ALT2 manager consumes the stock the clerk received (hand-over between roles)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4271,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:57:24.700Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "221fd867578290c4d790-28c9be39e72ea6a0f848",
+              "file": "member3-24I-3061/uc06.spec.ts",
+              "line": 40,
+              "column": 3
+            },
+            {
+              "title": "UC-06-EXC1 clerk tries to consume on the consume page - refused (403), stock unchanged",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4783,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:57:28.987Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "221fd867578290c4d790-56b335ad3e4a24ebcb36",
+              "file": "member3-24I-3061/uc06.spec.ts",
+              "line": 59,
+              "column": 3
+            },
+            {
+              "title": "UC-06-EXC1-D [D-UC-05] clerk is not offered a usable consume form / is told the permission is missing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "fail",
+                      "description": "D-UC-05: /consume is fully usable for a clerk and the 403 is shown as \"probably this item already exists\"",
+                      "location": {
+                        "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member3-24I-3061\\uc06.spec.ts",
+                        "line": 82,
+                        "column": 10
+                      }
+                    },
+                    {
+                      "type": "observed",
+                      "description": "OK button enabled for clerk=true; toast=\"× Error while saving, probably this item already exists Click to show technical details\""
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 9963,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#toast-container .toast-error')\nExpected pattern: \u001b[32m/permission/i\u001b[39m\nReceived string:  \u001b[31m\"×Error while saving, probably this item already existsClick to show technical details\"\u001b[39m\nTimeout: 2000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('#toast-container .toast-error') with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#toast-container .toast-error')\u001b[22m\n\u001b[2m    19 × locator resolved to <div aria-live=\"assertive\" class=\"alert toast-error\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"×Error while saving, probably this item already existsClick to show technical details\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#toast-container .toast-error')\nExpected pattern: \u001b[32m/permission/i\u001b[39m\nReceived string:  \u001b[31m\"×Error while saving, probably this item already existsClick to show technical details\"\u001b[39m\nTimeout: 2000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('#toast-container .toast-error') with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#toast-container .toast-error')\u001b[22m\n\u001b[2m    19 × locator resolved to <div aria-live=\"assertive\" class=\"alert toast-error\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"×Error while saving, probably this item already existsClick to show technical details\"\u001b[22m\n\n    at E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member3-24I-3061\\uc06.spec.ts:92:39",
+                        "location": {
+                          "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member3-24I-3061\\uc06.spec.ts",
+                          "column": 39,
+                          "line": 92
+                        },
+                        "snippet": " \u001b[90m 90 |\u001b[39m     \u001b[36mawait\u001b[39m ui\u001b[33m.\u001b[39mevidenceShot(page\u001b[33m,\u001b[39m testInfo\u001b[33m,\u001b[39m \u001b[32m'UC-06-EXC1-D_D-UC-05_clerk-consume-message'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 91 |\u001b[39m     testInfo\u001b[33m.\u001b[39mannotations\u001b[33m.\u001b[39mpush({ type\u001b[33m:\u001b[39m \u001b[32m'observed'\u001b[39m\u001b[33m,\u001b[39m description\u001b[33m:\u001b[39m \u001b[32m`OK button enabled for clerk=${okEnabled}; toast=\"${(await ui.errorToast(page).innerText()).replace(/\\s+/g, ' ')}\"`\u001b[39m })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 92 |\u001b[39m     \u001b[36mawait\u001b[39m expect(ui\u001b[33m.\u001b[39merrorToast(page))\u001b[33m.\u001b[39mtoContainText(\u001b[35m/permission/i\u001b[39m\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m2000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 93 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 94 |\u001b[39m\n \u001b[90m 95 |\u001b[39m   test(\u001b[32m'UC-06-EXC2 clerk tries to undo a booking in the stock journal - refused, booking stays active'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page\u001b[33m,\u001b[39m api }) \u001b[33m=>\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member3-24I-3061\\uc06.spec.ts",
+                            "column": 39,
+                            "line": 92
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#toast-container .toast-error')\nExpected pattern: \u001b[32m/permission/i\u001b[39m\nReceived string:  \u001b[31m\"×Error while saving, probably this item already existsClick to show technical details\"\u001b[39m\nTimeout: 2000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('#toast-container .toast-error') with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for locator('#toast-container .toast-error')\u001b[22m\n\u001b[2m    19 × locator resolved to <div aria-live=\"assertive\" class=\"alert toast-error\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"×Error while saving, probably this item already existsClick to show technical details\"\u001b[22m\n\n\n  90 |     await ui.evidenceShot(page, testInfo, 'UC-06-EXC1-D_D-UC-05_clerk-consume-message');\n  91 |     testInfo.annotations.push({ type: 'observed', description: `OK button enabled for clerk=${okEnabled}; toast=\"${(await ui.errorToast(page).innerText()).replace(/\\s+/g, ' ')}\"` });\n> 92 |     await expect(ui.errorToast(page)).toContainText(/permission/i, { timeout: 2000 });\n     |                                       ^\n  93 |   });\n  94 |\n  95 |   test('UC-06-EXC2 clerk tries to undo a booking in the stock journal - refused, booking stays active', async ({ page, api }) => {\n    at E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member3-24I-3061\\uc06.spec.ts:92:39"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:57:33.791Z",
+                      "annotations": [
+                        {
+                          "type": "fail",
+                          "description": "D-UC-05: /consume is fully usable for a clerk and the 403 is shown as \"probably this item already exists\"",
+                          "location": {
+                            "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member3-24I-3061\\uc06.spec.ts",
+                            "line": 82,
+                            "column": 10
+                          }
+                        },
+                        {
+                          "type": "observed",
+                          "description": "OK button enabled for clerk=true; toast=\"× Error while saving, probably this item already exists Click to show technical details\""
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "UC-06-EXC1-D_D-UC-05_clerk-consume-message",
+                          "contentType": "image/png",
+                          "path": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\docs\\sqe\\evidence\\e2e\\test-results\\member3-24I-3061-uc06-UC-0-3aa88-d-the-permission-is-missing-chromium\\attachments\\UC-06-EXC1-D-D-UC-05-clerk-consume-message-c54301407ad0c90488fe77eeef189d533c68ade9.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\docs\\sqe\\evidence\\e2e\\test-results\\member3-24I-3061-uc06-UC-0-3aa88-d-the-permission-is-missing-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member3-24I-3061\\uc06.spec.ts",
+                        "column": 39,
+                        "line": 92
+                      }
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "221fd867578290c4d790-d0b647e49b74fe3f5362",
+              "file": "member3-24I-3061/uc06.spec.ts",
+              "line": 81,
+              "column": 3
+            },
+            {
+              "title": "UC-06-EXC2 clerk tries to undo a booking in the stock journal - refused, booking stays active",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6683,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:57:43.868Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "221fd867578290c4d790-b820ff3d5b9f2bed1190",
+              "file": "member3-24I-3061/uc06.spec.ts",
+              "line": 95,
+              "column": 3
+            },
+            {
+              "title": "UC-06-EXC3 clerk calls the consume API directly - HTTP 403, nothing changes",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 691,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:57:50.638Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "221fd867578290c4d790-89597b7ada3270938e1d",
+              "file": "member3-24I-3061/uc06.spec.ts",
+              "line": 108,
+              "column": 3
+            },
+            {
+              "title": "UC-06-EXC3-D [D-UC-06] the 403 response must not disclose server internals (A-03)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "fail",
+                      "description": "D-UC-06: error_details.stack_trace and absolute file paths are returned to the client",
+                      "location": {
+                        "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member3-24I-3061\\uc06.spec.ts",
+                        "line": 121,
+                        "column": 10
+                      }
+                    },
+                    {
+                      "type": "observed",
+                      "description": "status=403; keys=error_message,error_details; has stack_trace=true; body length=6066"
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 494,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: not \u001b[32m\"stack_trace\"\u001b[39m\nReceived string:        \u001b[31m\"{\\\"error_message\\\":\\\"Permission missing: STOCK_CONSUME\\\",\\\"error_details\\\":{\\\"\u001b[7mstack_trace\u001b[27m\\\":\\\"#0 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\controllers\\\\\\\\Api\\\\\\\\StockApiController.php(259): Grocy\\\\\\\\Controllers\\\\\\\\Users\\\\\\\\User::CheckPermission(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest), 'STOCK_CONSUME')\\\\n#1 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\Handlers\\\\\\\\Strategies\\\\\\\\RequestResponse.php(39): Grocy\\\\\\\\Controllers\\\\\\\\Api\\\\\\\\StockApiController->ConsumeProduct(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest), Object(Slim\\\\\\\\Http\\\\\\\\Response), Array)\\\\n#2 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\Routing\\\\\\\\Route.php(362): Slim\\\\\\\\Handlers\\\\\\\\Strategies\\\\\\\\RequestResponse->__invoke(Array, Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest), Object(Slim\\\\\\\\Http\\\\\\\\Response), Array)\\\\n#3 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\MiddlewareDispatcher.php(73): Slim\\\\\\\\Routing\\\\\\\\Route->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#4 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\middleware\\\\\\\\CorsMiddleware.php(22): Slim\\\\\\\\MiddlewareDispatcher->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#5 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\MiddlewareDispatcher.php(283): Grocy\\\\\\\\Middleware\\\\\\\\CorsMiddleware->__invoke(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest), Object(Slim\\\\\\\\MiddlewareDispatcher))\\\\n#6 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\middleware\\\\\\\\JsonMiddleware.php(13): Psr\\\\\\\\Http\\\\\\\\Server\\\\\\\\RequestHandlerInterface@anonymous->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#7 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\MiddlewareDispatcher.php(283): Grocy\\\\\\\\Middleware\\\\\\\\JsonMiddleware->__invoke(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest), Object(Psr\\\\\\\\Http\\\\\\\\Server\\\\\\\\RequestHandlerInterface@anonymous))\\\\n#8 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\MiddlewareDispatcher.php(73): Psr\\\\\\\\Http\\\\\\\\Server\\\\\\\\RequestHandlerInterface@anonymous->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#9 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\Routing\\\\\\\\Route.php(321): Slim\\\\\\\\MiddlewareDispatcher->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#10 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\Routing\\\\\\\\RouteRunner.php(74): Slim\\\\\\\\Routing\\\\\\\\Route->run(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#11 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\middleware\\\\\\\\LocaleMiddleware.php(16): Slim\\\\\\\\Routing\\\\\\\\RouteRunner->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#12 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\MiddlewareDispatcher.php(283): Grocy\\\\\\\\Middleware\\\\\\\\LocaleMiddleware->__invoke(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest), Object(Slim\\\\\\\\Routing\\\\\\\\RouteRunner))\\\\n#13 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\middleware\\\\\\\\Auth\\\\\\\\BaseAuthMiddleware.php(65): Psr\\\\\\\\Http\\\\\\\\Server\\\\\\\\RequestHandlerInterface@anonymous->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#14 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\MiddlewareDispatcher.php(283): Grocy\\\\\\\\Middleware\\\\\\\\Auth\\\\\\\\BaseAuthMiddleware->__invoke(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest), Object(Psr\\\\\\\\Http\\\\\\\\Server\\\\\\\\RequestHandlerInterface@anonymous))\\\\n#15 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\Middleware\\\\\\\\BodyParsingMiddleware.php(64): Psr\\\\\\\\Http\\\\\\\\Server\\\\\\\\RequestHandlerInterface@anonymous->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#16 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\MiddlewareDispatcher.php(129): Slim\\\\\\\\Middleware\\\\\\\\BodyParsingMiddleware->process(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest), Object(Psr\\\\\\\\Http\\\\\\\\Server\\\\\\\\RequestHandlerInterface@anonymous))\\\\n#17 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\Middleware\\\\\\\\RoutingMiddleware.php(45): Psr\\\\\\\\Http\\\\\\\\Server\\\\\\\\RequestHandlerInterface@anonymous->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#18 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\MiddlewareDispatcher.php(129): Slim\\\\\\\\Middleware\\\\\\\\RoutingMiddleware->process(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest), Object(Psr\\\\\\\\Http\\\\\\\\Server\\\\\\\\RequestHandlerInterface@anonymous))\\\\n#19 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\Middleware\\\\\\\\ErrorMiddleware.php(77): Psr\\\\\\\\Http\\\\\\\\Server\\\\\\\\RequestHandlerInterface@anonymous->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#20 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\MiddlewareDispatcher.php(129): Slim\\\\\\\\Middleware\\\\\\\\ErrorMiddleware->process(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest), Object(Psr\\\\\\\\Http\\\\\\\\Server\\\\\\\\RequestHandlerInterface@anonymous))\\\\n#21 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\MiddlewareDispatcher.php(73): Psr\\\\\\\\Http\\\\\\\\Server\\\\\\\\RequestHandlerInterface@anonymous->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#22 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\App.php(209): Slim\\\\\\\\MiddlewareDispatcher->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#23 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\App.php(193): Slim\\\\\\\\App->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#24 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\app.php(127): Slim\\\\\\\\App->run()\\\\n#25 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\public\\\\\\\\index.php(46): require_once('E:\\\\\\\\\\\\\\\\Fast_Univers...')\\\\n#26 {main}\\\",\\\"file\\\":\\\"E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\controllers\\\\\\\\Users\\\\\\\\User.php\\\",\\\"line\\\":59}}\"\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: not \u001b[32m\"stack_trace\"\u001b[39m\nReceived string:        \u001b[31m\"{\\\"error_message\\\":\\\"Permission missing: STOCK_CONSUME\\\",\\\"error_details\\\":{\\\"\u001b[7mstack_trace\u001b[27m\\\":\\\"#0 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\controllers\\\\\\\\Api\\\\\\\\StockApiController.php(259): Grocy\\\\\\\\Controllers\\\\\\\\Users\\\\\\\\User::CheckPermission(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest), 'STOCK_CONSUME')\\\\n#1 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\Handlers\\\\\\\\Strategies\\\\\\\\RequestResponse.php(39): Grocy\\\\\\\\Controllers\\\\\\\\Api\\\\\\\\StockApiController->ConsumeProduct(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest), Object(Slim\\\\\\\\Http\\\\\\\\Response), Array)\\\\n#2 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\Routing\\\\\\\\Route.php(362): Slim\\\\\\\\Handlers\\\\\\\\Strategies\\\\\\\\RequestResponse->__invoke(Array, Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest), Object(Slim\\\\\\\\Http\\\\\\\\Response), Array)\\\\n#3 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\MiddlewareDispatcher.php(73): Slim\\\\\\\\Routing\\\\\\\\Route->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#4 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\middleware\\\\\\\\CorsMiddleware.php(22): Slim\\\\\\\\MiddlewareDispatcher->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#5 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\MiddlewareDispatcher.php(283): Grocy\\\\\\\\Middleware\\\\\\\\CorsMiddleware->__invoke(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest), Object(Slim\\\\\\\\MiddlewareDispatcher))\\\\n#6 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\middleware\\\\\\\\JsonMiddleware.php(13): Psr\\\\\\\\Http\\\\\\\\Server\\\\\\\\RequestHandlerInterface@anonymous->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#7 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\MiddlewareDispatcher.php(283): Grocy\\\\\\\\Middleware\\\\\\\\JsonMiddleware->__invoke(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest), Object(Psr\\\\\\\\Http\\\\\\\\Server\\\\\\\\RequestHandlerInterface@anonymous))\\\\n#8 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\MiddlewareDispatcher.php(73): Psr\\\\\\\\Http\\\\\\\\Server\\\\\\\\RequestHandlerInterface@anonymous->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#9 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\Routing\\\\\\\\Route.php(321): Slim\\\\\\\\MiddlewareDispatcher->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#10 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\Routing\\\\\\\\RouteRunner.php(74): Slim\\\\\\\\Routing\\\\\\\\Route->run(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#11 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\middleware\\\\\\\\LocaleMiddleware.php(16): Slim\\\\\\\\Routing\\\\\\\\RouteRunner->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#12 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\MiddlewareDispatcher.php(283): Grocy\\\\\\\\Middleware\\\\\\\\LocaleMiddleware->__invoke(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest), Object(Slim\\\\\\\\Routing\\\\\\\\RouteRunner))\\\\n#13 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\middleware\\\\\\\\Auth\\\\\\\\BaseAuthMiddleware.php(65): Psr\\\\\\\\Http\\\\\\\\Server\\\\\\\\RequestHandlerInterface@anonymous->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#14 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\MiddlewareDispatcher.php(283): Grocy\\\\\\\\Middleware\\\\\\\\Auth\\\\\\\\BaseAuthMiddleware->__invoke(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest), Object(Psr\\\\\\\\Http\\\\\\\\Server\\\\\\\\RequestHandlerInterface@anonymous))\\\\n#15 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\Middleware\\\\\\\\BodyParsingMiddleware.php(64): Psr\\\\\\\\Http\\\\\\\\Server\\\\\\\\RequestHandlerInterface@anonymous->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#16 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\MiddlewareDispatcher.php(129): Slim\\\\\\\\Middleware\\\\\\\\BodyParsingMiddleware->process(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest), Object(Psr\\\\\\\\Http\\\\\\\\Server\\\\\\\\RequestHandlerInterface@anonymous))\\\\n#17 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\Middleware\\\\\\\\RoutingMiddleware.php(45): Psr\\\\\\\\Http\\\\\\\\Server\\\\\\\\RequestHandlerInterface@anonymous->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#18 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\MiddlewareDispatcher.php(129): Slim\\\\\\\\Middleware\\\\\\\\RoutingMiddleware->process(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest), Object(Psr\\\\\\\\Http\\\\\\\\Server\\\\\\\\RequestHandlerInterface@anonymous))\\\\n#19 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\Middleware\\\\\\\\ErrorMiddleware.php(77): Psr\\\\\\\\Http\\\\\\\\Server\\\\\\\\RequestHandlerInterface@anonymous->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#20 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\MiddlewareDispatcher.php(129): Slim\\\\\\\\Middleware\\\\\\\\ErrorMiddleware->process(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest), Object(Psr\\\\\\\\Http\\\\\\\\Server\\\\\\\\RequestHandlerInterface@anonymous))\\\\n#21 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\MiddlewareDispatcher.php(73): Psr\\\\\\\\Http\\\\\\\\Server\\\\\\\\RequestHandlerInterface@anonymous->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#22 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\App.php(209): Slim\\\\\\\\MiddlewareDispatcher->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#23 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\App.php(193): Slim\\\\\\\\App->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#24 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\app.php(127): Slim\\\\\\\\App->run()\\\\n#25 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\public\\\\\\\\index.php(46): require_once('E:\\\\\\\\\\\\\\\\Fast_Univers...')\\\\n#26 {main}\\\",\\\"file\\\":\\\"E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\controllers\\\\\\\\Users\\\\\\\\User.php\\\",\\\"line\\\":59}}\"\u001b[39m\n    at E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member3-24I-3061\\uc06.spec.ts:127:21",
+                        "location": {
+                          "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member3-24I-3061\\uc06.spec.ts",
+                          "column": 21,
+                          "line": 127
+                        },
+                        "snippet": " \u001b[90m 125 |\u001b[39m     \u001b[36mawait\u001b[39m testInfo\u001b[33m.\u001b[39mattach(\u001b[32m'403-response-body.json'\u001b[39m\u001b[33m,\u001b[39m { body\u001b[33m:\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(r\u001b[33m.\u001b[39mbody\u001b[33m,\u001b[39m \u001b[36mnull\u001b[39m\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m)\u001b[33m,\u001b[39m contentType\u001b[33m:\u001b[39m \u001b[32m'application/json'\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 126 |\u001b[39m     expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m403\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 127 |\u001b[39m     expect(raw)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(\u001b[32m'stack_trace'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 128 |\u001b[39m     expect(raw)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoMatch(\u001b[35m/StockApiController\\.php|[A-Za-z]:\\\\\\\\|\\/home\\/|\\/var\\//\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 129 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 130 |\u001b[39m })\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member3-24I-3061\\uc06.spec.ts",
+                            "column": 21,
+                            "line": 127
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: not \u001b[32m\"stack_trace\"\u001b[39m\nReceived string:        \u001b[31m\"{\\\"error_message\\\":\\\"Permission missing: STOCK_CONSUME\\\",\\\"error_details\\\":{\\\"\u001b[7mstack_trace\u001b[27m\\\":\\\"#0 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\controllers\\\\\\\\Api\\\\\\\\StockApiController.php(259): Grocy\\\\\\\\Controllers\\\\\\\\Users\\\\\\\\User::CheckPermission(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest), 'STOCK_CONSUME')\\\\n#1 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\Handlers\\\\\\\\Strategies\\\\\\\\RequestResponse.php(39): Grocy\\\\\\\\Controllers\\\\\\\\Api\\\\\\\\StockApiController->ConsumeProduct(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest), Object(Slim\\\\\\\\Http\\\\\\\\Response), Array)\\\\n#2 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\Routing\\\\\\\\Route.php(362): Slim\\\\\\\\Handlers\\\\\\\\Strategies\\\\\\\\RequestResponse->__invoke(Array, Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest), Object(Slim\\\\\\\\Http\\\\\\\\Response), Array)\\\\n#3 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\MiddlewareDispatcher.php(73): Slim\\\\\\\\Routing\\\\\\\\Route->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#4 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\middleware\\\\\\\\CorsMiddleware.php(22): Slim\\\\\\\\MiddlewareDispatcher->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#5 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\MiddlewareDispatcher.php(283): Grocy\\\\\\\\Middleware\\\\\\\\CorsMiddleware->__invoke(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest), Object(Slim\\\\\\\\MiddlewareDispatcher))\\\\n#6 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\middleware\\\\\\\\JsonMiddleware.php(13): Psr\\\\\\\\Http\\\\\\\\Server\\\\\\\\RequestHandlerInterface@anonymous->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#7 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\MiddlewareDispatcher.php(283): Grocy\\\\\\\\Middleware\\\\\\\\JsonMiddleware->__invoke(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest), Object(Psr\\\\\\\\Http\\\\\\\\Server\\\\\\\\RequestHandlerInterface@anonymous))\\\\n#8 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\MiddlewareDispatcher.php(73): Psr\\\\\\\\Http\\\\\\\\Server\\\\\\\\RequestHandlerInterface@anonymous->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#9 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\Routing\\\\\\\\Route.php(321): Slim\\\\\\\\MiddlewareDispatcher->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#10 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\Routing\\\\\\\\RouteRunner.php(74): Slim\\\\\\\\Routing\\\\\\\\Route->run(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#11 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\middleware\\\\\\\\LocaleMiddleware.php(16): Slim\\\\\\\\Routing\\\\\\\\RouteRunner->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#12 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\MiddlewareDispatcher.php(283): Grocy\\\\\\\\Middleware\\\\\\\\LocaleMiddleware->__invoke(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest), Object(Slim\\\\\\\\Routing\\\\\\\\RouteRunner))\\\\n#13 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\middleware\\\\\\\\Auth\\\\\\\\BaseAuthMiddleware.php(65): Psr\\\\\\\\Http\\\\\\\\Server\\\\\\\\RequestHandlerInterface@anonymous->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#14 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\MiddlewareDispatcher.php(283): Grocy\\\\\\\\Middleware\\\\\\\\Auth\\\\\\\\BaseAuthMiddleware->__invoke(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest), Object(Psr\\\\\\\\Http\\\\\\\\Server\\\\\\\\RequestHandlerInterface@anonymous))\\\\n#15 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\Middleware\\\\\\\\BodyParsingMiddleware.php(64): Psr\\\\\\\\Http\\\\\\\\Server\\\\\\\\RequestHandlerInterface@anonymous->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#16 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\MiddlewareDispatcher.php(129): Slim\\\\\\\\Middleware\\\\\\\\BodyParsingMiddleware->process(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest), Object(Psr\\\\\\\\Http\\\\\\\\Server\\\\\\\\RequestHandlerInterface@anonymous))\\\\n#17 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\Middleware\\\\\\\\RoutingMiddleware.php(45): Psr\\\\\\\\Http\\\\\\\\Server\\\\\\\\RequestHandlerInterface@anonymous->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#18 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\MiddlewareDispatcher.php(129): Slim\\\\\\\\Middleware\\\\\\\\RoutingMiddleware->process(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest), Object(Psr\\\\\\\\Http\\\\\\\\Server\\\\\\\\RequestHandlerInterface@anonymous))\\\\n#19 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\Middleware\\\\\\\\ErrorMiddleware.php(77): Psr\\\\\\\\Http\\\\\\\\Server\\\\\\\\RequestHandlerInterface@anonymous->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#20 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\MiddlewareDispatcher.php(129): Slim\\\\\\\\Middleware\\\\\\\\ErrorMiddleware->process(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest), Object(Psr\\\\\\\\Http\\\\\\\\Server\\\\\\\\RequestHandlerInterface@anonymous))\\\\n#21 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\MiddlewareDispatcher.php(73): Psr\\\\\\\\Http\\\\\\\\Server\\\\\\\\RequestHandlerInterface@anonymous->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#22 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\App.php(209): Slim\\\\\\\\MiddlewareDispatcher->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#23 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\packages\\\\\\\\slim\\\\\\\\slim\\\\\\\\Slim\\\\\\\\App.php(193): Slim\\\\\\\\App->handle(Object(Slim\\\\\\\\Http\\\\\\\\ServerRequest))\\\\n#24 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\app.php(127): Slim\\\\\\\\App->run()\\\\n#25 E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\public\\\\\\\\index.php(46): require_once('E:\\\\\\\\\\\\\\\\Fast_Univers...')\\\\n#26 {main}\\\",\\\"file\\\":\\\"E:\\\\\\\\Fast_University\\\\\\\\Semester 6\\\\\\\\SQE\\\\\\\\Final_Project\\\\\\\\grocy-sqe-project\\\\\\\\controllers\\\\\\\\Users\\\\\\\\User.php\\\",\\\"line\\\":59}}\"\u001b[39m\n\n  125 |     await testInfo.attach('403-response-body.json', { body: JSON.stringify(r.body, null, 2), contentType: 'application/json' });\n  126 |     expect(r.status).toBe(403);\n> 127 |     expect(raw).not.toContain('stack_trace');\n      |                     ^\n  128 |     expect(raw).not.toMatch(/StockApiController\\.php|[A-Za-z]:\\\\\\\\|\\/home\\/|\\/var\\//);\n  129 |   });\n  130 | });\n    at E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member3-24I-3061\\uc06.spec.ts:127:21"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T09:57:51.414Z",
+                      "annotations": [
+                        {
+                          "type": "fail",
+                          "description": "D-UC-06: error_details.stack_trace and absolute file paths are returned to the client",
+                          "location": {
+                            "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member3-24I-3061\\uc06.spec.ts",
+                            "line": 121,
+                            "column": 10
+                          }
+                        },
+                        {
+                          "type": "observed",
+                          "description": "status=403; keys=error_message,error_details; has stack_trace=true; body length=6066"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "403-response-body.json",
+                          "contentType": "application/json",
+                          "body": "ewogICJlcnJvcl9tZXNzYWdlIjogIlBlcm1pc3Npb24gbWlzc2luZzogU1RPQ0tfQ09OU1VNRSIsCiAgImVycm9yX2RldGFpbHMiOiB7CiAgICAic3RhY2tfdHJhY2UiOiAiIzAgRTpcXEZhc3RfVW5pdmVyc2l0eVxcU2VtZXN0ZXIgNlxcU1FFXFxGaW5hbF9Qcm9qZWN0XFxncm9jeS1zcWUtcHJvamVjdFxcY29udHJvbGxlcnNcXEFwaVxcU3RvY2tBcGlDb250cm9sbGVyLnBocCgyNTkpOiBHcm9jeVxcQ29udHJvbGxlcnNcXFVzZXJzXFxVc2VyOjpDaGVja1Blcm1pc3Npb24oT2JqZWN0KFNsaW1cXEh0dHBcXFNlcnZlclJlcXVlc3QpLCAnU1RPQ0tfQ09OU1VNRScpXG4jMSBFOlxcRmFzdF9Vbml2ZXJzaXR5XFxTZW1lc3RlciA2XFxTUUVcXEZpbmFsX1Byb2plY3RcXGdyb2N5LXNxZS1wcm9qZWN0XFxwYWNrYWdlc1xcc2xpbVxcc2xpbVxcU2xpbVxcSGFuZGxlcnNcXFN0cmF0ZWdpZXNcXFJlcXVlc3RSZXNwb25zZS5waHAoMzkpOiBHcm9jeVxcQ29udHJvbGxlcnNcXEFwaVxcU3RvY2tBcGlDb250cm9sbGVyLT5Db25zdW1lUHJvZHVjdChPYmplY3QoU2xpbVxcSHR0cFxcU2VydmVyUmVxdWVzdCksIE9iamVjdChTbGltXFxIdHRwXFxSZXNwb25zZSksIEFycmF5KVxuIzIgRTpcXEZhc3RfVW5pdmVyc2l0eVxcU2VtZXN0ZXIgNlxcU1FFXFxGaW5hbF9Qcm9qZWN0XFxncm9jeS1zcWUtcHJvamVjdFxccGFja2FnZXNcXHNsaW1cXHNsaW1cXFNsaW1cXFJvdXRpbmdcXFJvdXRlLnBocCgzNjIpOiBTbGltXFxIYW5kbGVyc1xcU3RyYXRlZ2llc1xcUmVxdWVzdFJlc3BvbnNlLT5fX2ludm9rZShBcnJheSwgT2JqZWN0KFNsaW1cXEh0dHBcXFNlcnZlclJlcXVlc3QpLCBPYmplY3QoU2xpbVxcSHR0cFxcUmVzcG9uc2UpLCBBcnJheSlcbiMzIEU6XFxGYXN0X1VuaXZlcnNpdHlcXFNlbWVzdGVyIDZcXFNRRVxcRmluYWxfUHJvamVjdFxcZ3JvY3ktc3FlLXByb2plY3RcXHBhY2thZ2VzXFxzbGltXFxzbGltXFxTbGltXFxNaWRkbGV3YXJlRGlzcGF0Y2hlci5waHAoNzMpOiBTbGltXFxSb3V0aW5nXFxSb3V0ZS0+aGFuZGxlKE9iamVjdChTbGltXFxIdHRwXFxTZXJ2ZXJSZXF1ZXN0KSlcbiM0IEU6XFxGYXN0X1VuaXZlcnNpdHlcXFNlbWVzdGVyIDZcXFNRRVxcRmluYWxfUHJvamVjdFxcZ3JvY3ktc3FlLXByb2plY3RcXG1pZGRsZXdhcmVcXENvcnNNaWRkbGV3YXJlLnBocCgyMik6IFNsaW1cXE1pZGRsZXdhcmVEaXNwYXRjaGVyLT5oYW5kbGUoT2JqZWN0KFNsaW1cXEh0dHBcXFNlcnZlclJlcXVlc3QpKVxuIzUgRTpcXEZhc3RfVW5pdmVyc2l0eVxcU2VtZXN0ZXIgNlxcU1FFXFxGaW5hbF9Qcm9qZWN0XFxncm9jeS1zcWUtcHJvamVjdFxccGFja2FnZXNcXHNsaW1cXHNsaW1cXFNsaW1cXE1pZGRsZXdhcmVEaXNwYXRjaGVyLnBocCgyODMpOiBHcm9jeVxcTWlkZGxld2FyZVxcQ29yc01pZGRsZXdhcmUtPl9faW52b2tlKE9iamVjdChTbGltXFxIdHRwXFxTZXJ2ZXJSZXF1ZXN0KSwgT2JqZWN0KFNsaW1cXE1pZGRsZXdhcmVEaXNwYXRjaGVyKSlcbiM2IEU6XFxGYXN0X1VuaXZlcnNpdHlcXFNlbWVzdGVyIDZcXFNRRVxcRmluYWxfUHJvamVjdFxcZ3JvY3ktc3FlLXByb2plY3RcXG1pZGRsZXdhcmVcXEpzb25NaWRkbGV3YXJlLnBocCgxMyk6IFBzclxcSHR0cFxcU2VydmVyXFxSZXF1ZXN0SGFuZGxlckludGVyZmFjZUBhbm9ueW1vdXMtPmhhbmRsZShPYmplY3QoU2xpbVxcSHR0cFxcU2VydmVyUmVxdWVzdCkpXG4jNyBFOlxcRmFzdF9Vbml2ZXJzaXR5XFxTZW1lc3RlciA2XFxTUUVcXEZpbmFsX1Byb2plY3RcXGdyb2N5LXNxZS1wcm9qZWN0XFxwYWNrYWdlc1xcc2xpbVxcc2xpbVxcU2xpbVxcTWlkZGxld2FyZURpc3BhdGNoZXIucGhwKDI4Myk6IEdyb2N5XFxNaWRkbGV3YXJlXFxKc29uTWlkZGxld2FyZS0+X19pbnZva2UoT2JqZWN0KFNsaW1cXEh0dHBcXFNlcnZlclJlcXVlc3QpLCBPYmplY3QoUHNyXFxIdHRwXFxTZXJ2ZXJcXFJlcXVlc3RIYW5kbGVySW50ZXJmYWNlQGFub255bW91cykpXG4jOCBFOlxcRmFzdF9Vbml2ZXJzaXR5XFxTZW1lc3RlciA2XFxTUUVcXEZpbmFsX1Byb2plY3RcXGdyb2N5LXNxZS1wcm9qZWN0XFxwYWNrYWdlc1xcc2xpbVxcc2xpbVxcU2xpbVxcTWlkZGxld2FyZURpc3BhdGNoZXIucGhwKDczKTogUHNyXFxIdHRwXFxTZXJ2ZXJcXFJlcXVlc3RIYW5kbGVySW50ZXJmYWNlQGFub255bW91cy0+aGFuZGxlKE9iamVjdChTbGltXFxIdHRwXFxTZXJ2ZXJSZXF1ZXN0KSlcbiM5IEU6XFxGYXN0X1VuaXZlcnNpdHlcXFNlbWVzdGVyIDZcXFNRRVxcRmluYWxfUHJvamVjdFxcZ3JvY3ktc3FlLXByb2plY3RcXHBhY2thZ2VzXFxzbGltXFxzbGltXFxTbGltXFxSb3V0aW5nXFxSb3V0ZS5waHAoMzIxKTogU2xpbVxcTWlkZGxld2FyZURpc3BhdGNoZXItPmhhbmRsZShPYmplY3QoU2xpbVxcSHR0cFxcU2VydmVyUmVxdWVzdCkpXG4jMTAgRTpcXEZhc3RfVW5pdmVyc2l0eVxcU2VtZXN0ZXIgNlxcU1FFXFxGaW5hbF9Qcm9qZWN0XFxncm9jeS1zcWUtcHJvamVjdFxccGFja2FnZXNcXHNsaW1cXHNsaW1cXFNsaW1cXFJvdXRpbmdcXFJvdXRlUnVubmVyLnBocCg3NCk6IFNsaW1cXFJvdXRpbmdcXFJvdXRlLT5ydW4oT2JqZWN0KFNsaW1cXEh0dHBcXFNlcnZlclJlcXVlc3QpKVxuIzExIEU6XFxGYXN0X1VuaXZlcnNpdHlcXFNlbWVzdGVyIDZcXFNRRVxcRmluYWxfUHJvamVjdFxcZ3JvY3ktc3FlLXByb2plY3RcXG1pZGRsZXdhcmVcXExvY2FsZU1pZGRsZXdhcmUucGhwKDE2KTogU2xpbVxcUm91dGluZ1xcUm91dGVSdW5uZXItPmhhbmRsZShPYmplY3QoU2xpbVxcSHR0cFxcU2VydmVyUmVxdWVzdCkpXG4jMTIgRTpcXEZhc3RfVW5pdmVyc2l0eVxcU2VtZXN0ZXIgNlxcU1FFXFxGaW5hbF9Qcm9qZWN0XFxncm9jeS1zcWUtcHJvamVjdFxccGFja2FnZXNcXHNsaW1cXHNsaW1cXFNsaW1cXE1pZGRsZXdhcmVEaXNwYXRjaGVyLnBocCgyODMpOiBHcm9jeVxcTWlkZGxld2FyZVxcTG9jYWxlTWlkZGxld2FyZS0+X19pbnZva2UoT2JqZWN0KFNsaW1cXEh0dHBcXFNlcnZlclJlcXVlc3QpLCBPYmplY3QoU2xpbVxcUm91dGluZ1xcUm91dGVSdW5uZXIpKVxuIzEzIEU6XFxGYXN0X1VuaXZlcnNpdHlcXFNlbWVzdGVyIDZcXFNRRVxcRmluYWxfUHJvamVjdFxcZ3JvY3ktc3FlLXByb2plY3RcXG1pZGRsZXdhcmVcXEF1dGhcXEJhc2VBdXRoTWlkZGxld2FyZS5waHAoNjUpOiBQc3JcXEh0dHBcXFNlcnZlclxcUmVxdWVzdEhhbmRsZXJJbnRlcmZhY2VAYW5vbnltb3VzLT5oYW5kbGUoT2JqZWN0KFNsaW1cXEh0dHBcXFNlcnZlclJlcXVlc3QpKVxuIzE0IEU6XFxGYXN0X1VuaXZlcnNpdHlcXFNlbWVzdGVyIDZcXFNRRVxcRmluYWxfUHJvamVjdFxcZ3JvY3ktc3FlLXByb2plY3RcXHBhY2thZ2VzXFxzbGltXFxzbGltXFxTbGltXFxNaWRkbGV3YXJlRGlzcGF0Y2hlci5waHAoMjgzKTogR3JvY3lcXE1pZGRsZXdhcmVcXEF1dGhcXEJhc2VBdXRoTWlkZGxld2FyZS0+X19pbnZva2UoT2JqZWN0KFNsaW1cXEh0dHBcXFNlcnZlclJlcXVlc3QpLCBPYmplY3QoUHNyXFxIdHRwXFxTZXJ2ZXJcXFJlcXVlc3RIYW5kbGVySW50ZXJmYWNlQGFub255bW91cykpXG4jMTUgRTpcXEZhc3RfVW5pdmVyc2l0eVxcU2VtZXN0ZXIgNlxcU1FFXFxGaW5hbF9Qcm9qZWN0XFxncm9jeS1zcWUtcHJvamVjdFxccGFja2FnZXNcXHNsaW1cXHNsaW1cXFNsaW1cXE1pZGRsZXdhcmVcXEJvZHlQYXJzaW5nTWlkZGxld2FyZS5waHAoNjQpOiBQc3JcXEh0dHBcXFNlcnZlclxcUmVxdWVzdEhhbmRsZXJJbnRlcmZhY2VAYW5vbnltb3VzLT5oYW5kbGUoT2JqZWN0KFNsaW1cXEh0dHBcXFNlcnZlclJlcXVlc3QpKVxuIzE2IEU6XFxGYXN0X1VuaXZlcnNpdHlcXFNlbWVzdGVyIDZcXFNRRVxcRmluYWxfUHJvamVjdFxcZ3JvY3ktc3FlLXByb2plY3RcXHBhY2thZ2VzXFxzbGltXFxzbGltXFxTbGltXFxNaWRkbGV3YXJlRGlzcGF0Y2hlci5waHAoMTI5KTogU2xpbVxcTWlkZGxld2FyZVxcQm9keVBhcnNpbmdNaWRkbGV3YXJlLT5wcm9jZXNzKE9iamVjdChTbGltXFxIdHRwXFxTZXJ2ZXJSZXF1ZXN0KSwgT2JqZWN0KFBzclxcSHR0cFxcU2VydmVyXFxSZXF1ZXN0SGFuZGxlckludGVyZmFjZUBhbm9ueW1vdXMpKVxuIzE3IEU6XFxGYXN0X1VuaXZlcnNpdHlcXFNlbWVzdGVyIDZcXFNRRVxcRmluYWxfUHJvamVjdFxcZ3JvY3ktc3FlLXByb2plY3RcXHBhY2thZ2VzXFxzbGltXFxzbGltXFxTbGltXFxNaWRkbGV3YXJlXFxSb3V0aW5nTWlkZGxld2FyZS5waHAoNDUpOiBQc3JcXEh0dHBcXFNlcnZlclxcUmVxdWVzdEhhbmRsZXJJbnRlcmZhY2VAYW5vbnltb3VzLT5oYW5kbGUoT2JqZWN0KFNsaW1cXEh0dHBcXFNlcnZlclJlcXVlc3QpKVxuIzE4IEU6XFxGYXN0X1VuaXZlcnNpdHlcXFNlbWVzdGVyIDZcXFNRRVxcRmluYWxfUHJvamVjdFxcZ3JvY3ktc3FlLXByb2plY3RcXHBhY2thZ2VzXFxzbGltXFxzbGltXFxTbGltXFxNaWRkbGV3YXJlRGlzcGF0Y2hlci5waHAoMTI5KTogU2xpbVxcTWlkZGxld2FyZVxcUm91dGluZ01pZGRsZXdhcmUtPnByb2Nlc3MoT2JqZWN0KFNsaW1cXEh0dHBcXFNlcnZlclJlcXVlc3QpLCBPYmplY3QoUHNyXFxIdHRwXFxTZXJ2ZXJcXFJlcXVlc3RIYW5kbGVySW50ZXJmYWNlQGFub255bW91cykpXG4jMTkgRTpcXEZhc3RfVW5pdmVyc2l0eVxcU2VtZXN0ZXIgNlxcU1FFXFxGaW5hbF9Qcm9qZWN0XFxncm9jeS1zcWUtcHJvamVjdFxccGFja2FnZXNcXHNsaW1cXHNsaW1cXFNsaW1cXE1pZGRsZXdhcmVcXEVycm9yTWlkZGxld2FyZS5waHAoNzcpOiBQc3JcXEh0dHBcXFNlcnZlclxcUmVxdWVzdEhhbmRsZXJJbnRlcmZhY2VAYW5vbnltb3VzLT5oYW5kbGUoT2JqZWN0KFNsaW1cXEh0dHBcXFNlcnZlclJlcXVlc3QpKVxuIzIwIEU6XFxGYXN0X1VuaXZlcnNpdHlcXFNlbWVzdGVyIDZcXFNRRVxcRmluYWxfUHJvamVjdFxcZ3JvY3ktc3FlLXByb2plY3RcXHBhY2thZ2VzXFxzbGltXFxzbGltXFxTbGltXFxNaWRkbGV3YXJlRGlzcGF0Y2hlci5waHAoMTI5KTogU2xpbVxcTWlkZGxld2FyZVxcRXJyb3JNaWRkbGV3YXJlLT5wcm9jZXNzKE9iamVjdChTbGltXFxIdHRwXFxTZXJ2ZXJSZXF1ZXN0KSwgT2JqZWN0KFBzclxcSHR0cFxcU2VydmVyXFxSZXF1ZXN0SGFuZGxlckludGVyZmFjZUBhbm9ueW1vdXMpKVxuIzIxIEU6XFxGYXN0X1VuaXZlcnNpdHlcXFNlbWVzdGVyIDZcXFNRRVxcRmluYWxfUHJvamVjdFxcZ3JvY3ktc3FlLXByb2plY3RcXHBhY2thZ2VzXFxzbGltXFxzbGltXFxTbGltXFxNaWRkbGV3YXJlRGlzcGF0Y2hlci5waHAoNzMpOiBQc3JcXEh0dHBcXFNlcnZlclxcUmVxdWVzdEhhbmRsZXJJbnRlcmZhY2VAYW5vbnltb3VzLT5oYW5kbGUoT2JqZWN0KFNsaW1cXEh0dHBcXFNlcnZlclJlcXVlc3QpKVxuIzIyIEU6XFxGYXN0X1VuaXZlcnNpdHlcXFNlbWVzdGVyIDZcXFNRRVxcRmluYWxfUHJvamVjdFxcZ3JvY3ktc3FlLXByb2plY3RcXHBhY2thZ2VzXFxzbGltXFxzbGltXFxTbGltXFxBcHAucGhwKDIwOSk6IFNsaW1cXE1pZGRsZXdhcmVEaXNwYXRjaGVyLT5oYW5kbGUoT2JqZWN0KFNsaW1cXEh0dHBcXFNlcnZlclJlcXVlc3QpKVxuIzIzIEU6XFxGYXN0X1VuaXZlcnNpdHlcXFNlbWVzdGVyIDZcXFNRRVxcRmluYWxfUHJvamVjdFxcZ3JvY3ktc3FlLXByb2plY3RcXHBhY2thZ2VzXFxzbGltXFxzbGltXFxTbGltXFxBcHAucGhwKDE5Myk6IFNsaW1cXEFwcC0+aGFuZGxlKE9iamVjdChTbGltXFxIdHRwXFxTZXJ2ZXJSZXF1ZXN0KSlcbiMyNCBFOlxcRmFzdF9Vbml2ZXJzaXR5XFxTZW1lc3RlciA2XFxTUUVcXEZpbmFsX1Byb2plY3RcXGdyb2N5LXNxZS1wcm9qZWN0XFxhcHAucGhwKDEyNyk6IFNsaW1cXEFwcC0+cnVuKClcbiMyNSBFOlxcRmFzdF9Vbml2ZXJzaXR5XFxTZW1lc3RlciA2XFxTUUVcXEZpbmFsX1Byb2plY3RcXGdyb2N5LXNxZS1wcm9qZWN0XFxwdWJsaWNcXGluZGV4LnBocCg0Nik6IHJlcXVpcmVfb25jZSgnRTpcXFxcRmFzdF9Vbml2ZXJzLi4uJylcbiMyNiB7bWFpbn0iLAogICAgImZpbGUiOiAiRTpcXEZhc3RfVW5pdmVyc2l0eVxcU2VtZXN0ZXIgNlxcU1FFXFxGaW5hbF9Qcm9qZWN0XFxncm9jeS1zcWUtcHJvamVjdFxcY29udHJvbGxlcnNcXFVzZXJzXFxVc2VyLnBocCIsCiAgICAibGluZSI6IDU5CiAgfQp9"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\docs\\sqe\\evidence\\e2e\\test-results\\member3-24I-3061-uc06-UC-0-0321a-lose-server-internals-A-03--chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\tests\\team\\e2e\\member3-24I-3061\\uc06.spec.ts",
+                        "column": 21,
+                        "line": 127
+                      }
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "221fd867578290c4d790-0b60da51ef3650dbc7a2",
+              "file": "member3-24I-3061/uc06.spec.ts",
+              "line": 120,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-29T09:55:29.326Z",
+    "duration": 150952.89700000003,
+    "expected": 41,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
