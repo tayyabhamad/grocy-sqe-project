@@ -34,6 +34,7 @@ So a defect that gets fixed without its marker being removed also turns the buil
 * All required status checks must pass.
 * Applies to administrators too.
 * Force-pushes and deletion are not allowed.
+* Required checks: `unit-tests (PHPUnit, statement + branch coverage)`, `mutation (Infection, MSI gate)`, `sonarqube (static analysis + quality gate)` and `e2e-use-cases (Playwright)`. `api-tests (pytest)` and `area3-quality` are added once Members 2 and 3 have merged their workflows; a required check that has never reported would block every pull request.
 
 ## Thresholds and their justification (single source: `tests/team/ci/thresholds.json`)
 
@@ -58,6 +59,6 @@ Why not stricter or looser:
 
 | What | Where |
 |---|---|
-| First green run of the full gate on `main` | «TBD: run link» |
-| Blocked pull request (untested business rule, coverage gate fails, merge blocked) | «TBD: PR link» |
-| Documented fix through a pull request: red after the test commit, green after the fix commit | «TBD: PR link and both run links» |
+| First green run of the full gate on `main` (unit-tests, mutation, sonarqube, deploy) | [run 46254966341](https://github.com/tayyabhamad/grocy-sqe-project/actions/runs/46254966341) at commit 5af2a62; after the fix merge: [run 46255745215](https://github.com/tayyabhamad/grocy-sqe-project/actions/runs/46255745215) at 4640da8 |
+| Blocked pull request: untested 1000-unit consume limit. `unit-tests` failed because the rule regressed 4 BR-03 tare-weight tests, and `mutation` refused to run on a red suite. Merge is blocked by branch protection, which also applies to admins | [PR #1](https://github.com/tayyabhamad/grocy-sqe-project/pull/1), [run 46255317192](https://github.com/tayyabhamad/grocy-sqe-project/actions/runs/46255317192), left open |
+| Documented fix (DEF-01 / D-A1-01, issue #3). Commit 58fa7e7 (regression test UT-BR04-25) was **red**; commit 186e453 (fix plus MC/DC tests) was **green**; merged as 4640da8 | [PR #2](https://github.com/tayyabhamad/grocy-sqe-project/pull/2): red [run 46255357440](https://github.com/tayyabhamad/grocy-sqe-project/actions/runs/46255357440), green [run 46255454680](https://github.com/tayyabhamad/grocy-sqe-project/actions/runs/46255454680) and E2E [run 46255454682](https://github.com/tayyabhamad/grocy-sqe-project/actions/runs/46255454682) |

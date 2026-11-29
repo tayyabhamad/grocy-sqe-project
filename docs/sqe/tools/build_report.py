@@ -12,6 +12,7 @@ Requires: pip install markdown pymdown-extensions
 import argparse
 import html
 import os
+import pathlib
 import re
 import shutil
 
@@ -40,7 +41,7 @@ blockquote { border-left: 3px solid #b9c3d3; margin: 6px 0; padding: 2px 10px; c
 .chapter:first-of-type { page-break-before: avoid; }
 .src { color: #777; font-size: 7.5pt; margin-bottom: 6px; }
 .mermaid { text-align: center; margin: 8px 0; }
-img { max-width: 100%; }
+img { max-width: 100%; max-height: 235mm; display: block; margin: 6px auto; border: 1px solid #ccd5e0; }
 """
 
 
@@ -57,6 +58,14 @@ def rewrite_links(md_text, md_path):
             return m.group(0)
         return f"[{label}]({REPO_URL}{rel})"
 
+    def img(m):
+        alt, target = m.group(1), m.group(2)
+        if re.match(r"^(https?:|data:)", target):
+            return m.group(0)
+        abs_t = os.path.normpath(os.path.join(base, target))
+        return f"![{alt}]({pathlib.Path(abs_t).as_uri()})" if os.path.exists(abs_t) else f"*[missing image: {target}]*"
+
+    md_text = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)", img, md_text)
     return re.sub(r"(?<!!)\[([^\]]*)\]\(([^)\s]+)\)", fix, md_text)
 
 
