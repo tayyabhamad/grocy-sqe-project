@@ -1,0 +1,197 @@
+
+    ____      ____          __  _
+   /  _/___  / __/__  _____/ /_(_)___  ____
+   / // __ \/ /_/ _ \/ ___/ __/ / __ \/ __ \
+ _/ // / / / __/  __/ /__/ /_/ / /_/ / / / /
+/___/_/ /_/_/  \___/\___/\__/_/\____/_/ /_/
+
+[34m#StandWith[39m[33mUkraine[39m
+
+[32mInfection - PHP Mutation Testing Framework[39m version [33m0.35.13[39m
+
+[32m[notice] Running Infection with 8 threads.[39m
+
+Running initial tests with PHPUnit version 13.4.8
+
+[32m.[39m: killed by tests, [32mA[39m: killed by SA, [31;1mM[39;22m: escaped, [34;1mU[39;22m: uncovered
+[32mE[39m: fatal error, [31;1mX[39;22m: syntax error, [33mT[39m: timed out, [35mS[39m: skipped, [37mI[39m: ignored
+
+
+Generate mutants...
+
+Processing source code files...
+[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[31;1mM[39;22m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[31;1mM[39;22m[32m.[39m[32m.[39m   (   50)
+[31;1mM[39;22m[31;1mM[39;22m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m   (  100)
+[31;1mM[39;22m[32m.[39m[32m.[39m[32m.[39m[31;1mM[39;22m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[31;1mM[39;22m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m   (  150)
+[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[31;1mM[39;22m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m   (  200)
+[31;1mM[39;22m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[31;1mM[39;22m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m   (  250)
+[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m   (  300)
+[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[33mT[39m   (  350)
+[33mT[39m[32m.[39m[32m.[39m
+Escaped mutants:
+================
+
+
+1) E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\services\StockService.php:112    [M] IncrementInteger [ID] a39e515285feebc337edd5ee23ae5128
+[37m
+@@ @@
+ 		}
+ 	}
+ 
+[39m[31;1m-	public function AddProduct(int $productId, float $amount, $bestBeforeDate, $transactionType, $purchasedDate, $price, $locationId = null, $shoppingLocationId = null, &$transactionId = null, $stockLabelType = [39;22m[31;1;7m0[39;22;27m[31;1m, $addExactAmount = false, $note = null)[39;22m[37m
+[39m[32;1m+	public function AddProduct(int $productId, float $amount, $bestBeforeDate, $transactionType, $purchasedDate, $price, $locationId = null, $shoppingLocationId = null, &$transactionId = null, $stockLabelType = [39;22m[32;1;7m1[39;22;27m[32;1m, $addExactAmount = false, $note = null)[39;22m[37m
+ 	{
+ 		if (!$this->ProductExists($productId))
+ 		{
+[39m
+
+2) E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\services\StockService.php:112    [M] DecrementInteger [ID] 0c9f1c0cc3a904914623a960b0c84008
+[37m
+@@ @@
+ 		}
+ 	}
+ 
+[39m[31;1m-	public function AddProduct(int $productId, float $amount, $bestBeforeDate, $transactionType, $purchasedDate, $price, $locationId = null, $shoppingLocationId = null, &$transactionId = null, $stockLabelType = [39;22m[31;1;7m0[39;22;27m[31;1m, $addExactAmount = false, $note = null)[39;22m[37m
+[39m[32;1m+	public function AddProduct(int $productId, float $amount, $bestBeforeDate, $transactionType, $purchasedDate, $price, $locationId = null, $shoppingLocationId = null, &$transactionId = null, $stockLabelType = [39;22m[32;1;7m-1[39;22;27m[32;1m, $addExactAmount = false, $note = null)[39;22m[37m
+ 	{
+ 		if (!$this->ProductExists($productId))
+ 		{
+[39m
+
+3) E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\services\StockService.php:165    [M] ConcatOperandRemoval [ID] 4afdafe6af7781ece2abd0aad7560bc2
+[37m
+@@ @@
+ 				}
+ 				else
+ 				{
+[39m[31;1m-					$bestBeforeDate = date('Y-m-d', strtotime([39;22m[31;1;7m'+' . [39;22;27m[31;1m$productDetails->product->default_best_before_days_after_freezing . ' days'));[39;22m[37m
+[39m[32;1m+					$bestBeforeDate = date('Y-m-d', strtotime($productDetails->product->default_best_before_days_after_freezing . ' days'));[39;22m[37m
+ 				}
+ 			}
+ 			elseif ($productDetails->product->default_best_before_days == -1)
+[39m
+
+4) E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\services\StockService.php:172    [M] GreaterThan [ID] b7a2c319b0e3186ed008728125f1da28
+[37m
+@@ @@
+ 			{
+ 				$bestBeforeDate = date('2999-12-31');
+ 			}
+[39m[31;1m-			elseif ($productDetails->product->default_best_before_days > 0)[39;22m[37m
+[39m[32;1m+			elseif ($productDetails->product->default_best_before_days >[39;22m[32;1;7m=[39;22;27m[32;1m 0)[39;22m[37m
+ 			{
+ 				$bestBeforeDate = date('Y-m-d', strtotime(date('Y-m-d') . ' + ' . $productDetails->product->default_best_before_days . ' days'));
+ 			}
+[39m
+
+5) E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\services\StockService.php:174    [M] ConcatOperandRemoval [ID] 4dd92186e9ce320732942670d0b603a4
+[37m
+@@ @@
+ 			}
+ 			elseif ($productDetails->product->default_best_before_days > 0)
+ 			{
+[39m[31;1m-				$bestBeforeDate = date('Y-m-d', strtotime([39;22m[31;1;7mdate('Y-m-d') . [39;22;27m[31;1m' + ' . $productDetails->product->default_best_before_days . ' days'));[39;22m[37m
+[39m[32;1m+				$bestBeforeDate = date('Y-m-d', strtotime(' + ' . $productDetails->product->default_best_before_days . ' days'));[39;22m[37m
+ 			}
+ 			else
+ 			{
+[39m
+
+6) E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\services\StockService.php:174    [M] ConcatOperandRemoval [ID] c41e1e00280d78cdc64ae0eb63b6ab36
+[37m
+@@ @@
+ 			}
+ 			elseif ($productDetails->product->default_best_before_days > 0)
+ 			{
+[39m[31;1m-				$bestBeforeDate = date('Y-m-d', strtotime(date('Y-m-d') . [39;22m[31;1;7m' + ' . [39;22;27m[31;1m$productDetails->product->default_best_before_days . ' days'));[39;22m[37m
+[39m[32;1m+				$bestBeforeDate = date('Y-m-d', strtotime(date('Y-m-d') . $productDetails->product->default_best_before_days . ' days'));[39;22m[37m
+ 			}
+ 			else
+ 			{
+[39m
+
+7) E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\services\StockService.php:432    [M] Break_ [ID] 09a6c773915b3e54adf3f15a56d09cca
+[37m
+@@ @@
+ 			{
+ 				if ($amount == 0)
+ 				{
+[39m[31;1m-					[39;22m[31;1;7mbreak[39;22;27m[31;1m;[39;22m[37m
+[39m[32;1m+					[39;22m[32;1;7mcontinue[39;22;27m[32;1m;[39;22m[37m
+ 				}
+ 
+ 				if ($allowSubproductSubstitution && $stockEntry->product_id != $productId)
+[39m
+
+8) E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\services\StockService.php:435    [M] LogicalAnd [ID] 14317886d44894d9c54c061faf1cf317
+[37m
+@@ @@
+ 					break;
+ 				}
+ 
+[39m[31;1m-				if ($allowSubproductSubstitution [39;22m[31;1;7m&&[39;22;27m[31;1m $stockEntry->product_id != $productId)[39;22m[37m
+[39m[32;1m+				if ($allowSubproductSubstitution [39;22m[32;1;7m||[39;22;27m[32;1m $stockEntry->product_id != $productId)[39;22m[37m
+ 				{
+ 					// A sub product will be used -> use QU conversions
+ 					$subProduct = $this->DB->products($stockEntry->product_id);
+[39m
+
+9) E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\services\StockService.php:1496    [M] UndoneGuardRemoval [ID] 56a41f9f164ef76a5f330d220e2fb1ff
+[37m
+@@ @@
+ 		// Undo all correlated bookings first, in order from newest first to the oldest
+ 		if (!$skipCorrelatedBookings && !empty($logRow->correlation_id))
+ 		{
+[39m[31;1m-			$correlatedBookings = $this->DB->stock_log()->where('[39;22m[31;1;7mundone = 0 AND [39;22;27m[31;1mcorrelation_id = :1', $logRow->correlation_id)->orderBy('id', 'DESC')->fetchAll();[39;22m[37m
+[39m[32;1m+			$correlatedBookings = $this->DB->stock_log()->where('correlation_id = :1', $logRow->correlation_id)->orderBy('id', 'DESC')->fetchAll();[39;22m[37m
+ 			foreach ($correlatedBookings as $correlatedBooking)
+ 			{
+ 				$this->UndoBooking($correlatedBooking->id, true);
+[39m
+
+10) E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\services\StockService.php:1505    [M] GreaterThan [ID] d2dec2fc49fd8efd70f130c9ce5d9b48
+[37m
+@@ @@
+ 			return;
+ 		}
+ 
+[39m[31;1m-		if ($logRow->transaction_type === self::TRANSACTION_TYPE_PURCHASE || ($logRow->transaction_type === self::TRANSACTION_TYPE_INVENTORY_CORRECTION && $logRow->amount > 0))[39;22m[37m
+[39m[32;1m+		if ($logRow->transaction_type === self::TRANSACTION_TYPE_PURCHASE || ($logRow->transaction_type === self::TRANSACTION_TYPE_INVENTORY_CORRECTION && $logRow->amount >[39;22m[32;1;7m=[39;22;27m[32;1m 0))[39;22m[37m
+ 		{
+ 			// The booking created this stock entry: every later, still active booking on the entry (consume, open,
+ 			// transfer, ...) used it, so the undo must be refused - except bookings of the same correlation group,
+[39m
+
+
+[1m353[22m mutations were generated:
+[1m     341[22m mutants were killed by Test Framework
+[1m      10[22m covered mutants were not detected
+[1m       2[22m time outs were encountered
+
+Metrics:
+         Mutation Code Coverage: [32;1m100%[39;22m
+         Covered Code MSI: [32;1m97%[39;22m
+
+Please note that some mutants will inevitably be harmless (i.e. false positives).
+
+When dealing with escaped mutations, consider applicable techniques:
+
+Assertion Amplification, Boundary Value Analysis, Equivalence Partitioning, State Verification, Strict Assertions,
+RIPR (Reachability, Infection, Propagation, Revealability), Property-Based Testing, Parameterized Tests, Decision Table
+Testing, MC/DC, Behavioral Contracts, Independent Test Oracles, Invariants, Behavior Verification, Test Seams,
+Test Stubs, Test Spies, Effect Analysis, Metamorphic Testing, State Transition Testing, Exception Verification,
+Delta Assertions, Guard Assertions, Dependency Injection, Fake Objects, Mock Objects, Fault Injection, Extract and
+Override Call, Pinch Points, Combinatorial Testing, Differential Testing, Test Isolation, Humble Object,
+Pure Functions, Functional Core/Imperative Shell.
+
+Prefer minimal, behavior-preserving changes, meaningful behavioral assertions, and strengthening existing tests.
+
+Generated Reports:
+         - E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\tests\team\mutation/../../../build/mutation/infection.log
+         - E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\tests\team\mutation/../../../build/mutation/infection.html
+         - E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\tests\team\mutation/../../../build/mutation/summary.log
+         - E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\tests\team\mutation/../../../build/mutation/infection.json
+         - E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\tests\team\mutation/../../../build/mutation/per-mutator.md
+
+Time: 5m 6s. Memory: 0.18GB. Threads: 8
+exit 0

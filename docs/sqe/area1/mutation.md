@@ -128,6 +128,15 @@ Observations from the analysis:
 `DependentBookingFilterRemoval` (v2) turns the dependent-bookings predicate into "any later active booking on the
 same stock entry" — the fix proposed for D-A1-01. In the final run it is **killed by UT-BR04-19** (`UndoOtherBookingTypesTest::undoTransferAfterTargetConsumed`): purchase → transfer the whole entry → consume it at the target → undo the transfer. Grocy 4.7.1 answers "Booking does not exist or was already undone" (the target row is gone); with the fixed predicate the later consume counts as dependent and the answer becomes "Booking has subsequent dependent bookings, undo not possible" — still a rejection, only the message differs. No regular test pins the defective *"undo allowed"* behaviour itself, so a fix of D-A1-01 needs exactly one expected message updated (UT-BR04-19), after which UT-KD-01 passes.
 
+## 5b. Mutation run after the D-A1-01 fix
+
+| Run | Mutants | Killed | Timed out | Escaped | MSI |
+|---|---|---|---|---|---|
+| Final, before the fix (CI, Linux) | 340 | 331 | 0 | 9 | 97.35 % |
+| After the fix (local, Windows, [`after-fix/`](../evidence/area1/mutation/after-fix/summary.log)) | 353 | 341 | 2 | 10 | 97.17 % (covered MSI 97 %) |
+
+The fix adds 13 mutants. 12 are killed by UT-BR04-25/26/27 and the existing UndoBooking tests. The one new escapee is `GreaterThan` at L1505 (`$logRow->amount > 0` → `>= 0`). It is **equivalent**: `InventoryProduct` writes no inventory-correction booking when the new amount equals the current stock, so a booking with amount 0 cannot exist. The 2 timed-out mutants are counted as detected, as Infection does.
+
 ## 6. How to rerun
 
 ```bash

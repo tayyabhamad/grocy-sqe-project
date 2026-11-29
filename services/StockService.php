@@ -1502,7 +1502,18 @@ class StockService extends BaseService
 			return;
 		}
 
-		$hasSubsequentBookings = $this->DB->stock_log()->where('stock_id = :1 AND id != :2 AND (correlation_id IS NOT NULL OR correlation_id != :3) AND id > :2 AND undone = 0', $logRow->stock_id, $logRow->id, $logRow->correlation_id)->count() > 0;
+		if ($logRow->transaction_type === self::TRANSACTION_TYPE_PURCHASE || ($logRow->transaction_type === self::TRANSACTION_TYPE_INVENTORY_CORRECTION && $logRow->amount > 0))
+		{
+			// The booking created this stock entry: every later, still active booking on the entry (consume, open,
+			// transfer, ...) used it, so the undo must be refused - except bookings of the same correlation group,
+			// which are undone together above. The general condition below ignores later bookings without a
+			// correlation_id (e.g. a plain consume), which let a partly consumed purchase be undone (SQE DEF, A-02).
+			$hasSubsequentBookings = $this->DB->stock_log()->where('stock_id = :1 AND id > :2 AND undone = 0 AND (:3 IS NULL OR correlation_id IS NULL OR correlation_id != :3)', $logRow->stock_id, $logRow->id, $logRow->correlation_id)->count() > 0;
+		}
+		else
+		{
+			$hasSubsequentBookings = $this->DB->stock_log()->where('stock_id = :1 AND id != :2 AND (correlation_id IS NOT NULL OR correlation_id != :3) AND id > :2 AND undone = 0', $logRow->stock_id, $logRow->id, $logRow->correlation_id)->count() > 0;
+		}
 		if ($hasSubsequentBookings)
 		{
 			throw new \Exception('Booking has subsequent dependent bookings, undo not possible');

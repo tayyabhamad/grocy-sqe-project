@@ -1,0 +1,167 @@
+Note: Pass `--log-verbosity=all` to log information about killed and errored mutants.
+Note: Pass `--debug` to log test-framework output.
+
+Escaped mutants:
+================
+
+1) E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\services\StockService.php:112    [M] IncrementInteger [ID] a39e515285feebc337edd5ee23ae5128
+
+@@ @@
+ 		}
+ 	}
+
+-	public function AddProduct(int $productId, float $amount, $bestBeforeDate, $transactionType, $purchasedDate, $price, $locationId = null, $shoppingLocationId = null, &$transactionId = null, $stockLabelType = 0, $addExactAmount = false, $note = null)
++	public function AddProduct(int $productId, float $amount, $bestBeforeDate, $transactionType, $purchasedDate, $price, $locationId = null, $shoppingLocationId = null, &$transactionId = null, $stockLabelType = 1, $addExactAmount = false, $note = null)
+ 	{
+ 		if (!$this->ProductExists($productId))
+ 		{
+
+
+2) E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\services\StockService.php:112    [M] DecrementInteger [ID] 0c9f1c0cc3a904914623a960b0c84008
+
+@@ @@
+ 		}
+ 	}
+
+-	public function AddProduct(int $productId, float $amount, $bestBeforeDate, $transactionType, $purchasedDate, $price, $locationId = null, $shoppingLocationId = null, &$transactionId = null, $stockLabelType = 0, $addExactAmount = false, $note = null)
++	public function AddProduct(int $productId, float $amount, $bestBeforeDate, $transactionType, $purchasedDate, $price, $locationId = null, $shoppingLocationId = null, &$transactionId = null, $stockLabelType = -1, $addExactAmount = false, $note = null)
+ 	{
+ 		if (!$this->ProductExists($productId))
+ 		{
+
+
+3) E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\services\StockService.php:165    [M] ConcatOperandRemoval [ID] 4afdafe6af7781ece2abd0aad7560bc2
+
+@@ @@
+ 				}
+ 				else
+ 				{
+-					$bestBeforeDate = date('Y-m-d', strtotime('+' . $productDetails->product->default_best_before_days_after_freezing . ' days'));
++					$bestBeforeDate = date('Y-m-d', strtotime($productDetails->product->default_best_before_days_after_freezing . ' days'));
+ 				}
+ 			}
+ 			elseif ($productDetails->product->default_best_before_days == -1)
+
+
+4) E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\services\StockService.php:172    [M] GreaterThan [ID] b7a2c319b0e3186ed008728125f1da28
+
+@@ @@
+ 			{
+ 				$bestBeforeDate = date('2999-12-31');
+ 			}
+-			elseif ($productDetails->product->default_best_before_days > 0)
++			elseif ($productDetails->product->default_best_before_days >= 0)
+ 			{
+ 				$bestBeforeDate = date('Y-m-d', strtotime(date('Y-m-d') . ' + ' . $productDetails->product->default_best_before_days . ' days'));
+ 			}
+
+
+5) E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\services\StockService.php:174    [M] ConcatOperandRemoval [ID] 4dd92186e9ce320732942670d0b603a4
+
+@@ @@
+ 			}
+ 			elseif ($productDetails->product->default_best_before_days > 0)
+ 			{
+-				$bestBeforeDate = date('Y-m-d', strtotime(date('Y-m-d') . ' + ' . $productDetails->product->default_best_before_days . ' days'));
++				$bestBeforeDate = date('Y-m-d', strtotime(' + ' . $productDetails->product->default_best_before_days . ' days'));
+ 			}
+ 			else
+ 			{
+
+
+6) E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\services\StockService.php:174    [M] ConcatOperandRemoval [ID] c41e1e00280d78cdc64ae0eb63b6ab36
+
+@@ @@
+ 			}
+ 			elseif ($productDetails->product->default_best_before_days > 0)
+ 			{
+-				$bestBeforeDate = date('Y-m-d', strtotime(date('Y-m-d') . ' + ' . $productDetails->product->default_best_before_days . ' days'));
++				$bestBeforeDate = date('Y-m-d', strtotime(date('Y-m-d') . $productDetails->product->default_best_before_days . ' days'));
+ 			}
+ 			else
+ 			{
+
+
+7) E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\services\StockService.php:432    [M] Break_ [ID] 09a6c773915b3e54adf3f15a56d09cca
+
+@@ @@
+ 			{
+ 				if ($amount == 0)
+ 				{
+-					break;
++					continue;
+ 				}
+
+ 				if ($allowSubproductSubstitution && $stockEntry->product_id != $productId)
+
+
+8) E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\services\StockService.php:435    [M] LogicalAnd [ID] 14317886d44894d9c54c061faf1cf317
+
+@@ @@
+ 					break;
+ 				}
+
+-				if ($allowSubproductSubstitution && $stockEntry->product_id != $productId)
++				if ($allowSubproductSubstitution || $stockEntry->product_id != $productId)
+ 				{
+ 					// A sub product will be used -> use QU conversions
+ 					$subProduct = $this->DB->products($stockEntry->product_id);
+
+
+9) E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\services\StockService.php:1496    [M] UndoneGuardRemoval [ID] 56a41f9f164ef76a5f330d220e2fb1ff
+
+@@ @@
+ 		// Undo all correlated bookings first, in order from newest first to the oldest
+ 		if (!$skipCorrelatedBookings && !empty($logRow->correlation_id))
+ 		{
+-			$correlatedBookings = $this->DB->stock_log()->where('undone = 0 AND correlation_id = :1', $logRow->correlation_id)->orderBy('id', 'DESC')->fetchAll();
++			$correlatedBookings = $this->DB->stock_log()->where('correlation_id = :1', $logRow->correlation_id)->orderBy('id', 'DESC')->fetchAll();
+ 			foreach ($correlatedBookings as $correlatedBooking)
+ 			{
+ 				$this->UndoBooking($correlatedBooking->id, true);
+
+
+10) E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\services\StockService.php:1505    [M] GreaterThan [ID] d2dec2fc49fd8efd70f130c9ce5d9b48
+
+@@ @@
+ 			return;
+ 		}
+
+-		if ($logRow->transaction_type === self::TRANSACTION_TYPE_PURCHASE || ($logRow->transaction_type === self::TRANSACTION_TYPE_INVENTORY_CORRECTION && $logRow->amount > 0))
++		if ($logRow->transaction_type === self::TRANSACTION_TYPE_PURCHASE || ($logRow->transaction_type === self::TRANSACTION_TYPE_INVENTORY_CORRECTION && $logRow->amount >= 0))
+ 		{
+ 			// The booking created this stock entry: every later, still active booking on the entry (consume, open,
+ 			// transfer, ...) used it, so the undo must be refused - except bookings of the same correlation group,
+
+
+Timed Out mutants:
+==================
+
+1) E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\services\StockService.php:1494    [M] LogicalAnd [ID] 65a804fce12773cc89317d471529ccf1
+
+@@ @@
+ 		}
+
+ 		// Undo all correlated bookings first, in order from newest first to the oldest
+-		if (!$skipCorrelatedBookings && !empty($logRow->correlation_id))
++		if (!$skipCorrelatedBookings || !empty($logRow->correlation_id))
+ 		{
+ 			$correlatedBookings = $this->DB->stock_log()->where('undone = 0 AND correlation_id = :1', $logRow->correlation_id)->orderBy('id', 'DESC')->fetchAll();
+ 			foreach ($correlatedBookings as $correlatedBooking)
+
+
+2) E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\services\StockService.php:1499    [M] TrueValue [ID] 37459ce5fd04a9f2f1c450aea48ec885
+
+@@ @@
+ 			$correlatedBookings = $this->DB->stock_log()->where('undone = 0 AND correlation_id = :1', $logRow->correlation_id)->orderBy('id', 'DESC')->fetchAll();
+ 			foreach ($correlatedBookings as $correlatedBooking)
+ 			{
+-				$this->UndoBooking($correlatedBooking->id, true);
++				$this->UndoBooking($correlatedBooking->id, false);
+ 			}
+
+ 			return;
+
+
+Skipped mutants:
+================

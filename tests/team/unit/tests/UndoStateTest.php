@@ -284,4 +284,46 @@ final class UndoStateTest extends StockTestCase
 
 		$this->assertRejectedWithoutChange($p, self::HAS_DEPENDENTS, fn () => $this->stock()->UndoTransaction($tid));
 	}
+
+	#[Test]
+	#[TestDox('UT-BR04-25 (DEF fix, D-A1-01, A-02): undo of a purchase whose stock entry was partly consumed is rejected (ACTIVE with dependent consume --undo--> rejected)')]
+	public function undoPurchaseAfterPartialConsumeIsRejected(): void
+	{
+		$p = $this->fx->product();
+		$this->purchase($p, 10);
+		$purchase = $this->lastBookingId($p);
+		$this->consume($p, 4); // consume booking on the same stock_id, correlation_id = NULL
+
+		$this->assertRejectedWithoutChange($p, self::HAS_DEPENDENTS, fn () => $this->stock()->UndoBooking($purchase));
+		$this->assertSame($this->journalBalance($p), $this->stockAmount($p), 'stock and journal must agree');
+		$this->assertEquals(0, $this->fx->scalar('SELECT undone FROM stock_log WHERE id = ?', [$purchase]), 'purchase must stay active');
+	}
+
+	#[Test]
+	#[TestDox('UT-BR04-26 (DEF fix, MC/DC: inventory-correction with amount > 0): undo of a positive inventory correction whose entry was partly consumed is rejected')]
+	public function undoPositiveInventoryCorrectionAfterConsumeIsRejected(): void
+	{
+		$p = $this->fx->product();
+		$this->stock()->AddProduct($p, 5, '2030-01-01', StockService::TRANSACTION_TYPE_INVENTORY_CORRECTION, date('Y-m-d'), null);
+		$booking = $this->lastBookingId($p);
+		$this->consume($p, 2);
+
+		$this->assertRejectedWithoutChange($p, self::HAS_DEPENDENTS, fn () => $this->stock()->UndoBooking($booking));
+	}
+
+	#[Test]
+	#[TestDox('UT-BR04-27 (DEF fix, MC/DC: inventory-correction with amount < 0): a negative inventory correction does not create the entry, so a later consume does not block its undo')]
+	public function undoNegativeInventoryCorrectionWithLaterConsumeIsAllowed(): void
+	{
+		$p = $this->fx->product();
+		$this->purchase($p, 5);
+		$this->stock()->ConsumeProduct($p, 2, false, StockService::TRANSACTION_TYPE_INVENTORY_CORRECTION);
+		$booking = $this->lastBookingId($p);
+		$this->consume($p, 1);
+
+		$this->stock()->UndoBooking($booking);
+
+		$this->assertUndone($booking);
+		$this->assertSame(4.0, $this->stockAmount($p));
+	}
 }

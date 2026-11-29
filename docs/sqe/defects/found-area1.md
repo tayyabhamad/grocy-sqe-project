@@ -26,6 +26,8 @@ Severity: S1 critical … S4 cosmetic. Priority: P1 fix now … P3 later.
 
 ## D-A1-01 — Undo of a partly consumed purchase is allowed and leaves stock and journal inconsistent
 
+**Status: fixed** by the pull request "Fix: undo of a partly consumed purchase" (`StockService::UndoBooking`). Regression tests: UT-BR04-25/26/27 (unit), UC-02-EXC3 (E2E). The pipeline failed before the fix and passed after it.
+
 | Field | Value |
 |---|---|
 | Severity / Priority | **S2** (corrupts the shared record of W1/W2; no crash) / **P1** |

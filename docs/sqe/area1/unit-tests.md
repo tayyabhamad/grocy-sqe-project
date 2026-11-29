@@ -125,6 +125,9 @@ analysis, **DT** decision table rule, **ST** state transition, **WB** white-box 
 | UT-BR04-16 | UndoTransaction of a transfer (skip-correlated path) | FR-09 | WB / MC/DC M4 |
 | UT-BR04-17 … 23 | undo transfer (whole / partial / target consumed), open, stock edit (unopened / opened / entry deleted) | BR-04, FR-09 | WB (all UndoBooking branches) |
 | UT-BR04-24 | UndoTransaction whose booking has a later dependent booking → rejected | BR-04 | ST / basis path P21 |
+| UT-BR04-25 | Undo of a purchase whose entry was partly consumed → rejected, stock = journal (regression test of the D-A1-01 fix; replaces UT-KD-01) | BR-04, FR-09 | ST T11 |
+| UT-BR04-26 | Undo of a positive inventory correction whose entry was partly consumed → rejected | BR-04 | MC/DC of the fix condition (C2 = inventory-correction, C3 = amount > 0 true) |
+| UT-BR04-27 | Undo of a negative inventory correction with a later consume → allowed (does not create the entry) | BR-04 | MC/DC of the fix condition (C3 false) |
 
 ### Mutation-driven additions — `MutationKillerTest`
 
@@ -150,7 +153,7 @@ baseline suite (103 tests) can be re-run for the before/after comparison.
 
 | ID | Defect | FR / BR |
 |---|---|---|
-| UT-KD-01 | D-A1-01 undo of a partly consumed purchase must be refused (A-02) | BR-04, FR-09 |
+| ~~UT-KD-01~~ | D-A1-01 — **fixed** (pull request "Fix: undo of a partly consumed purchase"); now the default-suite test UT-BR04-25 | BR-04, FR-09 |
 | UT-KD-02 | D-A1-02 consume > specific entry must be rejected | FR-06, FR-08, BR-01 |
 | UT-KD-03 | D-A1-03 unknown location with due date must be rejected | FR-03 |
 | UT-KD-04 | D-A1-04 tare consume above tare + stock must be rejected | BR-03, FR-04 |
@@ -245,7 +248,19 @@ stateDiagram-v2
 | T8 | ACTIVE (self-production) | undo | type not undoable | ACTIVE (error) | **no** | UT-BR04-08 |
 | T9 | — (no booking) | undo | — | error | **no** | UT-BR04-05, UT-BR04-15 |
 | T10 | UNDONE (transaction) | undo transaction | — | error | **no** | UT-BR04-14 |
-| T11 | ACTIVE (purchase) | partial consume of the entry | — | should be BLOCKED (A-02) — is ACTIVE | **defect** | UT-KD-01 (D-A1-01) |
+| T11 | ACTIVE (purchase) | partial consume of the entry | — | BLOCKED (A-02) | yes, after the D-A1-01 fix | UT-BR04-25, UT-BR04-26 |
 
 Every allowed transition and at least one disallowed event from each state (ACTIVE: T8; BLOCKED: T5; UNDONE: T3)
 is tested.
+
+## Fix of D-A1-01 (added with the fix pull request)
+
+The new decision in `UndoBooking` (`C1 purchase` OR (`C2 inventory-correction` AND `C3 amount > 0`)) has these MC/DC independence pairs:
+
+| Condition | Pair (test → test) | Outcome change |
+|---|---|---|
+| C1 | UT-BR04-25 (purchase, C1 = T) ↔ UT-BR04-10 (negative inventory correction, all F) | stock-creating → general rule |
+| C2 | UT-BR04-26 (C2 = T, C3 = T) ↔ UT-BR04-25 with C1 only (a consume booking, C2 = F, see UT-BR04-01) | |
+| C3 | UT-BR04-26 (C3 = T) ↔ UT-BR04-27 (C3 = F) | rejected ↔ allowed |
+
+After the fix, all 119 + 2 default tests pass. Coverage stays at 100 % line and branch for every in-scope method. UndoBooking's CCN rises from 22 to 25.
