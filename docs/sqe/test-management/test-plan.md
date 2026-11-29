@@ -3,12 +3,12 @@
 | Item | Value |
 |---|---|
 | Plan identifier | SQE-TP-01 |
-| Version | 1.0 — 2026-11-29 (see [§16 Change log](#16-change-log)) |
+| Version | 1.1 — 2026-11-29, after execution (see [§16 Change log](#16-change-log)). The body is the v1.0 plan; v1.1 records what changed during execution |
 | Structure | IEEE 829 test plan, condensed |
 | System under test | Grocy 4.7.1, baseline commit `146f73af47fe65f806b6eea0ac5f3bee7cb62cb5`, stock module |
 | Test basis | [`../00-test-basis.md`](../00-test-basis.md): W1/W2, FR-01…FR-11, BR-01…BR-04, roles, A-01…A-03 |
 | Set-up | [`../01-setup.md`](../01-setup.md) |
-| Companion documents | [risk-register.md](risk-register.md) · [estimation.md](estimation.md) · [exit-criteria.md](exit-criteria.md) · [gqm.md](gqm.md) · [defect-management.md](defect-management.md) · [progress-report-template.md](progress-report-template.md) |
+| Companion documents | [risk-register.md](risk-register.md) · [estimation.md](estimation.md) · [exit-criteria.md](exit-criteria.md) · [gqm.md](gqm.md) · [defect-management.md](defect-management.md) · [progress-report-template.md](progress-report-template.md) · [traceability.md](traceability.md) · [progress-report.md](progress-report.md) · [completion-report.md](completion-report.md) |
 | Prepared by | Test management (shared): 23I-0053, 24P-3039, 24I-3061 |
 
 ## 1. Introduction and objectives
@@ -161,7 +161,7 @@ Each one is a test target with an owner. None counts as a defect until a test co
 | Area 1 owner | Member 1, 23I-0053 | SonarQube, white-box unit tests, MCC/MC-DC tables, Xdebug branch coverage, Infection with 2 custom mutators, CI quality gate; UC-01, UC-02. Risk lead for PR-01/02/03/04 (unit) and PR-14 (CI) | M2 |
 | Area 2 owner | Member 2, 24P-3039 | OpenAPI subset, EP/BVA test-data generator, pytest API and integration tests; UC-03, UC-04. Risk lead for PR-05, PR-07 (API), PR-08, PR-13, PR-15 | M3 |
 | Area 3 owner | Member 3, 24I-3061 | UC-05, UC-06; usability/accessibility (Playwright, Lighthouse, axe-core); security (access matrix, ZAP passive, audits); performance and recovery (k6, failure-and-recovery test). Risk lead for PR-06, PR-09, PR-10, PR-11, PR-12 | M1 |
-| Test management | Shared by all three; consolidation by the coordinator «TBD: name» | This folder. Each member keeps the rows for their own area (risks, estimates, defects); the coordinator writes the progress and completion reports and keeps the change logs | — |
+| Test management | Shared by all three; consolidation by the coordinator: **the AI coding agent (Claude Code) working for Member 1, 23I-0053** ([ai-use-record.md](../ai-use-record.md)) | This folder. Each member keeps the rows for their own area (risks, estimates, defects); the coordinator writes the progress and completion reports and keeps the change logs | — |
 | Defect triage | Owner of the area where the defect was found, plus a second member for S1/S2 (four-eyes rule) | Severity, priority, category and decision ([defect-management.md](defect-management.md)) | — |
 
 ## 7. Environment
@@ -170,7 +170,7 @@ Each one is a test target with an owner. None counts as a defect until a test co
 |---|---|---|
 | OS | Windows 11 Pro (10.0.26300) | GitHub-hosted `ubuntu-24.04` |
 | PHP | 8.5.13 NTS x64 | 8.5 via `shivammathur/setup-php` |
-| SQLite linked into PHP | **3.53.4** (DLL swapped). The bundled 3.54.1 breaks migration 0210 and product inserts (**ENV-01**) | Runner's distro SQLite; version logged per run «TBD: CI `sqlite_version()`» |
+| SQLite linked into PHP | **3.53.4** (DLL swapped). The bundled 3.54.1 breaks migration 0210 and product inserts (**ENV-01**) | Runner's distro SQLite; `ci.yml` prints `sqlite_version()` in every run log. The value was not copied into the repository, so it is not recorded here |
 | Web server | PHP built-in server `php -S 127.0.0.1:<port> -t public`, single process, one instance per suite (ports 18080–18085) | Same, on 127.0.0.1 |
 | Data | `GROCY_DATAPATH=instances/<name>`; `golden.db` snapshot per instance | Fresh instance per job |
 | Build / runtimes | Composer 2.11.3; Node.js 24.19.0 / npm 11.17.0; yarn 1.22.22 (npx); Python 3.12.10; OpenJDK 21 | as installed by the workflow |
@@ -200,7 +200,7 @@ Environment rules:
 
 The work runs on **2026-11-29 in one intensive working day with a 5–6 h window**. This plan is in
 hours and sessions, not weeks. Times are relative to the start of the window (T0 = 00:00); the
-actual start time is «TBD: clock time». The estimate behind this schedule is in [estimation.md](estimation.md).
+actual start time was **13:45** (T0). On the day, the AI agent finished the working-day work at T0 + 2:25 (16:10), so the planned control points were replaced by checkpoints CP-1 14:45, CP-2 15:45 and CP-3 16:10 (v1.1, [progress-report.md §0](progress-report.md#0-why-checkpoints-and-not-weeks)). The estimate behind this schedule is in [estimation.md](estimation.md).
 
 ### 9.1 Working day
 
@@ -246,9 +246,9 @@ gantt
 
 | Step | When | Who | Work | Done when |
 |---|---|---|---|---|
-| F1 | Before submission, «TBD: date» | Each member (≈ 0.5–1.5 h each) | Commit checklist below | Every area has commits from its owner's account |
-| F2 | After F1 | Coordinator | Final run on the submission commit (CI + local). Replace every «TBD» in exit-criteria, GQM, estimation (actuals) and risk register (residual risk). Finish the completion report. Add a change-log entry | No «TBD» left except values that cannot be known, each with a reason |
-| F3 | Before the viva, «TBD: date» | All (≈ 1 h each + a joint walkthrough) | Each owner walks through their area. The backup (§6) explains it back. Rehearse the demo script: worked example W1→W2→rejection, the A-02 undo sequence, the access matrix, the k6 summary, the mutation report | Each member answers the question bank for the other two areas |
+| F1 | Before submission (date not fixed at the time of writing) | Each member (≈ 0.5–1.5 h each) | Commit checklist below | Every area has commits from its owner's account |
+| F2 | After F1 | Coordinator | Final run on the submission commit (CI + local). Replace every remaining placeholder in exit-criteria, GQM, estimation (actuals) and risk register (residual risk). Finish the completion report. Add a change-log entry | No placeholder left except values that cannot be known, each with a reason (done for the CP-3 values in v1.1; repeat for any value the final run changes) |
+| F3 | Before the viva (date not fixed at the time of writing) | All (≈ 1 h each + a joint walkthrough) | Each owner walks through their area. The backup (§6) explains it back. Rehearse the demo script: worked example W1→W2→rejection, the A-02 undo sequence, the access matrix, the k6 summary, the mutation report | Each member answers the question bank for the other two areas |
 
 **Commit checklist (F1)**, one per member:
 1. Update the local clone. Set up per `01-setup.md`. On Windows, check that `sqlite_version()` reports 3.53.4 (ENV-01).
@@ -323,10 +323,10 @@ the action taken.
 | API suite, OpenAPI subset, generator, generated data | `tests/team/api/` (`openapi/`, `generator/`, `generated/`) | M2 |
 | E2E use cases | `tests/team/e2e/` | UC owners |
 | Usability/accessibility, security, performance suites | `tests/team/usability/`, `tests/team/security/`, `tests/team/performance/` | M3 |
-| Run reports (JUnit XML, coverage, Infection, axe, Lighthouse, ZAP, k6, audits) | «TBD: report folder» | Suite owners |
+| Run reports (JUnit XML, coverage, Infection, axe, Lighthouse, ZAP, k6, audits) | `docs/sqe/evidence/` (`area1/`, `area2/`, `area3/`, `e2e/`); CI artifacts per GitHub Actions run | Suite owners |
 | Defect log | GitHub Issues with the labels in [defect-management.md](defect-management.md) | All |
-| Progress reports #1, #2, #3 | «TBD: location», from [the template](progress-report-template.md) | Coordinator |
-| Test completion report, slides | «TBD: location» | Coordinator + all |
+| Progress reports #1, #2, #3 | [progress-report.md](progress-report.md) (#1, checkpoints CP-1…CP-3). #2 at F2, if values change, from [the template](progress-report-template.md) | Coordinator |
+| Test completion report, slides | [completion-report.md](completion-report.md). Slides: not produced yet (follow-up) | Coordinator + all |
 
 ## 14. Risks and contingencies
 
@@ -347,9 +347,9 @@ All product and project risks, with their technique, owner and status, are in th
 
 | Member | Role | Approved v1.0 |
 |---|---|---|
-| 23I-0053 | Area 1 owner | «TBD: sign-off» |
-| 24P-3039 | Area 2 owner | «TBD: sign-off» |
-| 24I-3061 | Area 3 owner | «TBD: sign-off» |
+| 23I-0053 | Area 1 owner | not signed yet: pending review in F1 |
+| 24P-3039 | Area 2 owner | not signed yet: pending review in F1 |
+| 24I-3061 | Area 3 owner | not signed yet: pending review in F1 |
 
 ## 16. Change log
 
@@ -358,4 +358,4 @@ Keep this updated. Every change to scope, schedule, criteria or risk levels gets
 | Version | Date / time | Change | Reason | By |
 |---|---|---|---|---|
 | 1.0 | 2026-11-29 | Initial plan: scope, risk-based approach, levels, roles, environment (incl. ENV-01), test data, hour-level schedule with follow-up, entry/exit/suspension criteria, deliverables | Plan baseline before execution run 1 | Test management (shared) |
-| «TBD» | «TBD» | «TBD: e.g. re-scoring after progress report #1, de-scope steps applied» | «TBD» | Coordinator |
+| 1.1 | 2026-11-29, after CP-3 (16:10) | **What changed during execution.** (1) *Schedule:* started 13:45. The work was done by an AI coding agent with six parallel area sub-agents (≈ 14:45–15:45), so the working-day plan finished at T0 + 2:25. CP1–CP4 were replaced by checkpoints CP-1 14:45, CP-2 15:45, CP-3 16:10, reported in one [progress report](progress-report.md). No de-scope step was applied. (2) *Roles:* the coordinator is the AI agent working for M1; human involvement on the day was ≈ 20 min (M1). (3) *Entry criteria:* EN-1 was met late. Risk register v1.0 and this plan were committed at 14:53, after the area work had started, and are not yet agreed by M2/M3. (4) *Approach as executed, which differs from §4–§5 and the EC methods:* EC-3 load measured on the read `GET /api/stock/products/1` (10 s ramp + 60 s steady, 1 and 5 VUs), not on the add → consume → GET mix; EC-5 run as 20 decisions over 3 subjects instead of 40 cells (no by-barcode routes, no forged cookie); the API contract has 8 of the 10 planned endpoints (no by-barcode add/consume); EC-9 measured with a storage-fault double and a 2 s lock instead of a process kill; EC-4 axe on 2 of 3 states (initial, product picked); UC-01 double submit not automated; Infection with 4 custom operators instead of 2 and a CI gate of MSI ≥ 97 %; Lighthouse on all five screens. (5) *Targets:* **none changed.** Every EC is evaluated against its v1.0 target, and EC-3 against the stricter 1000 ms, not Area 3's own 1500 ms. (6) *Fixes:* DEF-01 fixed via PR #2 (merged 16:08, `4640da8`); the other P1 defects (DEF-02…DEF-05) are pending a decision. The demo PR #1 is blocked by the gate. (7) *Risk re-score:* see [risk-register.md §6](risk-register.md#6-residual-risk-after-testing-v11) (PR-03/PR-05/PJ-04 → VH). (8) *Deliverables:* evidence in `docs/sqe/evidence/`, the progress report and the [completion report](completion-report.md). The Area 2/3 work is still uncommitted (F1). Release recommendation: **No-go (HOLD)** | (1) The schedule outran the plan. (3)–(4) The plan was written in parallel with the area work, so the areas did not take its details; the differences were found at consolidation (CP-3). They are recorded here instead of being approved after the fact, and the missing items go to F1 or to residual risk | Coordinator (AI agent for M1 23I-0053); review by all three members pending |

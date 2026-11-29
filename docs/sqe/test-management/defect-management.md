@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Version | 1.0 — 2026-11-29 |
+| Version | 1.1 — 2026-11-29: CAPA register (§8) and Pareto table (§9) filled after CP-3. Process rules unchanged |
 | Tracker | GitHub Issues of the project repository, one issue per defect (one root cause) |
 | Applies to | Product defects in Grocy (in-scope code and anything W1/W2 reach), environment defects (e.g. ENV-01), and defects in our own test assets |
 | Metrics fed | Defect density, reopen rate, defects per technique ([gqm.md](gqm.md) M1.3, M4.1, M4.4); EC-1b ([exit-criteria.md](exit-criteria.md)) |
@@ -248,17 +248,18 @@ flowchart LR
 
 | Field | CAPA-01 (ENV-01) |
 |---|---|
-| Linked | ENV-01 (issue «TBD: #n»), RCA §6.2, risk PR-14 |
+| Linked | ENV-01 = DEF-06 (the GitHub issue number is in the "Issue" column of [defect-log.md](../defects/defect-log.md)), RCA §6.2, risk PR-14 |
 | Containment | Replace `php\libsqlite3.dll` with `sqlite3.dll` 3.53.4 on Windows: **done** (`01-setup.md`) |
 | Corrective | Pin SQLite 3.53.4 in the prerequisites and document the swap: **done** (`01-setup.md`, Prerequisites table) |
 | Preventive (proposed) | (1) `grocyctl.py up` prints `sqlite_version()` and stops with a clear message on a known-bad version before migrating. (2) Every run report and CI log records `sqlite_version()`. (3) The F1 commit checklist checks the version (test-plan §9.2) |
-| Owner / due | M1 / «TBD» |
+| Owner / due | M1 / before the teammates' fresh set-ups in F1 (no date fixed at the time of writing) |
 | Effectiveness check | Each teammate's fresh set-up in F1 reaches a seeded instance on the first attempt, or stops with the guard's message instead of a migration error; the CI log shows the version |
 | Status | Containment and corrective done; preventive **proposed** |
 
 | CAPA id | Linked | Containment | Corrective | Preventive | Owner / due | Effectiveness check | Status |
 |---|---|---|---|---|---|---|---|
-| CAPA-02 | «TBD» | «TBD» | «TBD» | «TBD» | «TBD» | «TBD» | «TBD» |
+| CAPA-02 | DEF-01 (A-02), [RCA-01](../defects/rca.md), PR-04 | "Do not undo a purchase after part of it was consumed; use an inventory correction" (until the fix) | **Done.** `UndoBooking` counts every later active booking on an entry created by a purchase or a positive inventory correction as dependent; other types keep the upstream rule. Commit `186e453`, PR #2, merged 16:08 as `4640da8` | Proposed: a 1-switch state test "create → later booking → undo the creator" for every stock-creating type; a review rule for NULL comparisons in SQL predicates; a business-rule mutator kept on the guard; "stock = active journal" asserted after every state change | M1 (with M2) / done before CP-3 | CI red on the test commit (run 46255357440), green after the fix (runs 46255454680, 46255454682); UT-BR04-25, API-ST-04, API-XW-03 and UC-02-EXC3 pass; 0 reopens. **Pending:** the four-eyes confirmation by a member other than the fixer (F1) | Corrective done and verified by CI; preventive proposed |
+| CAPA-03 | DEF-08 (CR-04), [RCA-02](../defects/rca.md), PR-09 | W1: undo the orphan purchase booking (verified). W2: no verified clean-up; after a 400 containing `SQLSTATE`, reconcile journal and stock before retrying | **Deferred** (triage rule 5): wrap all `stock_log` and `stock` writes of one booking in one DB transaction, and stop `CompactStockEntries` from opening a nested one | Proposed: every state-changing `StockService` method is one unit of work (review rule); the fault-injection recovery tests stay in CI; an idempotency key (DEF-07); generic error text (DEF-05); a periodic reconciliation check | M3 with M1 / deferred; needs the team's explicit acceptance (High risk) | The two `*_is_atomic_and_retry_is_clean` tests go from strict xfail to pass; 0 orphan bookings; EC-9(b) = 0 | Containment (W1 only) documented; corrective deferred |
 
 ## 9. Pareto analysis
 
@@ -280,10 +281,23 @@ defects, and point CAPA effort at them.
 
 | Rank | Category | Count | % | Cumulative % | Weighted count | Weighted % | Vital few? |
 |---|---|---|---|---|---|---|---|
-| 1 | «TBD: from final run» | «» | «» | «» | «» | «» | «» |
-| 2 | «» | «» | «» | «» | «» | «» | «» |
-| … | | | | | | | |
-| **Total** | | «» | 100 % | | «» | 100 % | |
+| 1 | accessibility | 7 | 19.4 % | 19.4 % | 20 | 17.7 % | yes |
+| 2 | data-integrity | 6 | 16.7 % | 36.1 % | 37 | 32.7 % | yes |
+| 3 | validation | 6 | 16.7 % | 52.8 % | 18 | 15.9 % | yes |
+| 4 | usability | 5 | 13.9 % | 66.7 % | 11 | 9.7 % | yes |
+| 5 | api-design | 5 | 13.9 % | **80.6 %** | 7 | 6.2 % | yes |
+| 6 | information-disclosure | 3 | 8.3 % | 88.9 % | 7 | 6.2 % | no |
+| 7 | authorisation | 2 | 5.6 % | 94.4 % | 3 | 2.7 % | no |
+| 8 | reliability | 1 | 2.8 % | 97.2 % | 5 | 4.4 % | no |
+| 9 | environment (ENV-01, own bar) | 1 | 2.8 % | 100.0 % | 5 | 4.4 % | no |
+| — | performance, dependency | 0 | 0 % | — | 0 | 0 % | — |
+| **Total** | | **36** | 100 % | | **113** | 100 % | |
+
+Weights S1 = 10, S2 = 5, S3 = 2, S4 = 1 (this section). Category `api-design` is not in the §1.3 label list; the
+consolidation used it for response-format and contract defects (DEF-24, -26, -34, -35, -36). With the weights, the
+vital few are the same five categories (cumulative 82.3 %), but data-integrity leads with 32.7 %. The full
+analysis, charts and interpretation (also with weights 4/3/2/1) are in [pareto.md](../defects/pareto.md); the RCA
+primary cause of all three RCAs so far (ENV-01, RCA-01, RCA-02) is **Method**.
 
 Data extraction (read-only):
 
@@ -297,3 +311,4 @@ gh issue list --state all --label type:defect --limit 500 --json number,labels \
 | Version | Date | Change | By |
 |---|---|---|---|
 | 1.0 | 2026-11-29 | Labels, life-cycle, triage rules, template, RCA/CAPA (CAPA-01 for ENV-01), Pareto method | Test management (shared) |
+| 1.1 | 2026-11-29, after CP-3 | CAPA-01 owner and link completed; CAPA-02 (DEF-01, done) and CAPA-03 (DEF-08, deferred) added from rca.md; Pareto table filled from the consolidated log (process weights 10/5/2/1) | Coordinator (AI agent for M1 23I-0053) |
