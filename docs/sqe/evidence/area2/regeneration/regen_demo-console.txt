@@ -1,0 +1,45 @@
+stock-workflows.changed.openapi.yaml: 8 operations -> 250 cases {'AUTH': 24, 'BVA': 48, 'CT': 10, 'EP': 142, 'METH': 8, 'REQ': 2, 'ROLE': 16} -> E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\docs\sqe\evidence\area2\regeneration\demo\test_data.changed.json 
+$ E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\tests\team\api\.venv\Scripts\python.exe -m pytest E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\tests\team\api\tests\api\test_generated_cases.py -p no:cacheprovider -rA --tb=short --junitxml=docs\sqe\evidence\area2\regeneration\demo\junit.xml --html=docs\sqe\evidence\area2\regeneration\demo\report.html --self-contained-html
+FAILED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-AMT-I-VERY-LARGE-AMOUNT]
+FAILED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-AMT-I-ABOVE-RANGE]
+FAILED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-ADD-AMT-MAX-ABOVE]
+FAILED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-ADD-PRICE-XMIN-BELOW]
+FAILED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-ADD-PRICE-XMIN-AT]
+============ 5 failed, 175 passed, 71 xfailed in 179.26s (0:02:59) ============
+C1 Endpoint coverage (path templates called)                       8 / 8  100.0 %
+C2 Method coverage (documented method x path)                      8 / 8  100.0 %
+C2b Undocumented-method probe per path                             8 / 8  100.0 %
+C3 Documented status codes observed (per operation)              26 / 28   92.9 %
+C4 Inputs with >=1 valid AND >=1 invalid class executed          24 / 24  100.0 %
+C5 3-point BVA values executed                                   48 / 48  100.0 %
+C6 Required-field omission                                         2 / 2  100.0 %
+C7 Content-type / malformed-JSON variants                        10 / 10  100.0 %
+C8 Authentication none / invalid / valid per operation           24 / 24  100.0 %
+C9 Authorisation per role (manager, clerk) per operation         16 / 16  100.0 %
+ 
+evidence -> docs\sqe\evidence\area2\regeneration\demo
+# Generated-data diff: `stock-workflows.openapi.yaml` -> `stock-workflows.changed.openapi.yaml`
+
+Cases: 246 -> 250 (added 8, removed 4, changed 0)
+
+# Rerun against the changed spec
+
+pytest exit code: 1
+
+Outcomes: failed 5, passed 175, xfailed 71
+
+## Tests that are now RED
+
+| Test case | Outcome | New / changed case? | Reason (recorded by the runner) |
+|---|---|---|---|
+| API-EP-ADD-AMT-I-VERY-LARGE-AMOUNT | failed | added | status 200 != expected 400; body: [{"id":3,"product_id":1,"amount":1.0e+300,"best_before_date":"2999-12-31","purchased_date":"2026-11-29","used_date":null,"spoiled":0,"stock_id":"6b0bf9884ba31","transaction_type":"purchase","price":null,"undone":0,"undone_time |
+| API-EP-ADD-AMT-I-ABOVE-RANGE | failed | added | status 200 != expected 400; body: [{"id":3,"product_id":1,"amount":1001,"best_before_date":"2999-12-31","purchased_date":"2026-11-29","used_date":null,"spoiled":0,"stock_id":"6b0bf98e84157","transaction_type":"purchase","price":null,"undone":0,"undone_timestam |
+| API-BVA-ADD-AMT-MAX-ABOVE | failed | added | status 200 != expected 400; body: [{"id":3,"product_id":1,"amount":1000.01,"best_before_date":"2999-12-31","purchased_date":"2026-11-29","used_date":null,"spoiled":0,"stock_id":"6b0bf991391c5","transaction_type":"purchase","price":null,"undone":0,"undone_times |
+| API-BVA-ADD-PRICE-XMIN-BELOW | failed | added | status 200 != expected 400; body: [{"id":3,"product_id":1,"amount":2,"best_before_date":"2999-12-31","purchased_date":"2026-11-29","used_date":null,"spoiled":0,"stock_id":"6b0bf9a8ba341","transaction_type":"purchase","price":-0.01,"undone":0,"undone_timestamp" |
+| API-BVA-ADD-PRICE-XMIN-AT | failed | added | status 200 != expected 400; body: [{"id":3,"product_id":1,"amount":2,"best_before_date":"2999-12-31","purchased_date":"2026-11-29","used_date":null,"spoiled":0,"stock_id":"6b0bf9a94d5e5","transaction_type":"purchase","price":0,"undone":0,"undone_timestamp":nul |
+
+## Added / changed cases that stay green
+
+* API-BVA-ADD-AMT-MAX-BELOW
+* API-BVA-ADD-AMT-MAX-AT
+* API-BVA-ADD-PRICE-XMIN-ABOVE

@@ -1,0 +1,79 @@
+{
+ "criteria": {
+  "C1": {
+   "name": "C1 Endpoint coverage (path templates called)",
+   "covered": 8,
+   "total": 8,
+   "percent": 100.0,
+   "passed_or_xfailed": null
+  },
+  "C2": {
+   "name": "C2 Method coverage (documented method x path)",
+   "covered": 8,
+   "total": 8,
+   "percent": 100.0,
+   "passed_or_xfailed": null
+  },
+  "C2b": {
+   "name": "C2b Undocumented-method probe per path",
+   "covered": 8,
+   "total": 8,
+   "percent": 100.0,
+   "passed_or_xfailed": null
+  },
+  "C3": {
+   "name": "C3 Documented status codes observed (per operation)",
+   "covered": 26,
+   "total": 28,
+   "percent": 92.9,
+   "passed_or_xfailed": null
+  },
+  "C4": {
+   "name": "C4 Inputs with >=1 valid AND >=1 invalid class executed",
+   "covered": 24,
+   "total": 24,
+   "percent": 100.0,
+   "passed_or_xfailed": 22
+  },
+  "C5": {
+   "name": "C5 3-point BVA values executed",
+   "covered": 48,
+   "total": 48,
+   "percent": 100.0,
+   "passed_or_xfailed": 45
+  },
+  "C6": {
+   "name": "C6 Required-field omission",
+   "covered": 2,
+   "total": 2,
+   "percent": 100.0,
+   "passed_or_xfailed": 2
+  },
+  "C7": {
+   "name": "C7 Content-type / malformed-JSON variants",
+   "covered": 10,
+   "total": 10,
+   "percent": 100.0,
+   "passed_or_xfailed": 10
+  },
+  "C8": {
+   "name": "C8 Authentication none / invalid / valid per operation",
+   "covered": 24,
+   "total": 24,
+   "percent": 100.0,
+   "passed_or_xfailed": null
+  },
+  "C9": {
+   "name": "C9 Authorisation per role (manager, clerk) per operation",
+   "covered": 16,
+   "total": 16,
+   "percent": 100.0,
+   "passed_or_xfailed": 16
+  }
+ },
+ "outcomes": {
+  "passed": 175,
+  "xfailed": 71,
+  "failed": 5
+ }
+}

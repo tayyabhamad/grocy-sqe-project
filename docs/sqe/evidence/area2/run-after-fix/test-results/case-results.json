@@ -1,0 +1,5684 @@
+[
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-01]",
+  "case_id": "API-DT-BR02-01",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-02",
+   "FR-02"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-02]",
+  "case_id": "API-DT-BR02-02",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-02",
+   "FR-02"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-03]",
+  "case_id": "API-DT-BR02-03",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-02",
+   "FR-02"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-04]",
+  "case_id": "API-DT-BR02-04",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-02",
+   "FR-02"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-05]",
+  "case_id": "API-DT-BR02-05",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-02",
+   "FR-02"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-06]",
+  "case_id": "API-DT-BR02-06",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-02",
+   "FR-02"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-07]",
+  "case_id": "API-DT-BR02-07",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-02",
+   "FR-02"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-08]",
+  "case_id": "API-DT-BR02-08",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-02",
+   "FR-02"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-09]",
+  "case_id": "API-DT-BR02-09",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-02",
+   "FR-02"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-10]",
+  "case_id": "API-DT-BR02-10",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-02",
+   "FR-02"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-11]",
+  "case_id": "API-DT-BR02-11",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-02",
+   "FR-02"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-12]",
+  "case_id": "API-DT-BR02-12",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-02",
+   "FR-02"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-13]",
+  "case_id": "API-DT-BR02-13",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-02",
+   "FR-02"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-14]",
+  "case_id": "API-DT-BR02-14",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-02",
+   "FR-02"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-15]",
+  "case_id": "API-DT-BR02-15",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-02",
+   "FR-02"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-16]",
+  "case_id": "API-DT-BR02-16",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-02",
+   "FR-02"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-17]",
+  "case_id": "API-DT-BR02-17",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-02",
+   "FR-02"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-18]",
+  "case_id": "API-DT-BR02-18",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-02",
+   "FR-02"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-19]",
+  "case_id": "API-DT-BR02-19",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-02",
+   "FR-02"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-20]",
+  "case_id": "API-DT-BR02-20",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-02",
+   "FR-02"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-21]",
+  "case_id": "API-DT-BR02-21",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-02",
+   "FR-02"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-22]",
+  "case_id": "API-DT-BR02-22",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-02",
+   "FR-02"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-23]",
+  "case_id": "API-DT-BR02-23",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-02",
+   "FR-02"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-24]",
+  "case_id": "API-DT-BR02-24",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-02",
+   "FR-02"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-25]",
+  "case_id": "API-DT-BR02-25",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-02",
+   "FR-02"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-26]",
+  "case_id": "API-DT-BR02-26",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-02",
+   "FR-02"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-27]",
+  "case_id": "API-DT-BR02-27",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-02",
+   "FR-02"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-28]",
+  "case_id": "API-DT-BR02-28",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-02",
+   "FR-02"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-29]",
+  "case_id": "API-DT-BR02-29",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-02",
+   "FR-02"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-30]",
+  "case_id": "API-DT-BR02-30",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-02",
+   "FR-02"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-31]",
+  "case_id": "API-DT-BR02-31",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-02",
+   "FR-02"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-32]",
+  "case_id": "API-DT-BR02-32",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-02",
+   "FR-02"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-33]",
+  "case_id": "API-DT-BR02-33",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-02",
+   "FR-02"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-34]",
+  "case_id": "API-DT-BR02-34",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-02",
+   "FR-02"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-35]",
+  "case_id": "API-DT-BR02-35",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-02",
+   "FR-02"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-36]",
+  "case_id": "API-DT-BR02-36",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-02",
+   "FR-02"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br02_explicit_due_date_overrides_every_rule",
+  "case_id": "API-DT-BR02-X1",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-02",
+   "FR-01"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br02_location_omitted_default_location_is_freezer",
+  "case_id": "API-DT-BR02-X2",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-02"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br03_tare_weight[API-DT-BR03-P1]",
+  "case_id": "API-DT-BR03-P1",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-03",
+   "FR-04"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br03_tare_weight[API-DT-BR03-P2]",
+  "case_id": "API-DT-BR03-P2",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-03",
+   "FR-04"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br03_tare_weight[API-DT-BR03-P3]",
+  "case_id": "API-DT-BR03-P3",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-03",
+   "FR-04"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br03_tare_weight[API-DT-BR03-P4]",
+  "case_id": "API-DT-BR03-P4",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-03",
+   "FR-04"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br03_tare_weight[API-DT-BR03-P5]",
+  "case_id": "API-DT-BR03-P5",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-03",
+   "FR-04"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br03_tare_weight[API-DT-BR03-C1]",
+  "case_id": "API-DT-BR03-C1",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-03",
+   "FR-05"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br03_tare_weight[API-DT-BR03-C2]",
+  "case_id": "API-DT-BR03-C2",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-03",
+   "FR-05"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br03_tare_weight[API-DT-BR03-C3]",
+  "case_id": "API-DT-BR03-C3",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-03",
+   "FR-05"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br03_tare_weight[API-DT-BR03-C4]",
+  "case_id": "API-DT-BR03-C4",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-07",
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-03",
+   "FR-05"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br03_tare_weight[API-DT-BR03-C5]",
+  "case_id": "API-DT-BR03-C5",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-03",
+   "FR-05"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br03_tare_weight[API-DT-BR03-C6]",
+  "case_id": "API-DT-BR03-C6",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-03",
+   "FR-05"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br03_tare_weight[API-DT-BR03-C7]",
+  "case_id": "API-DT-BR03-C7",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-03",
+   "FR-05"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br03_tare_weight[API-DT-BR03-C8]",
+  "case_id": "API-DT-BR03-C8",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-03",
+   "FR-05"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_decision_tables.py::test_br03_tare_weight[API-DT-BR03-C9]",
+  "case_id": "API-DT-BR03-C9",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "decision_table"
+  ],
+  "requirements": [
+   "BR-03",
+   "FR-05"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_duplicates_and_crossflow.py::test_identical_purchase_sent_twice",
+  "case_id": "API-DUP-01",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-09",
+  "markers": [
+   "api",
+   "duplicates"
+  ],
+  "requirements": [
+   "FR-01"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_duplicates_and_crossflow.py::test_identical_consume_sent_twice",
+  "case_id": "API-DUP-02",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-09",
+  "markers": [
+   "api",
+   "duplicates"
+  ],
+  "requirements": [
+   "FR-05"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_duplicates_and_crossflow.py::test_undo_sent_twice_reverts_once",
+  "case_id": "API-DUP-03",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "duplicates"
+  ],
+  "requirements": [
+   "FR-09",
+   "BR-04"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_duplicates_and_crossflow.py::test_undo_transaction_sent_twice",
+  "case_id": "API-DUP-04",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "duplicates"
+  ],
+  "requirements": [
+   "FR-09",
+   "BR-04"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_duplicates_and_crossflow.py::test_rejected_consume_sent_twice_changes_nothing",
+  "case_id": "API-DUP-05",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "duplicates"
+  ],
+  "requirements": [
+   "FR-06",
+   "BR-01"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_duplicates_and_crossflow.py::test_repeated_reads_are_safe",
+  "case_id": "API-DUP-06",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "duplicates"
+  ],
+  "requirements": [
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_duplicates_and_crossflow.py::test_worked_example_purchase_consume_reject",
+  "case_id": "API-XW-01",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "cross_workflow"
+  ],
+  "requirements": [
+   "FR-01",
+   "FR-05",
+   "FR-06",
+   "FR-11",
+   "BR-01"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_duplicates_and_crossflow.py::test_consume_uses_first_due_first_out",
+  "case_id": "API-XW-02",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "cross_workflow"
+  ],
+  "requirements": [
+   "FR-05",
+   "FR-01"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_duplicates_and_crossflow.py::test_undo_purchase_after_partial_consume_keeps_journal_consistent",
+  "case_id": "API-XW-03",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "cross_workflow"
+  ],
+  "requirements": [
+   "FR-09",
+   "BR-04"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_duplicates_and_crossflow.py::test_undone_consume_makes_stock_consumable_again",
+  "case_id": "API-XW-04",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "cross_workflow"
+  ],
+  "requirements": [
+   "FR-09",
+   "FR-05"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_duplicates_and_crossflow.py::test_undo_in_reverse_order_is_allowed",
+  "case_id": "API-XW-05",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "cross_workflow"
+  ],
+  "requirements": [
+   "FR-09",
+   "BR-04"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_duplicates_and_crossflow.py::test_clerk_purchases_manager_consumes",
+  "case_id": "API-XW-06",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "cross_workflow"
+  ],
+  "requirements": [
+   "FR-10",
+   "FR-01",
+   "FR-05"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_duplicates_and_crossflow.py::test_consume_restricted_to_location",
+  "case_id": "API-XW-07",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "cross_workflow"
+  ],
+  "requirements": [
+   "FR-08",
+   "FR-06"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_duplicates_and_crossflow.py::test_consume_specific_stock_entry_overrides_fifo",
+  "case_id": "API-XW-08",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "cross_workflow"
+  ],
+  "requirements": [
+   "FR-08",
+   "FR-05"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-BKG-BASE]",
+  "case_id": "API-EP-BKG-BASE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-09",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-BKG-BID-V-UNDONE-BOOKING-IS-READABLE]",
+  "case_id": "API-EP-BKG-BID-V-UNDONE-BOOKING-IS-READABLE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-09",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-BKG-BID-I-TYPE-NON-NUMERIC-STRING]",
+  "case_id": "API-EP-BKG-BID-I-TYPE-NON-NUMERIC-STRING",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-09",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-BKG-BID-I-BELOW-RANGE]",
+  "case_id": "API-EP-BKG-BID-I-BELOW-RANGE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-09",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-BKG-BID-I-NON-EXISTING-BOOKING]",
+  "case_id": "API-EP-BKG-BID-I-NON-EXISTING-BOOKING",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-09",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-BKG-BID-MIN-BELOW]",
+  "case_id": "API-BVA-BKG-BID-MIN-BELOW",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-09",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-BKG-BID-MIN-AT]",
+  "case_id": "API-BVA-BKG-BID-MIN-AT",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-09",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-BKG-BID-MIN-ABOVE]",
+  "case_id": "API-BVA-BKG-BID-MIN-ABOVE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-09",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-UNB-BASE]",
+  "case_id": "API-EP-UNB-BASE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-04",
+   "FR-09",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-UNB-BID-V-ACTIVE-CONSUME-BOOKING]",
+  "case_id": "API-EP-UNB-BID-V-ACTIVE-CONSUME-BOOKING",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-04",
+   "FR-09",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-UNB-BID-I-TYPE-NON-NUMERIC-STRING]",
+  "case_id": "API-EP-UNB-BID-I-TYPE-NON-NUMERIC-STRING",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-04",
+   "FR-09",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-UNB-BID-I-BELOW-RANGE]",
+  "case_id": "API-EP-UNB-BID-I-BELOW-RANGE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-04",
+   "FR-09",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-UNB-BID-I-NON-EXISTING-BOOKING]",
+  "case_id": "API-EP-UNB-BID-I-NON-EXISTING-BOOKING",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-04",
+   "FR-09",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-UNB-BID-I-ALREADY-UNDONE-BOOKING]",
+  "case_id": "API-EP-UNB-BID-I-ALREADY-UNDONE-BOOKING",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-04",
+   "FR-09",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-UNB-BID-MIN-BELOW]",
+  "case_id": "API-BVA-UNB-BID-MIN-BELOW",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-04",
+   "FR-09",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-UNB-BID-MIN-AT]",
+  "case_id": "API-BVA-UNB-BID-MIN-AT",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-04",
+   "FR-09",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-UNB-BID-MIN-ABOVE]",
+  "case_id": "API-BVA-UNB-BID-MIN-ABOVE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-04",
+   "FR-09",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-PROD-BASE]",
+  "case_id": "API-EP-PROD-BASE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-PROD-PID-V-REPRESENTATIVE]",
+  "case_id": "API-EP-PROD-PID-V-REPRESENTATIVE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-PROD-PID-I-TYPE-NON-NUMERIC-STRING]",
+  "case_id": "API-EP-PROD-PID-I-TYPE-NON-NUMERIC-STRING",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-01",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-PROD-PID-I-TYPE-NON-INTEGER-NUMBER]",
+  "case_id": "API-EP-PROD-PID-I-TYPE-NON-INTEGER-NUMBER",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-03",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-PROD-PID-I-BELOW-RANGE]",
+  "case_id": "API-EP-PROD-PID-I-BELOW-RANGE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-PROD-PID-I-NON-EXISTING-PRODUCT]",
+  "case_id": "API-EP-PROD-PID-I-NON-EXISTING-PRODUCT",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-PROD-PID-I-INACTIVE-PRODUCT]",
+  "case_id": "API-EP-PROD-PID-I-INACTIVE-PRODUCT",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-PROD-PID-MIN-BELOW]",
+  "case_id": "API-BVA-PROD-PID-MIN-BELOW",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-PROD-PID-MIN-AT]",
+  "case_id": "API-BVA-PROD-PID-MIN-AT",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-PROD-PID-MIN-ABOVE]",
+  "case_id": "API-BVA-PROD-PID-MIN-ABOVE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-BASE]",
+  "case_id": "API-EP-ADD-BASE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-PID-V-ACTIVE-PRODUCT-MOUSE]",
+  "case_id": "API-EP-ADD-PID-V-ACTIVE-PRODUCT-MOUSE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-PID-I-TYPE-NON-NUMERIC-STRING]",
+  "case_id": "API-EP-ADD-PID-I-TYPE-NON-NUMERIC-STRING",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-01",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-PID-I-TYPE-NON-INTEGER-NUMBER]",
+  "case_id": "API-EP-ADD-PID-I-TYPE-NON-INTEGER-NUMBER",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-03",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-PID-I-BELOW-RANGE]",
+  "case_id": "API-EP-ADD-PID-I-BELOW-RANGE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-PID-I-NON-EXISTING-PRODUCT]",
+  "case_id": "API-EP-ADD-PID-I-NON-EXISTING-PRODUCT",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-PID-I-INACTIVE-PRODUCT]",
+  "case_id": "API-EP-ADD-PID-I-INACTIVE-PRODUCT",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-ADD-PID-MIN-BELOW]",
+  "case_id": "API-BVA-ADD-PID-MIN-BELOW",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-ADD-PID-MIN-AT]",
+  "case_id": "API-BVA-ADD-PID-MIN-AT",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-ADD-PID-MIN-ABOVE]",
+  "case_id": "API-BVA-ADD-PID-MIN-ABOVE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-AMT-V-FRACTIONAL-AMOUNT]",
+  "case_id": "API-EP-ADD-AMT-V-FRACTIONAL-AMOUNT",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-AMT-V-VERY-LARGE-AMOUNT]",
+  "case_id": "API-EP-ADD-AMT-V-VERY-LARGE-AMOUNT",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-AMT-I-TYPE-NON-NUMERIC-STRING]",
+  "case_id": "API-EP-ADD-AMT-I-TYPE-NON-NUMERIC-STRING",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-01",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-AMT-I-TYPE-BOOLEAN-INSTEAD-OF-NUMBER]",
+  "case_id": "API-EP-ADD-AMT-I-TYPE-BOOLEAN-INSTEAD-OF-NUMBER",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-03",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-AMT-I-TYPE-ARRAY]",
+  "case_id": "API-EP-ADD-AMT-I-TYPE-ARRAY",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-01",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-AMT-I-TYPE-NUMBER-OVERFLOW-1E400]",
+  "case_id": "API-EP-ADD-AMT-I-TYPE-NUMBER-OVERFLOW-1E400",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-01",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-AMT-I-TYPE-NULL]",
+  "case_id": "API-EP-ADD-AMT-I-TYPE-NULL",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-01",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-AMT-I-BELOW-RANGE]",
+  "case_id": "API-EP-ADD-AMT-I-BELOW-RANGE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-ADD-AMT-XMIN-BELOW]",
+  "case_id": "API-BVA-ADD-AMT-XMIN-BELOW",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-ADD-AMT-XMIN-AT]",
+  "case_id": "API-BVA-ADD-AMT-XMIN-AT",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-ADD-AMT-XMIN-ABOVE]",
+  "case_id": "API-BVA-ADD-AMT-XMIN-ABOVE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-REQ-ADD-AMT-OMITTED]",
+  "case_id": "API-REQ-ADD-AMT-OMITTED",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-BBD-V-NORMAL-DATE]",
+  "case_id": "API-EP-ADD-BBD-V-NORMAL-DATE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-BBD-V-LEAP-DAY]",
+  "case_id": "API-EP-ADD-BBD-V-LEAP-DAY",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-BBD-V-NULL]",
+  "case_id": "API-EP-ADD-BBD-V-NULL",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-BBD-I-IMPOSSIBLE-DATE-FEB-30]",
+  "case_id": "API-EP-ADD-BBD-I-IMPOSSIBLE-DATE-FEB-30",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-03",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-BBD-I-INVALID-MONTH-13]",
+  "case_id": "API-EP-ADD-BBD-I-INVALID-MONTH-13",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-03",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-BBD-I-WRONG-FORMAT-DD-MM-YYYY]",
+  "case_id": "API-EP-ADD-BBD-I-WRONG-FORMAT-DD-MM-YYYY",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-03",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-BBD-I-NOT-A-DATE]",
+  "case_id": "API-EP-ADD-BBD-I-NOT-A-DATE",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-03",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-BBD-I-NUMBER-INSTEAD-OF-DATE]",
+  "case_id": "API-EP-ADD-BBD-I-NUMBER-INSTEAD-OF-DATE",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-03",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-BBD-I-DATE-AFTER-MAXIMUM]",
+  "case_id": "API-EP-ADD-BBD-I-DATE-AFTER-MAXIMUM",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-04",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-ADD-BBD-DMAX-BELOW]",
+  "case_id": "API-BVA-ADD-BBD-DMAX-BELOW",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-ADD-BBD-DMAX-AT]",
+  "case_id": "API-BVA-ADD-BBD-DMAX-AT",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-ADD-BBD-DMAX-ABOVE]",
+  "case_id": "API-BVA-ADD-BBD-DMAX-ABOVE",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-04",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-LOC-V-NON-FREEZER-LOCATION]",
+  "case_id": "API-EP-ADD-LOC-V-NON-FREEZER-LOCATION",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-LOC-V-FREEZER-LOCATION]",
+  "case_id": "API-EP-ADD-LOC-V-FREEZER-LOCATION",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-LOC-V-NULL]",
+  "case_id": "API-EP-ADD-LOC-V-NULL",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-LOC-I-TYPE-NON-NUMERIC-STRING]",
+  "case_id": "API-EP-ADD-LOC-I-TYPE-NON-NUMERIC-STRING",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-03",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-LOC-I-TYPE-NON-INTEGER-NUMBER]",
+  "case_id": "API-EP-ADD-LOC-I-TYPE-NON-INTEGER-NUMBER",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-LOC-I-TYPE-BOOLEAN-INSTEAD-OF-NUMBER]",
+  "case_id": "API-EP-ADD-LOC-I-TYPE-BOOLEAN-INSTEAD-OF-NUMBER",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-03",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-LOC-I-TYPE-ARRAY]",
+  "case_id": "API-EP-ADD-LOC-I-TYPE-ARRAY",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-03",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-LOC-I-BELOW-RANGE]",
+  "case_id": "API-EP-ADD-LOC-I-BELOW-RANGE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-LOC-I-NON-EXISTING-LOCATION]",
+  "case_id": "API-EP-ADD-LOC-I-NON-EXISTING-LOCATION",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-ADD-LOC-MIN-BELOW]",
+  "case_id": "API-BVA-ADD-LOC-MIN-BELOW",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-ADD-LOC-MIN-AT]",
+  "case_id": "API-BVA-ADD-LOC-MIN-AT",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-ADD-LOC-MIN-ABOVE]",
+  "case_id": "API-BVA-ADD-LOC-MIN-ABOVE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-NOTE-V-PLAIN-TEXT]",
+  "case_id": "API-EP-ADD-NOTE-V-PLAIN-TEXT",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-NOTE-V-NULL]",
+  "case_id": "API-EP-ADD-NOTE-V-NULL",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-NOTE-I-TYPE-ARRAY]",
+  "case_id": "API-EP-ADD-NOTE-I-TYPE-ARRAY",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-PRICE-V-NORMAL-PRICE]",
+  "case_id": "API-EP-ADD-PRICE-V-NORMAL-PRICE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-PRICE-V-NULL]",
+  "case_id": "API-EP-ADD-PRICE-V-NULL",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-PRICE-I-TYPE-NON-NUMERIC-STRING]",
+  "case_id": "API-EP-ADD-PRICE-I-TYPE-NON-NUMERIC-STRING",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-03",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-PRICE-I-TYPE-BOOLEAN-INSTEAD-OF-NUMBER]",
+  "case_id": "API-EP-ADD-PRICE-I-TYPE-BOOLEAN-INSTEAD-OF-NUMBER",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-03",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-PRICE-I-TYPE-ARRAY]",
+  "case_id": "API-EP-ADD-PRICE-I-TYPE-ARRAY",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-03",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-PRICE-I-TYPE-NUMBER-OVERFLOW-1E400]",
+  "case_id": "API-EP-ADD-PRICE-I-TYPE-NUMBER-OVERFLOW-1E400",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-03",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-PRICE-I-BELOW-RANGE]",
+  "case_id": "API-EP-ADD-PRICE-I-BELOW-RANGE",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-04",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-ADD-PRICE-MIN-BELOW]",
+  "case_id": "API-BVA-ADD-PRICE-MIN-BELOW",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-04",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-ADD-PRICE-MIN-AT]",
+  "case_id": "API-BVA-ADD-PRICE-MIN-AT",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-ADD-PRICE-MIN-ABOVE]",
+  "case_id": "API-BVA-ADD-PRICE-MIN-ABOVE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-PDATE-V-PAST-DATE]",
+  "case_id": "API-EP-ADD-PDATE-V-PAST-DATE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-PDATE-V-NULL]",
+  "case_id": "API-EP-ADD-PDATE-V-NULL",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-PDATE-I-IMPOSSIBLE-DATE-FEB-30]",
+  "case_id": "API-EP-ADD-PDATE-I-IMPOSSIBLE-DATE-FEB-30",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-03",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-PDATE-I-INVALID-MONTH-13]",
+  "case_id": "API-EP-ADD-PDATE-I-INVALID-MONTH-13",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-03",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-PDATE-I-WRONG-FORMAT-DD-MM-YYYY]",
+  "case_id": "API-EP-ADD-PDATE-I-WRONG-FORMAT-DD-MM-YYYY",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-03",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-PDATE-I-NOT-A-DATE]",
+  "case_id": "API-EP-ADD-PDATE-I-NOT-A-DATE",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-03",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-PDATE-I-NUMBER-INSTEAD-OF-DATE]",
+  "case_id": "API-EP-ADD-PDATE-I-NUMBER-INSTEAD-OF-DATE",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-03",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-SLOC-V-NULL]",
+  "case_id": "API-EP-ADD-SLOC-V-NULL",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-SLOC-I-TYPE-NON-NUMERIC-STRING]",
+  "case_id": "API-EP-ADD-SLOC-I-TYPE-NON-NUMERIC-STRING",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-03",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-SLOC-I-BELOW-RANGE]",
+  "case_id": "API-EP-ADD-SLOC-I-BELOW-RANGE",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-04",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-SLOC-I-NON-EXISTING-STORE]",
+  "case_id": "API-EP-ADD-SLOC-I-NON-EXISTING-STORE",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-05",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-LABEL-V-NO-LABEL]",
+  "case_id": "API-EP-ADD-LABEL-V-NO-LABEL",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-LABEL-V-SINGLE-LABEL]",
+  "case_id": "API-EP-ADD-LABEL-V-SINGLE-LABEL",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-LABEL-V-LABEL-PER-UNIT]",
+  "case_id": "API-EP-ADD-LABEL-V-LABEL-PER-UNIT",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-LABEL-I-TYPE-NON-NUMERIC-STRING]",
+  "case_id": "API-EP-ADD-LABEL-I-TYPE-NON-NUMERIC-STRING",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-03",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-LABEL-I-BELOW-RANGE]",
+  "case_id": "API-EP-ADD-LABEL-I-BELOW-RANGE",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-04",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-LABEL-I-ABOVE-RANGE]",
+  "case_id": "API-EP-ADD-LABEL-I-ABOVE-RANGE",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-04",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-ADD-LABEL-MIN-BELOW]",
+  "case_id": "API-BVA-ADD-LABEL-MIN-BELOW",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-04",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-ADD-LABEL-MIN-AT]",
+  "case_id": "API-BVA-ADD-LABEL-MIN-AT",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-ADD-LABEL-MIN-ABOVE]",
+  "case_id": "API-BVA-ADD-LABEL-MIN-ABOVE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-ADD-LABEL-MAX-BELOW]",
+  "case_id": "API-BVA-ADD-LABEL-MAX-BELOW",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-ADD-LABEL-MAX-AT]",
+  "case_id": "API-BVA-ADD-LABEL-MAX-AT",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-ADD-LABEL-MAX-ABOVE]",
+  "case_id": "API-BVA-ADD-LABEL-MAX-ABOVE",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-04",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-TTYPE-V-ENUM-PURCHASE]",
+  "case_id": "API-EP-ADD-TTYPE-V-ENUM-PURCHASE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-TTYPE-V-ENUM-INVENTORY-CORRECTION]",
+  "case_id": "API-EP-ADD-TTYPE-V-ENUM-INVENTORY-CORRECTION",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-TTYPE-V-ENUM-SELF-PRODUCTION]",
+  "case_id": "API-EP-ADD-TTYPE-V-ENUM-SELF-PRODUCTION",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-TTYPE-I-TYPE-NUMBER-INSTEAD-OF-STRING]",
+  "case_id": "API-EP-ADD-TTYPE-I-TYPE-NUMBER-INSTEAD-OF-STRING",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-TTYPE-I-NOT-IN-ENUM]",
+  "case_id": "API-EP-ADD-TTYPE-I-NOT-IN-ENUM",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ADD-TTYPE-I-CONSUME-TYPE-NOT-ALLOWED-FOR-ADD]",
+  "case_id": "API-EP-ADD-TTYPE-I-CONSUME-TYPE-NOT-ALLOWED-FOR-ADD",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-BASE]",
+  "case_id": "API-EP-CON-BASE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-PID-V-ACTIVE-PRODUCT-WITH-STOCK-MOUSE]",
+  "case_id": "API-EP-CON-PID-V-ACTIVE-PRODUCT-WITH-STOCK-MOUSE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-PID-I-TYPE-NON-NUMERIC-STRING]",
+  "case_id": "API-EP-CON-PID-I-TYPE-NON-NUMERIC-STRING",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-01",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-PID-I-TYPE-NON-INTEGER-NUMBER]",
+  "case_id": "API-EP-CON-PID-I-TYPE-NON-INTEGER-NUMBER",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-03",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-PID-I-BELOW-RANGE]",
+  "case_id": "API-EP-CON-PID-I-BELOW-RANGE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-PID-I-NON-EXISTING-PRODUCT]",
+  "case_id": "API-EP-CON-PID-I-NON-EXISTING-PRODUCT",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-PID-I-INACTIVE-PRODUCT]",
+  "case_id": "API-EP-CON-PID-I-INACTIVE-PRODUCT",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-PID-I-PRODUCT-WITHOUT-STOCK]",
+  "case_id": "API-EP-CON-PID-I-PRODUCT-WITHOUT-STOCK",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-CON-PID-MIN-BELOW]",
+  "case_id": "API-BVA-CON-PID-MIN-BELOW",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-CON-PID-MIN-AT]",
+  "case_id": "API-BVA-CON-PID-MIN-AT",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-CON-PID-MIN-ABOVE]",
+  "case_id": "API-BVA-CON-PID-MIN-ABOVE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-SUBST-V-TRUE]",
+  "case_id": "API-EP-CON-SUBST-V-TRUE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-SUBST-V-FALSE]",
+  "case_id": "API-EP-CON-SUBST-V-FALSE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-SUBST-I-TYPE-ARRAY]",
+  "case_id": "API-EP-CON-SUBST-I-TYPE-ARRAY",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-03",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-AMT-V-REPRESENTATIVE]",
+  "case_id": "API-EP-CON-AMT-V-REPRESENTATIVE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-AMT-I-TYPE-NON-NUMERIC-STRING]",
+  "case_id": "API-EP-CON-AMT-I-TYPE-NON-NUMERIC-STRING",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-01",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-AMT-I-TYPE-BOOLEAN-INSTEAD-OF-NUMBER]",
+  "case_id": "API-EP-CON-AMT-I-TYPE-BOOLEAN-INSTEAD-OF-NUMBER",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-03",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-AMT-I-TYPE-ARRAY]",
+  "case_id": "API-EP-CON-AMT-I-TYPE-ARRAY",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-01",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-AMT-I-TYPE-NUMBER-OVERFLOW-1E400]",
+  "case_id": "API-EP-CON-AMT-I-TYPE-NUMBER-OVERFLOW-1E400",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-01",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-AMT-I-TYPE-NULL]",
+  "case_id": "API-EP-CON-AMT-I-TYPE-NULL",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-01",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-AMT-I-BELOW-RANGE]",
+  "case_id": "API-EP-CON-AMT-I-BELOW-RANGE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-AMT-I-FAR-ABOVE-STOCK]",
+  "case_id": "API-EP-CON-AMT-I-FAR-ABOVE-STOCK",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-CON-AMT-XMIN-BELOW]",
+  "case_id": "API-BVA-CON-AMT-XMIN-BELOW",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-CON-AMT-XMIN-AT]",
+  "case_id": "API-BVA-CON-AMT-XMIN-AT",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-CON-AMT-XMIN-ABOVE]",
+  "case_id": "API-BVA-CON-AMT-XMIN-ABOVE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-CON-AMT-DMAX-BELOW]",
+  "case_id": "API-BVA-CON-AMT-DMAX-BELOW",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-CON-AMT-DMAX-AT]",
+  "case_id": "API-BVA-CON-AMT-DMAX-AT",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-CON-AMT-DMAX-ABOVE]",
+  "case_id": "API-BVA-CON-AMT-DMAX-ABOVE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-REQ-CON-AMT-OMITTED]",
+  "case_id": "API-REQ-CON-AMT-OMITTED",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-EXACT-V-TRUE]",
+  "case_id": "API-EP-CON-EXACT-V-TRUE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "BR-03",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-EXACT-V-FALSE]",
+  "case_id": "API-EP-CON-EXACT-V-FALSE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "BR-03",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-EXACT-I-TYPE-ARRAY]",
+  "case_id": "API-EP-CON-EXACT-I-TYPE-ARRAY",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-03",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "BR-03",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-LOC-V-LOCATION-WITH-STOCK]",
+  "case_id": "API-EP-CON-LOC-V-LOCATION-WITH-STOCK",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-LOC-V-NULL]",
+  "case_id": "API-EP-CON-LOC-V-NULL",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-LOC-I-TYPE-NON-NUMERIC-STRING]",
+  "case_id": "API-EP-CON-LOC-I-TYPE-NON-NUMERIC-STRING",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-03",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-LOC-I-TYPE-NON-INTEGER-NUMBER]",
+  "case_id": "API-EP-CON-LOC-I-TYPE-NON-INTEGER-NUMBER",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-LOC-I-TYPE-BOOLEAN-INSTEAD-OF-NUMBER]",
+  "case_id": "API-EP-CON-LOC-I-TYPE-BOOLEAN-INSTEAD-OF-NUMBER",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-03",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-LOC-I-TYPE-ARRAY]",
+  "case_id": "API-EP-CON-LOC-I-TYPE-ARRAY",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-03",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-LOC-I-BELOW-RANGE]",
+  "case_id": "API-EP-CON-LOC-I-BELOW-RANGE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-LOC-I-LOCATION-WITHOUT-STOCK]",
+  "case_id": "API-EP-CON-LOC-I-LOCATION-WITHOUT-STOCK",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-LOC-I-NON-EXISTING-LOCATION]",
+  "case_id": "API-EP-CON-LOC-I-NON-EXISTING-LOCATION",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-CON-LOC-MIN-BELOW]",
+  "case_id": "API-BVA-CON-LOC-MIN-BELOW",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-03",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-CON-LOC-MIN-AT]",
+  "case_id": "API-BVA-CON-LOC-MIN-AT",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-CON-LOC-MIN-ABOVE]",
+  "case_id": "API-BVA-CON-LOC-MIN-ABOVE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-SPOIL-V-TRUE]",
+  "case_id": "API-EP-CON-SPOIL-V-TRUE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-SPOIL-V-FALSE]",
+  "case_id": "API-EP-CON-SPOIL-V-FALSE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-SPOIL-I-TYPE-STRING-INSTEAD-OF-BOOLEAN]",
+  "case_id": "API-EP-CON-SPOIL-I-TYPE-STRING-INSTEAD-OF-BOOLEAN",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-03",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-SPOIL-I-TYPE-ARRAY]",
+  "case_id": "API-EP-CON-SPOIL-I-TYPE-ARRAY",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-01",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-ENTRY-V-EXISTING-STOCK-ENTRY]",
+  "case_id": "API-EP-CON-ENTRY-V-EXISTING-STOCK-ENTRY",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-ENTRY-I-NON-EXISTING-STOCK-ENTRY]",
+  "case_id": "API-EP-CON-ENTRY-I-NON-EXISTING-STOCK-ENTRY",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-TTYPE-V-ENUM-CONSUME]",
+  "case_id": "API-EP-CON-TTYPE-V-ENUM-CONSUME",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-TTYPE-V-ENUM-INVENTORY-CORRECTION]",
+  "case_id": "API-EP-CON-TTYPE-V-ENUM-INVENTORY-CORRECTION",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-06",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-TTYPE-I-NOT-IN-ENUM]",
+  "case_id": "API-EP-CON-TTYPE-I-NOT-IN-ENUM",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-06",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-CON-TTYPE-I-PURCHASE-TYPE-NOT-ALLOWED-FOR-CONSUME]",
+  "case_id": "API-EP-CON-TTYPE-I-PURCHASE-TYPE-NOT-ALLOWED-FOR-CONSUME",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-06",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ENT-BASE]",
+  "case_id": "API-EP-ENT-BASE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-05",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ENT-PID-V-REPRESENTATIVE]",
+  "case_id": "API-EP-ENT-PID-V-REPRESENTATIVE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-05",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ENT-PID-I-TYPE-NON-NUMERIC-STRING]",
+  "case_id": "API-EP-ENT-PID-I-TYPE-NON-NUMERIC-STRING",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-01",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-05",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ENT-PID-I-TYPE-NON-INTEGER-NUMBER]",
+  "case_id": "API-EP-ENT-PID-I-TYPE-NON-INTEGER-NUMBER",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-03",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-05",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ENT-PID-I-BELOW-RANGE]",
+  "case_id": "API-EP-ENT-PID-I-BELOW-RANGE",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-13",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-05",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ENT-PID-I-NON-EXISTING-PRODUCT]",
+  "case_id": "API-EP-ENT-PID-I-NON-EXISTING-PRODUCT",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-13",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-05",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-ENT-PID-I-INACTIVE-PRODUCT]",
+  "case_id": "API-EP-ENT-PID-I-INACTIVE-PRODUCT",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-13",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-05",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-ENT-PID-MIN-BELOW]",
+  "case_id": "API-BVA-ENT-PID-MIN-BELOW",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-13",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-05",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-ENT-PID-MIN-AT]",
+  "case_id": "API-BVA-ENT-PID-MIN-AT",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-05",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-BVA-ENT-PID-MIN-ABOVE]",
+  "case_id": "API-BVA-ENT-PID-MIN-ABOVE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-05",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-TRX-BASE]",
+  "case_id": "API-EP-TRX-BASE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-09",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-TRX-TID-V-REPRESENTATIVE]",
+  "case_id": "API-EP-TRX-TID-V-REPRESENTATIVE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-09",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-TRX-TID-I-TYPE-PATTERN-VIOLATION]",
+  "case_id": "API-EP-TRX-TID-I-TYPE-PATTERN-VIOLATION",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-09",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-TRX-TID-I-WELL-FORMED-NON-EXISTING]",
+  "case_id": "API-EP-TRX-TID-I-WELL-FORMED-NON-EXISTING",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-09",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-UNT-BASE]",
+  "case_id": "API-EP-UNT-BASE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-04",
+   "FR-09",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-UNT-TID-V-CONSUME-TRANSACTION]",
+  "case_id": "API-EP-UNT-TID-V-CONSUME-TRANSACTION",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-04",
+   "FR-09",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-UNT-TID-I-TYPE-PATTERN-VIOLATION]",
+  "case_id": "API-EP-UNT-TID-I-TYPE-PATTERN-VIOLATION",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-04",
+   "FR-09",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-UNT-TID-I-WELL-FORMED-NON-EXISTING]",
+  "case_id": "API-EP-UNT-TID-I-WELL-FORMED-NON-EXISTING",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-04",
+   "FR-09",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_input_partition[API-EP-UNT-TID-I-ALREADY-UNDONE-TRANSACTION]",
+  "case_id": "API-EP-UNT-TID-I-ALREADY-UNDONE-TRANSACTION",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-04",
+   "FR-09",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-AUTH-BKG-NONE]",
+  "case_id": "API-AUTH-BKG-NONE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-09",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-AUTH-BKG-INVALID]",
+  "case_id": "API-AUTH-BKG-INVALID",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-09",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-AUTH-BKG-VALID]",
+  "case_id": "API-AUTH-BKG-VALID",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-09",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-ROLE-BKG-CLERK]",
+  "case_id": "API-ROLE-BKG-CLERK",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-09",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-ROLE-BKG-MANAGER]",
+  "case_id": "API-ROLE-BKG-MANAGER",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-09",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-METH-BKG-PUT]",
+  "case_id": "API-METH-BKG-PUT",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-11",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-09",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-AUTH-UNB-NONE]",
+  "case_id": "API-AUTH-UNB-NONE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-04",
+   "FR-09",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-AUTH-UNB-INVALID]",
+  "case_id": "API-AUTH-UNB-INVALID",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-04",
+   "FR-09",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-AUTH-UNB-VALID]",
+  "case_id": "API-AUTH-UNB-VALID",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-04",
+   "FR-09",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-ROLE-UNB-CLERK]",
+  "case_id": "API-ROLE-UNB-CLERK",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-04",
+   "FR-09",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-ROLE-UNB-MANAGER]",
+  "case_id": "API-ROLE-UNB-MANAGER",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-04",
+   "FR-09",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-METH-UNB-PUT]",
+  "case_id": "API-METH-UNB-PUT",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-11",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-04",
+   "FR-09",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-AUTH-PROD-NONE]",
+  "case_id": "API-AUTH-PROD-NONE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-AUTH-PROD-INVALID]",
+  "case_id": "API-AUTH-PROD-INVALID",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-AUTH-PROD-VALID]",
+  "case_id": "API-AUTH-PROD-VALID",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-ROLE-PROD-CLERK]",
+  "case_id": "API-ROLE-PROD-CLERK",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-ROLE-PROD-MANAGER]",
+  "case_id": "API-ROLE-PROD-MANAGER",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-METH-PROD-PUT]",
+  "case_id": "API-METH-PROD-PUT",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-11",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-CT-ADD-TEXT-PLAIN]",
+  "case_id": "API-CT-ADD-TEXT-PLAIN",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-CT-ADD-MISSING]",
+  "case_id": "API-CT-ADD-MISSING",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-CT-ADD-JSON-CHARSET]",
+  "case_id": "API-CT-ADD-JSON-CHARSET",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-10",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-CT-ADD-MALFORMED-JSON]",
+  "case_id": "API-CT-ADD-MALFORMED-JSON",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-CT-ADD-EMPTY-BODY]",
+  "case_id": "API-CT-ADD-EMPTY-BODY",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-AUTH-ADD-NONE]",
+  "case_id": "API-AUTH-ADD-NONE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-AUTH-ADD-INVALID]",
+  "case_id": "API-AUTH-ADD-INVALID",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-AUTH-ADD-VALID]",
+  "case_id": "API-AUTH-ADD-VALID",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-ROLE-ADD-CLERK]",
+  "case_id": "API-ROLE-ADD-CLERK",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-ROLE-ADD-MANAGER]",
+  "case_id": "API-ROLE-ADD-MANAGER",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-METH-ADD-PUT]",
+  "case_id": "API-METH-ADD-PUT",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-11",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-01",
+   "FR-02",
+   "FR-03",
+   "FR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-CT-CON-TEXT-PLAIN]",
+  "case_id": "API-CT-CON-TEXT-PLAIN",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-CT-CON-MISSING]",
+  "case_id": "API-CT-CON-MISSING",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-CT-CON-JSON-CHARSET]",
+  "case_id": "API-CT-CON-JSON-CHARSET",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-10",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-CT-CON-MALFORMED-JSON]",
+  "case_id": "API-CT-CON-MALFORMED-JSON",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-CT-CON-EMPTY-BODY]",
+  "case_id": "API-CT-CON-EMPTY-BODY",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-AUTH-CON-NONE]",
+  "case_id": "API-AUTH-CON-NONE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-AUTH-CON-INVALID]",
+  "case_id": "API-AUTH-CON-INVALID",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-AUTH-CON-VALID]",
+  "case_id": "API-AUTH-CON-VALID",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-ROLE-CON-CLERK]",
+  "case_id": "API-ROLE-CON-CLERK",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-ROLE-CON-MANAGER]",
+  "case_id": "API-ROLE-CON-MANAGER",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-METH-CON-PUT]",
+  "case_id": "API-METH-CON-PUT",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-11",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-01",
+   "FR-05",
+   "FR-06",
+   "FR-07",
+   "FR-08",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-AUTH-ENT-NONE]",
+  "case_id": "API-AUTH-ENT-NONE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-05",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-AUTH-ENT-INVALID]",
+  "case_id": "API-AUTH-ENT-INVALID",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-05",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-AUTH-ENT-VALID]",
+  "case_id": "API-AUTH-ENT-VALID",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-05",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-ROLE-ENT-CLERK]",
+  "case_id": "API-ROLE-ENT-CLERK",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-05",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-ROLE-ENT-MANAGER]",
+  "case_id": "API-ROLE-ENT-MANAGER",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-05",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-METH-ENT-PUT]",
+  "case_id": "API-METH-ENT-PUT",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-11",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-05",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-AUTH-TRX-NONE]",
+  "case_id": "API-AUTH-TRX-NONE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-09",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-AUTH-TRX-INVALID]",
+  "case_id": "API-AUTH-TRX-INVALID",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-09",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-AUTH-TRX-VALID]",
+  "case_id": "API-AUTH-TRX-VALID",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-09",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-ROLE-TRX-CLERK]",
+  "case_id": "API-ROLE-TRX-CLERK",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-09",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-ROLE-TRX-MANAGER]",
+  "case_id": "API-ROLE-TRX-MANAGER",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-09",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-METH-TRX-PUT]",
+  "case_id": "API-METH-TRX-PUT",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-11",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "FR-09",
+   "FR-11"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-AUTH-UNT-NONE]",
+  "case_id": "API-AUTH-UNT-NONE",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-04",
+   "FR-09",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-AUTH-UNT-INVALID]",
+  "case_id": "API-AUTH-UNT-INVALID",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-04",
+   "FR-09",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-AUTH-UNT-VALID]",
+  "case_id": "API-AUTH-UNT-VALID",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-04",
+   "FR-09",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-ROLE-UNT-CLERK]",
+  "case_id": "API-ROLE-UNT-CLERK",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-04",
+   "FR-09",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-ROLE-UNT-MANAGER]",
+  "case_id": "API-ROLE-UNT-MANAGER",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-04",
+   "FR-09",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_protocol[API-METH-UNT-PUT]",
+  "case_id": "API-METH-UNT-PUT",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-11",
+  "markers": [
+   "api",
+   "generated"
+  ],
+  "requirements": [
+   "BR-04",
+   "FR-09",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_generated_cases.py::test_generated_data_matches_spec",
+  "case_id": null,
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api"
+  ],
+  "requirements": []
+ },
+ {
+  "nodeid": "tests/api/test_rules_and_security.py::test_rule_rejection_message_and_no_change[API-RR-01]",
+  "case_id": "API-RR-01",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "rule"
+  ],
+  "requirements": [
+   "FR-03",
+   "BR-01"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_rules_and_security.py::test_rule_rejection_message_and_no_change[API-RR-02]",
+  "case_id": "API-RR-02",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "rule"
+  ],
+  "requirements": [
+   "FR-03"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_rules_and_security.py::test_rule_rejection_message_and_no_change[API-RR-03]",
+  "case_id": "API-RR-03",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "rule"
+  ],
+  "requirements": [
+   "FR-06",
+   "BR-01"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_rules_and_security.py::test_rule_rejection_message_and_no_change[API-RR-04]",
+  "case_id": "API-RR-04",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "rule"
+  ],
+  "requirements": [
+   "FR-06",
+   "FR-08"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_rules_and_security.py::test_rule_rejection_message_and_no_change[API-RR-05]",
+  "case_id": "API-RR-05",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "rule"
+  ],
+  "requirements": [
+   "FR-06"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_rules_and_security.py::test_rule_rejection_message_and_no_change[API-RR-06]",
+  "case_id": "API-RR-06",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "rule"
+  ],
+  "requirements": [
+   "FR-03"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_rules_and_security.py::test_rule_rejection_message_and_no_change[API-RR-11]",
+  "case_id": "API-RR-11",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "rule"
+  ],
+  "requirements": [
+   "FR-01"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_rules_and_security.py::test_rule_rejection_message_and_no_change[API-RR-12]",
+  "case_id": "API-RR-12",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "rule"
+  ],
+  "requirements": [
+   "FR-06",
+   "BR-01"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_rules_and_security.py::test_purchase_at_non_existing_location_with_due_date",
+  "case_id": "API-RR-07",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-05",
+  "markers": [
+   "api",
+   "rule"
+  ],
+  "requirements": [
+   "FR-03",
+   "FR-01"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_rules_and_security.py::test_unknown_stock_entry_gives_meaningful_error",
+  "case_id": "API-RR-08",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-14",
+  "markers": [
+   "api",
+   "rule"
+  ],
+  "requirements": [
+   "FR-08"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_rules_and_security.py::test_label_per_unit_with_fractional_amount",
+  "case_id": "API-RR-09",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-12",
+  "markers": [
+   "api",
+   "rule"
+  ],
+  "requirements": [
+   "FR-01"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_rules_and_security.py::test_consume_more_than_selected_entry_holds",
+  "case_id": "API-RR-13",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-16",
+  "markers": [
+   "api",
+   "rule"
+  ],
+  "requirements": [
+   "FR-08",
+   "FR-06",
+   "BR-01"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_rules_and_security.py::test_tare_zero_consume_gives_meaningful_error",
+  "case_id": "API-RR-10",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-14",
+  "markers": [
+   "api",
+   "rule"
+  ],
+  "requirements": [
+   "BR-03"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_rules_and_security.py::test_handled_400_reveals_no_internals",
+  "case_id": "API-SEC-01",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "security"
+  ],
+  "requirements": [
+   "FR-03"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_rules_and_security.py::test_bad_content_type_reveals_no_internals",
+  "case_id": "API-SEC-02",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-02",
+  "markers": [
+   "api",
+   "security"
+  ],
+  "requirements": [
+   "FR-03"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_rules_and_security.py::test_forbidden_reveals_no_internals",
+  "case_id": "API-SEC-03",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-02",
+  "markers": [
+   "api",
+   "security"
+  ],
+  "requirements": [
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_rules_and_security.py::test_server_error_reveals_no_internals",
+  "case_id": "API-SEC-04",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-02",
+  "markers": [
+   "api",
+   "security"
+  ],
+  "requirements": [
+   "FR-03"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_rules_and_security.py::test_database_error_reveals_no_internals",
+  "case_id": "API-SEC-10",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-02",
+  "markers": [
+   "api",
+   "security"
+  ],
+  "requirements": [
+   "FR-03"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_rules_and_security.py::test_api_key_in_query_string_is_accepted",
+  "case_id": "API-SEC-05",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "security"
+  ],
+  "requirements": [
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_rules_and_security.py::test_401_has_json_error_body",
+  "case_id": "API-SEC-06",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-15",
+  "markers": [
+   "api",
+   "security"
+  ],
+  "requirements": [
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_rules_and_security.py::test_invalid_key_cannot_write",
+  "case_id": "API-SEC-07",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "security"
+  ],
+  "requirements": [
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_rules_and_security.py::test_unknown_api_route_is_404",
+  "case_id": "API-SEC-08",
+  "outcome": "xfailed",
+  "known_defect": "D-A2-11",
+  "markers": [
+   "api",
+   "security"
+  ],
+  "requirements": []
+ },
+ {
+  "nodeid": "tests/api/test_rules_and_security.py::test_html_in_note_is_sanitised",
+  "case_id": "API-SEC-09",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "security"
+  ],
+  "requirements": [
+   "FR-01"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_state_transitions.py::test_active_purchase_to_undone",
+  "case_id": "API-ST-01",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "state_transition"
+  ],
+  "requirements": [
+   "BR-04",
+   "FR-09"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_state_transitions.py::test_undone_booking_cannot_be_undone_again",
+  "case_id": "API-ST-02",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "state_transition"
+  ],
+  "requirements": [
+   "BR-04",
+   "FR-09"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_state_transitions.py::test_active_consume_to_undone_restores_stock",
+  "case_id": "API-ST-03",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "state_transition"
+  ],
+  "requirements": [
+   "BR-04",
+   "FR-09",
+   "FR-05"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_state_transitions.py::test_purchase_with_dependent_consume_cannot_be_undone",
+  "case_id": "API-ST-04",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "state_transition"
+  ],
+  "requirements": [
+   "BR-04",
+   "FR-09"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_state_transitions.py::test_purchase_with_correlated_later_booking_cannot_be_undone",
+  "case_id": "API-ST-05",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "state_transition"
+  ],
+  "requirements": [
+   "BR-04",
+   "FR-09"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_state_transitions.py::test_undo_transaction_then_again",
+  "case_id": "API-ST-06",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "state_transition"
+  ],
+  "requirements": [
+   "BR-04",
+   "FR-09"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_state_transitions.py::test_undo_booking_of_undone_transaction",
+  "case_id": "API-ST-07",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "state_transition"
+  ],
+  "requirements": [
+   "BR-04",
+   "FR-09"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_state_transitions.py::test_partially_undone_transaction_then_undo_rest",
+  "case_id": "API-ST-08",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "state_transition"
+  ],
+  "requirements": [
+   "BR-04",
+   "FR-09",
+   "FR-05"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_state_transitions.py::test_clerk_cannot_undo",
+  "case_id": "API-ST-10",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "state_transition"
+  ],
+  "requirements": [
+   "BR-04",
+   "FR-10"
+  ]
+ },
+ {
+  "nodeid": "tests/api/test_state_transitions.py::test_undo_non_existing_booking",
+  "case_id": "API-ST-11",
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "api",
+   "state_transition"
+  ],
+  "requirements": [
+   "BR-04"
+  ]
+ },
+ {
+  "nodeid": "tests/unit/test_generator.py::test_bva_exclusive_minimum_three_points",
+  "case_id": null,
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "unit"
+  ],
+  "requirements": []
+ },
+ {
+  "nodeid": "tests/unit/test_generator.py::test_bva_inclusive_min_and_max",
+  "case_id": null,
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "unit"
+  ],
+  "requirements": []
+ },
+ {
+  "nodeid": "tests/unit/test_generator.py::test_bva_exclusive_maximum",
+  "case_id": null,
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "unit"
+  ],
+  "requirements": []
+ },
+ {
+  "nodeid": "tests/unit/test_generator.py::test_bva_dynamic_maximum_uses_runtime_placeholder",
+  "case_id": null,
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "unit"
+  ],
+  "requirements": []
+ },
+ {
+  "nodeid": "tests/unit/test_generator.py::test_bva_date_maximum",
+  "case_id": null,
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "unit"
+  ],
+  "requirements": []
+ },
+ {
+  "nodeid": "tests/unit/test_generator.py::test_bva_relative_date_today",
+  "case_id": null,
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "unit"
+  ],
+  "requirements": []
+ },
+ {
+  "nodeid": "tests/unit/test_generator.py::test_ep_enum_boolean_nullable_and_date_classes",
+  "case_id": null,
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "unit"
+  ],
+  "requirements": []
+ },
+ {
+  "nodeid": "tests/unit/test_generator.py::test_ep_type_classes_for_numbers_and_path",
+  "case_id": null,
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "unit"
+  ],
+  "requirements": []
+ },
+ {
+  "nodeid": "tests/unit/test_generator.py::test_domain_invalid_value_flips_bva_validity",
+  "case_id": null,
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "unit"
+  ],
+  "requirements": []
+ },
+ {
+  "nodeid": "tests/unit/test_generator.py::test_bva_can_be_disabled_and_inputs_skipped",
+  "case_id": null,
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "unit"
+  ],
+  "requirements": []
+ },
+ {
+  "nodeid": "tests/unit/test_generator.py::test_required_field_omission_case",
+  "case_id": null,
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "unit"
+  ],
+  "requirements": []
+ },
+ {
+  "nodeid": "tests/unit/test_generator.py::test_expected_status_from_validity_and_roles",
+  "case_id": null,
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "unit"
+  ],
+  "requirements": []
+ },
+ {
+  "nodeid": "tests/unit/test_generator.py::test_content_type_cases_only_for_operations_with_body",
+  "case_id": null,
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "unit"
+  ],
+  "requirements": []
+ },
+ {
+  "nodeid": "tests/unit/test_generator.py::test_one_changed_input_per_case",
+  "case_id": null,
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "unit"
+  ],
+  "requirements": []
+ },
+ {
+  "nodeid": "tests/unit/test_generator.py::test_deterministic_and_unique_ids",
+  "case_id": null,
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "unit"
+  ],
+  "requirements": []
+ },
+ {
+  "nodeid": "tests/unit/test_generator.py::test_committed_generated_file_is_up_to_date",
+  "case_id": null,
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "unit"
+  ],
+  "requirements": []
+ },
+ {
+  "nodeid": "tests/unit/test_generator.py::test_every_spec_input_is_generated_or_explicitly_skipped",
+  "case_id": null,
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "unit"
+  ],
+  "requirements": []
+ },
+ {
+  "nodeid": "tests/unit/test_generator.py::test_known_defect_patterns_all_match_something",
+  "case_id": null,
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "unit"
+  ],
+  "requirements": []
+ },
+ {
+  "nodeid": "tests/unit/test_generator.py::test_valid_example_breaking_a_new_limit_becomes_invalid",
+  "case_id": null,
+  "outcome": "passed",
+  "known_defect": null,
+  "markers": [
+   "unit"
+  ],
+  "requirements": []
+ }
+]

@@ -1,0 +1,52 @@
+E       AssertionError: state changed: 0.0 -> 1.0
+E       assert (1.0 == 0.0)
+E       AssertionError: No transaction was found by the given transaction id
+E       assert 'transaction' not in 'no transact...ansaction id'
+E         
+E         'transaction' is contained here:
+E           no transaction was found by the given transaction id
+E       AssertionError: 200: stock_amount 2.0 for amount 2.5
+E       assert (200 == 400 or 2.0 == 2.5)
+E       AssertionError: status 200; requested 7 from an entry holding 5, consumed 5.0; body [{"id":5,"product_id":1,"amount":-5,"best_before_date":"2031-01-01","purchased_date":"2026-11-29","used_date":"2026-11-29","spoiled":0,"stock_id":"6b0bf71b586c8","transaction_type":"consume","price":n
+E       assert ((200 == 400) or (200 == 200 and 5.0 == 7))
+E       AssertionError: No transaction was found by the given transaction id
+E       assert 'transaction' not in 'no transact...ansaction id'
+E         
+E         'transaction' is contained here:
+E           no transaction was found by the given transaction id
+E       AssertionError: {"error_message":"Bad Content-Type","error_details":{"stack_trace":"#0 E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\controllers\\Api\\StockApiController.php(89): Grocy\\Controllers\\Api\\BaseApiController->GetParsedAndFilteredRequestBody(Object(Slim\\Http\\ServerRequest))\
+E       assert not <re.Match object; span=(37, 50), match='error_details'>
+E       AssertionError: {"error_message":"Permission missing: STOCK_CONSUME","error_details":{"stack_trace":"#0 E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\controllers\\Api\\StockApiController.php(259): Grocy\\Controllers\\Users\\User::CheckPermission(Object(Slim\\Http\\ServerRequest), 'STOCK_CO
+E       assert not <re.Match object; span=(54, 67), match='error_details'>
+E       AssertionError: 500: {"error_message":"Grocy\\Services\\StockService::AddProduct(): Argument #2 ($amount) must be of type float, string given, called in E:\\Fast_University\\Semester 6\\SQE\\Final_Project\\grocy-sqe-project\\controllers\\Api\\StockApiController.php on line 151","error_details":{"stack_trace":"#0 E:\\Fas
+E       assert not <re.Match object; span=(132, 136), match='E:\\\\'>
+E       AssertionError: {"error_message":"SQLSTATE[HY000]: General error: 1 table stock_log has no column named note_id"}
+E       assert not <re.Match object; span=(18, 26), match='SQLSTATE'>
+E       AssertionError: Content-Type='text/html; charset=UTF-8' body=''
+E       assert (False)
+E       AssertionError: 200 ''
+E       AssertionError: undo allowed (204); stock now 0.0
+E       AssertionError: second request -> 200; bookings=2 stock=20.0
+E       assert (2 == 1)
+E       AssertionError: second request -> 200; bookings=3 stock=3.0
+E       assert (3 == 2)
+E       AssertionError: undo -> 204; stock_amount=0.0 but active bookings sum to -4.0
+E       assert (204 == 400)
+E       AssertionError: tare: new gross > current gross -> nothing to consume, reject: got <Response 200 '[{"id":3,"product_id":5,"amount":-100,"best_before_date":"2999-12-31","purchased_date":"2026-11-29","used_date":"2026-11-29","spoiled":0,"stock_id":"6b0beffdda328","transaction_type":"consume","price":0.01,"undone":0,"undone
+FAILED tests\team\api\tests\api\test_rules_and_security.py::test_purchase_at_non_existing_location_with_due_date
+FAILED tests\team\api\tests\api\test_rules_and_security.py::test_unknown_stock_entry_gives_meaningful_error
+FAILED tests\team\api\tests\api\test_rules_and_security.py::test_label_per_unit_with_fractional_amount
+FAILED tests\team\api\tests\api\test_rules_and_security.py::test_consume_more_than_selected_entry_holds
+FAILED tests\team\api\tests\api\test_rules_and_security.py::test_tare_zero_consume_gives_meaningful_error
+FAILED tests\team\api\tests\api\test_rules_and_security.py::test_bad_content_type_reveals_no_internals
+FAILED tests\team\api\tests\api\test_rules_and_security.py::test_forbidden_reveals_no_internals
+FAILED tests\team\api\tests\api\test_rules_and_security.py::test_server_error_reveals_no_internals
+FAILED tests\team\api\tests\api\test_rules_and_security.py::test_database_error_reveals_no_internals
+FAILED tests\team\api\tests\api\test_rules_and_security.py::test_401_has_json_error_body
+FAILED tests\team\api\tests\api\test_rules_and_security.py::test_unknown_api_route_is_404
+FAILED tests\team\api\tests\api\test_state_transitions.py::test_purchase_with_dependent_consume_cannot_be_undone
+FAILED tests\team\api\tests\api\test_duplicates_and_crossflow.py::test_identical_purchase_sent_twice
+FAILED tests\team\api\tests\api\test_duplicates_and_crossflow.py::test_identical_consume_sent_twice
+FAILED tests\team\api\tests\api\test_duplicates_and_crossflow.py::test_undo_purchase_after_partial_consume_keeps_journal_consistent
+FAILED tests\team\api\tests\api\test_decision_tables.py::test_br03_tare_weight[API-DT-BR03-C4]
+16 failed, 83 deselected in 13.67s

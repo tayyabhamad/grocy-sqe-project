@@ -1,0 +1,28 @@
+--- baseline.yaml
++++ changed.yaml
+@@ -1,7 +1,7 @@
+ openapi: 3.1.0
+ info:
+   title: Grocy stock workflows API (W1 Purchase / W2 Consume / Undo) - SQE test contract
+-  version: 4.7.1-sqe.1
++  version: 4.7.1-sqe.1-demo
+   description: |
+     Our own, verified contract for the eight Grocy 4.7.1 endpoints used by workflows W1 (purchase)
+     and W2 (consume) - see docs/sqe/00-test-basis.md (FR-01..FR-11, BR-01..BR-04).
+@@ -87,6 +87,7 @@
+                 amount:
+                   type: number
+                   exclusiveMinimum: 0
++                  maximum: 1000          # DEMO CHANGE 1: new business rule - at most 1000 units per purchase
+                   description: Amount in the product's stock quantity unit (gross weight for tare products).
+                   x-sqe-code: AMT
+                   x-sqe-requirements: [FR-01, FR-03, BR-01]
+@@ -119,7 +120,7 @@
+                   x-sqe-observed: "Invalid dates silently replaced by today (D-A2-03)."
+                 price:
+                   type: [number, "null"]
+-                  minimum: 0
++                  exclusiveMinimum: 0    # DEMO CHANGE 2: was "minimum: 0" - free (price 0) purchases no longer allowed
+                   description: Price per stock quantity unit. null => no price.
+                   x-sqe-code: PRICE
+                   x-sqe-requirements: [FR-01]
