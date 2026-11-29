@@ -69,7 +69,9 @@ def setup(s, cfg):
     # so SonarQube reports the complexity of every PHP function. Not gated; used for the hand-calculation check.
     s.call("POST", "/api/projects/create", {"project": CPLX_KEY, "name": "Grocy SQE function complexity"})
     _, profiles = s.call("GET", "/api/qualityprofiles/search", {"language": "php"})
-    sonar_way = next(p for p in profiles["profiles"] if p.get("isBuiltIn") and p["name"] == "Sonar way")
+    builtin = [p for p in profiles["profiles"] if p.get("isBuiltIn")]
+    print("built-in PHP profiles:", [p["name"] for p in builtin])
+    sonar_way = next((p for p in builtin if p.get("isDefault")), builtin[0])
     _, copied = s.call("POST", "/api/qualityprofiles/copy", {"fromKey": sonar_way["key"], "toName": CPLX_PROFILE})
     s.call("POST", "/api/qualityprofiles/activate_rule",
            {"key": copied["key"], "rule": "php:S1541", "params": "threshold=1"})
