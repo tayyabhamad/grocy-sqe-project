@@ -1,0 +1,18 @@
+{
+  "_comment": "Single source of truth for every CI gate threshold. Justification: docs/sqe/area1/ci-quality-gate.md",
+  "coverage": {
+    "methods": ["AddProduct", "ConsumeProduct", "UndoBooking"],
+    "min_line": 100,
+    "min_branch": 100
+  },
+  "mutation": {
+    "min_msi": 0,
+    "min_covered_msi": 0
+  },
+  "sonar_gate": {
+    "name": "SQE Gate",
+    "conditions": [
+      {"metric": "coverage", "op": "LT", "error": "0"}
+    ]
+  }
+}

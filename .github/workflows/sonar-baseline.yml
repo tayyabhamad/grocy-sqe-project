@@ -1,0 +1,54 @@
+# Static analysis of the unmodified baseline (or any ref) with SonarQube Community Build.
+# Manual trigger; the per-PR gate lives in ci.yml.
+name: SonarQube baseline analysis
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Git ref to analyse (default = baseline commit)
+        required: false
+        default: ""
+permissions:
+  contents: read
+jobs:
+  sonarqube-baseline:
+    runs-on: ubuntu-24.04
+    services:
+      sonarqube:
+        image: sonarqube:community
+        ports: ["9000:9000"]
+        env:
+          SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check out the analysed ref (tooling stays from the workflow ref)
+        run: |
+          REF="${{ github.event.inputs.ref }}"
+          if [ -z "$REF" ]; then REF=$(git rev-list --max-parents=0 HEAD); fi
+          echo "Analysing $REF"
+          mkdir -p /tmp/tooling && cp -r tests/team/ci sonar-project.properties /tmp/tooling/
+          git checkout --quiet "$REF"
+          mkdir -p tests/team && rm -rf tests/team/ci && cp -r /tmp/tooling/ci tests/team/ci && cp /tmp/tooling/sonar-project.properties .
+      - name: Prepare SonarQube (password, token, quality gate)
+        run: bash tests/team/ci/sonar_setup.sh
+      - name: Analyse project
+        run: |
+          docker run --rm --network host --user "$(id -u):$(id -g)" \
+            -e SONAR_HOST_URL=http://localhost:9000 -e SONAR_TOKEN -e SONAR_USER_HOME="$GITHUB_WORKSPACE/.sonar" \
+            -v "$GITHUB_WORKSPACE:$GITHUB_WORKSPACE" -w "$GITHUB_WORKSPACE" sonarsource/sonar-scanner-cli \
+            -Dsonar.qualitygate.wait=true -Dsonar.qualitygate.timeout=900
+      - name: Function complexity side analysis (StockService.php)
+        run: |
+          docker run --rm --network host --user "$(id -u):$(id -g)" \
+            -e SONAR_HOST_URL=http://localhost:9000 -e SONAR_TOKEN -e SONAR_USER_HOME="$GITHUB_WORKSPACE/.sonar" \
+            -v "$GITHUB_WORKSPACE:$GITHUB_WORKSPACE" -w "$GITHUB_WORKSPACE" sonarsource/sonar-scanner-cli \
+            -Dsonar.projectKey=grocy-sqe-complexity -Dsonar.sources=services/StockService.php -Dsonar.tests=tests/team/ci \
+            -Dsonar.qualitygate.wait=true -Dsonar.qualitygate.timeout=900 -Dsonar.coverage.exclusions=**/*
+      - name: Export metrics
+        run: python3 tests/team/ci/sonar_admin.py --host http://localhost:9000 --auth "$SONAR_AUTH" report --out build/sonar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sonar-baseline-report
+          path: build/sonar
