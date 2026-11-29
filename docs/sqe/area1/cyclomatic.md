@@ -136,11 +136,13 @@ condition-level count because that is what both tools below report.)
 | Hand count, E − N + 2 (this document) | **22** |
 | Hand count, predicates + 1 (this document) | **22** |
 | php-code-coverage 14.5.2 "CCN" (Cobertura `complexity`, `build/coverage/cobertura.xml`, run 2026-11-29) | **22** |
-| SonarQube value | **<to be filled from CI>** |
+| SonarQube Community Build 26.11, rule `php:S1541` with threshold 1 (side project `grocy-sqe-complexity`, [baseline report](../evidence/area1/sonar-baseline/sonar-report.json), function at L1485) | **22** |
 
 The php-code-coverage figure is read from the real coverage run saved in
 `docs/sqe/evidence/area1/coverage/cobertura.xml` (`<method name="UndoBooking" ... complexity="22">`).
-For comparison the same report gives AddProduct 29, ConsumeProduct 24, UndoTransaction 3.
+For comparison the same report gives AddProduct 29, ConsumeProduct 24, UndoTransaction 3. SonarQube reports the same values for AddProduct (29) and ConsumeProduct (24).
+
+**Comparison.** The hand calculation (E − N + 2 = 63 − 43 + 2 = 22, and decision points + 1 = 21 + 1 = 22), php-code-coverage and SonarQube all give **22**. They agree because SonarQube, like our hand count, counts every `&&` / `||` condition and every loop as a decision point. Counting each compound `if` as a single decision would give 17, which is the classic McCabe decision count. The difference of 5 is exactly the 5 extra conditions inside the three compound decisions.
 
 ## 4. Basis paths (22 linearly independent paths) and the tests that execute them
 

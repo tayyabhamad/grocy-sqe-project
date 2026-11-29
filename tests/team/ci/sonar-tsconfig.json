@@ -1,0 +1,14 @@
+{
+  "//": "Fixed TypeScript program for SonarQube's JS/TS analyser, used by BOTH the baseline and the PR analyses so their bug counts are comparable (docs/sqe/area1/static-analysis.md, 'Measurement consistency').",
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": false,
+    "noEmit": true,
+    "target": "ES2022",
+    "module": "nodenext",
+    "skipLibCheck": true,
+    "types": []
+  },
+  "include": ["../../../public/js/**/*.js", "../../../public/viewjs/**/*.js", "../**/*.ts"],
+  "exclude": ["../node_modules", "../**/node_modules"]
+}
