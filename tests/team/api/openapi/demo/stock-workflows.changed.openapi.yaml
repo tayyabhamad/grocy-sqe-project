@@ -1,0 +1,636 @@
+openapi: 3.1.0
+info:
+  title: Grocy stock workflows API (W1 Purchase / W2 Consume / Undo) - SQE test contract
+  version: 4.7.1-sqe.1-demo
+  description: |
+    Our own, verified contract for the eight Grocy 4.7.1 endpoints used by workflows W1 (purchase)
+    and W2 (consume) - see docs/sqe/00-test-basis.md (FR-01..FR-11, BR-01..BR-04).
+
+    * Upstream's grocy.openapi.json was used as a starting point; discrepancies found while
+      verifying against the running app are listed in docs/sqe/area2/openapi-verification.md.
+    * Every constraint here is the INTENDED contract. Where the running app deviates, the
+      deviation is recorded under `x-sqe-observed` and as a defect (D-A2-nn) in
+      docs/sqe/defects/found-area2.md; the tests expect the contract and are marked
+      `known_defect` + xfail(strict) for those cases.
+    * Grocy reports every handled error with HTTP 400 and `{"error_message": "..."}`.
+      Not-found and rule violations also use 400 (weakness W-01, not a test failure).
+
+    Test-design extensions read by tests/team/api/generator/generate.py:
+      x-sqe-code              short code used in generated test-case ids (operation / field)
+      x-sqe-requirements      FR/BR ids covered by the operation / field
+      x-sqe-base              valid base request (path params + body); each generated case changes ONE input
+      x-sqe-setup             calls executed before each case (after the golden-DB reset)
+      x-sqe-target-product    product whose shared record is read back before/after each case
+      x-sqe-roles             expected status per role for the base request
+      x-sqe-valid             extra valid equivalence classes [{name, value}]
+      x-sqe-invalid           extra invalid (domain) classes [{name, value, status?}]
+      x-sqe-invalid-types     JSON types to use as invalid type classes (default depends on type)
+      x-sqe-domain-invalid    {value: reason} - values that satisfy the schema but are invalid for the seed data
+      x-sqe-step              BVA step for numbers (default 1 for integer, 0.01 for number)
+      x-sqe-bva               false = no boundary analysis for this input (reason in x-sqe-bva-reason)
+      x-sqe-dynamic-maximum   limit only known at run time, e.g. {source: stock_amount} (BR-01)
+      formatMinimum / formatMaximum   date limits (ajv-formats keywords)
+      x-sqe-stored-as         field of the returned booking that must equal the sent value
+      x-sqe-skip              input excluded from generation (reason given)
+servers:
+  - url: http://127.0.0.1:18081/api
+    description: Isolated test instance "api" (grocyctl.py up api 18081)
+security:
+  - ApiKeyAuth: []
+
+tags:
+  - name: W1-purchase
+  - name: W2-consume
+  - name: shared-record
+  - name: undo
+
+paths:
+  /stock/products/{productId}/add:
+    post:
+      operationId: addProduct
+      tags: [W1-purchase]
+      summary: Purchase - add an amount of a product to stock (W1)
+      description: |
+        Creates one stock entry (or one per unit when stock_label_type = 2) and one `stock_log`
+        booking per entry. Without best_before_date the due date is derived from the product (BR-02).
+        For tare-weight products `amount` is the GROSS weight; posted = gross - tare - current stock (BR-03).
+        Requires permission STOCK_PURCHASE (FR-10).
+      x-sqe-code: ADD
+      x-sqe-requirements: [FR-01, FR-02, FR-03, FR-04, FR-10, BR-01]
+      x-sqe-base:
+        path: {productId: 1}
+        body: {amount: 2}
+      x-sqe-target-product: {path: productId, fallback: 1}
+      x-sqe-roles: {manager: 200, clerk: 200}
+      parameters:
+        - name: productId
+          in: path
+          required: true
+          description: Id of an existing, ACTIVE product.
+          schema: {type: integer, minimum: 1}
+          x-sqe-code: PID
+          x-sqe-requirements: [FR-01, FR-03]
+          x-sqe-valid:
+            - {name: active-product-mouse, value: 2}
+          x-sqe-invalid:
+            - {name: non-existing-product, value: 999999}
+            - {name: inactive-product, value: 6}
+          x-sqe-invalid-types: [string, decimal]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [amount]
+              properties:
+                amount:
+                  type: number
+                  exclusiveMinimum: 0
+                  maximum: 1000          # DEMO CHANGE 1: new business rule - at most 1000 units per purchase
+                  description: Amount in the product's stock quantity unit (gross weight for tare products).
+                  x-sqe-code: AMT
+                  x-sqe-requirements: [FR-01, FR-03, BR-01]
+                  x-sqe-step: 0.01
+                  x-sqe-valid:
+                    - {name: fractional-amount, value: 2.5}
+                    - {name: very-large-amount, value: 1.0e+300}
+                  x-sqe-observed: "No upper bound: 1e300 is stored; JSON 1e400 -> HTTP 500 (D-A2-01); true -> 1 (D-A2-03)."
+                best_before_date:
+                  type: [string, "null"]
+                  format: date
+                  formatMaximum: "2999-12-31"
+                  description: Due date (YYYY-MM-DD). 2999-12-31 means "never overdue". Omitted/null => default from BR-02.
+                  x-sqe-code: BBD
+                  x-sqe-requirements: [FR-01, FR-02]
+                  x-sqe-stored-as: best_before_date
+                  x-sqe-valid:
+                    - {name: normal-date, value: "2030-06-15"}
+                    - {name: leap-day, value: "2028-02-29"}
+                  x-sqe-observed: "Invalid dates are silently replaced by the BR-02 default (HTTP 200, D-A2-03); dates after 2999-12-31 accepted (D-A2-04)."
+                purchased_date:
+                  type: [string, "null"]
+                  format: date
+                  description: Purchase date (YYYY-MM-DD). Omitted/null => today (server time zone).
+                  x-sqe-code: PDATE
+                  x-sqe-requirements: [FR-01]
+                  x-sqe-stored-as: purchased_date
+                  x-sqe-valid:
+                    - {name: past-date, value: "2026-01-15"}
+                  x-sqe-observed: "Invalid dates silently replaced by today (D-A2-03)."
+                price:
+                  type: [number, "null"]
+                  exclusiveMinimum: 0    # DEMO CHANGE 2: was "minimum: 0" - free (price 0) purchases no longer allowed
+                  description: Price per stock quantity unit. null => no price.
+                  x-sqe-code: PRICE
+                  x-sqe-requirements: [FR-01]
+                  x-sqe-stored-as: price
+                  x-sqe-valid:
+                    - {name: normal-price, value: 2.5}
+                  x-sqe-observed: "Negative prices stored (D-A2-04); non-numeric price silently dropped (D-A2-03)."
+                location_id:
+                  type: [integer, "null"]
+                  minimum: 1
+                  description: Existing, active location. Omitted/null => product default location.
+                  x-sqe-code: LOC
+                  x-sqe-requirements: [FR-01, FR-02]
+                  x-sqe-stored-as: location_id
+                  x-sqe-valid:
+                    - {name: non-freezer-location, value: 3}
+                    - {name: freezer-location, value: 5}
+                  x-sqe-invalid:
+                    - {name: non-existing-location, value: 999}
+                  x-sqe-domain-invalid: {1: "location id 1 does not exist in the seed data"}
+                  x-sqe-observed: "Existence only checked when best_before_date is omitted (D-A2-05); non-numeric ignored (D-A2-03)."
+                shopping_location_id:
+                  type: [integer, "null"]
+                  minimum: 1
+                  description: Existing store (shopping location). Omitted/null => none.
+                  x-sqe-code: SLOC
+                  x-sqe-requirements: [FR-01]
+                  x-sqe-stored-as: shopping_location_id
+                  x-sqe-valid: []
+                  x-sqe-invalid:
+                    - {name: non-existing-store, value: 999}
+                  x-sqe-bva: false
+                  x-sqe-bva-reason: The seed data contains no shopping locations, so every id >= 1 is non-existing; EP on existence covers the limit.
+                  x-sqe-invalid-types: [string]
+                  x-sqe-observed: "No existence check: 999 stored (D-A2-05)."
+                transaction_type:
+                  type: string
+                  enum: [purchase, inventory-correction, self-production]
+                  default: purchase
+                  x-sqe-code: TTYPE
+                  x-sqe-requirements: [FR-01]
+                  x-sqe-stored-as: transaction_type
+                  x-sqe-invalid:
+                    - {name: consume-type-not-allowed-for-add, value: consume}
+                  x-sqe-invalid-types: [integer]
+                stock_label_type:
+                  type: integer
+                  minimum: 0
+                  maximum: 2
+                  default: 0
+                  description: 0 = no label, 1 = single label, 2 = one label (and one stock entry) per unit.
+                  x-sqe-code: LABEL
+                  x-sqe-requirements: [FR-01]
+                  x-sqe-valid:
+                    - {name: no-label, value: 0}
+                    - {name: single-label, value: 1}
+                    - {name: label-per-unit, value: 2}
+                  x-sqe-invalid-types: [string]
+                  x-sqe-observed: "Out-of-range values accepted and treated as 0 (D-A2-04); 2 with fractional amount truncates (D-A2-12)."
+                note:
+                  type: [string, "null"]
+                  description: Free-text note stored on the stock entry and booking (HTML is sanitised).
+                  x-sqe-code: NOTE
+                  x-sqe-requirements: [FR-01]
+                  x-sqe-stored-as: note
+                  x-sqe-valid:
+                    - {name: plain-text, value: "Delivered by SQE supplier"}
+                  x-sqe-invalid-types: [array]
+                  x-sqe-observed: "Array -> 400 with a raw SQLSTATE message naming a DB column (D-A2-02)."
+            example: {amount: 10, best_before_date: "2030-06-15", price: 2.5, location_id: 3, transaction_type: purchase}
+      responses:
+        "200":
+          description: Bookings created by this purchase (one per stock entry), all with the same transaction_id.
+          content:
+            application/json:
+              schema:
+                type: array
+                minItems: 1
+                items: {$ref: "#/components/schemas/StockLogEntry"}
+        "400": {$ref: "#/components/responses/Error400"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "500": {$ref: "#/components/responses/Error500"}
+
+  /stock/products/{productId}/consume:
+    post:
+      operationId: consumeProduct
+      tags: [W2-consume]
+      summary: Consume - remove an amount of a product from stock (W2)
+      description: |
+        Removes stock first-due-first-out (opened entries first), writing one `consume` booking per
+        touched stock entry. Rejected when amount > available stock (total, at location_id, or in
+        stock_entry_id) (BR-01, FR-06). Requires permission STOCK_CONSUME (FR-10).
+      x-sqe-code: CON
+      x-sqe-requirements: [FR-05, FR-06, FR-07, FR-08, FR-10, BR-01]
+      x-sqe-setup:
+        - {op: addProduct, path: {productId: 1}, body: {amount: 10, location_id: 3, best_before_date: "2030-01-01", price: 1}}
+      x-sqe-base:
+        path: {productId: 1}
+        body: {amount: 1}
+      x-sqe-target-product: {path: productId, fallback: 1}
+      x-sqe-roles: {manager: 200, clerk: 403}
+      parameters:
+        - name: productId
+          in: path
+          required: true
+          description: Id of an existing, active product that has stock.
+          schema: {type: integer, minimum: 1}
+          x-sqe-code: PID
+          x-sqe-requirements: [FR-05, FR-06]
+          x-sqe-valid:
+            - {name: active-product-with-stock-mouse, value: 2}
+          x-sqe-invalid:
+            - {name: non-existing-product, value: 999999}
+            - {name: inactive-product, value: 6}
+            - {name: product-without-stock, value: 3}
+          x-sqe-invalid-types: [string, decimal]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [amount]
+              properties:
+                amount:
+                  type: number
+                  exclusiveMinimum: 0
+                  x-sqe-dynamic-maximum: {source: stock_amount, inclusive: true}
+                  description: Amount to remove; must be > 0 and <= available stock (BR-01).
+                  x-sqe-code: AMT
+                  x-sqe-requirements: [FR-05, FR-06, BR-01]
+                  x-sqe-step: 0.01
+                  x-sqe-invalid:
+                    - {name: far-above-stock, value: {$dynamic: stock_amount, offset: 5}}
+                spoiled:
+                  type: boolean
+                  default: false
+                  x-sqe-code: SPOIL
+                  x-sqe-requirements: [FR-07]
+                  x-sqe-stored-as: spoiled
+                location_id:
+                  type: [integer, "null"]
+                  minimum: 1
+                  description: Only stock at this location is considered.
+                  x-sqe-code: LOC
+                  x-sqe-requirements: [FR-08, FR-06]
+                  x-sqe-stored-as: location_id
+                  x-sqe-valid:
+                    - {name: location-with-stock, value: 3}
+                  x-sqe-invalid:
+                    - {name: location-without-stock, value: 2}
+                    - {name: non-existing-location, value: 999}
+                  x-sqe-domain-invalid: {1: "location id 1 does not exist in the seed data", 2: "no stock of the product at location 2 (Fridge)"}
+                  x-sqe-observed: "0 and non-numeric values silently ignored -> consumes from any location (D-A2-03)."
+                stock_entry_id:
+                  type: string
+                  description: stock_id of one stock entry to consume from (FR-08).
+                  x-sqe-code: ENTRY
+                  x-sqe-requirements: [FR-08]
+                  x-sqe-stored-as: stock_id
+                  x-sqe-valid:
+                    - {name: existing-stock-entry, value: {$fixture: stock_entry_id}}
+                  x-sqe-invalid:
+                    - {name: non-existing-stock-entry, value: "sqe-no-such-entry"}
+                  x-sqe-invalid-types: []
+                  x-sqe-observed: "Unknown entry -> 400 'No transaction was found by the given transaction id' (misleading, D-A2-14)."
+                transaction_type:
+                  type: string
+                  enum: [consume, inventory-correction]
+                  default: consume
+                  x-sqe-code: TTYPE
+                  x-sqe-requirements: [FR-05]
+                  x-sqe-stored-as: transaction_type
+                  x-sqe-invalid:
+                    - {name: purchase-type-not-allowed-for-consume, value: purchase}
+                  x-sqe-invalid-types: []
+                  x-sqe-observed: "Field is ignored (controller reads 'transactiontype'), always 'consume' (D-A2-06)."
+                exact_amount:
+                  type: boolean
+                  default: false
+                  description: Tare products only - amount is the net amount to remove instead of the remaining gross.
+                  x-sqe-code: EXACT
+                  x-sqe-requirements: [FR-05, BR-03]
+                  x-sqe-invalid-types: [array]
+                allow_subproduct_substitution:
+                  type: boolean
+                  default: false
+                  x-sqe-code: SUBST
+                  x-sqe-requirements: [FR-05]
+                  x-sqe-invalid-types: [array]
+                recipe_id:
+                  type: [integer, "null"]
+                  x-sqe-skip: Recipes are out of scope (00-test-basis section 7); no recipes in the seed data.
+            example: {amount: 1, spoiled: false, location_id: 3}
+      responses:
+        "200":
+          description: Consume bookings (negative amounts) written for this transaction.
+          content:
+            application/json:
+              schema:
+                type: array
+                minItems: 1
+                items: {$ref: "#/components/schemas/StockLogEntry"}
+        "400": {$ref: "#/components/responses/Error400"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "500": {$ref: "#/components/responses/Error500"}
+
+  /stock/products/{productId}:
+    get:
+      operationId: getProductDetails
+      tags: [shared-record]
+      summary: Read the shared record - product details incl. stock_amount (FR-11)
+      x-sqe-code: PROD
+      x-sqe-requirements: [FR-11]
+      x-sqe-base:
+        path: {productId: 2}
+      x-sqe-target-product: {path: productId, fallback: 2}
+      x-sqe-roles: {manager: 200, clerk: 200}
+      parameters:
+        - name: productId
+          in: path
+          required: true
+          schema: {type: integer, minimum: 1}
+          x-sqe-code: PID
+          x-sqe-requirements: [FR-11]
+          x-sqe-invalid:
+            - {name: non-existing-product, value: 999999}
+            - {name: inactive-product, value: 6}
+          x-sqe-invalid-types: [string, decimal]
+      responses:
+        "200":
+          description: Product details; stock_amount = sum of the product's stock entries.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/ProductDetails"}
+        "400": {$ref: "#/components/responses/Error400"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "500": {$ref: "#/components/responses/Error500"}
+
+  /stock/products/{productId}/entries:
+    get:
+      operationId: getProductStockEntries
+      tags: [shared-record]
+      summary: Read the shared record - stock entries of a product in next-use (FIFO) order (FR-11)
+      x-sqe-code: ENT
+      x-sqe-requirements: [FR-11, FR-05]
+      x-sqe-base:
+        path: {productId: 2}
+      x-sqe-target-product: {path: productId, fallback: 2}
+      x-sqe-roles: {manager: 200, clerk: 200}
+      parameters:
+        - name: productId
+          in: path
+          required: true
+          schema: {type: integer, minimum: 1}
+          x-sqe-code: PID
+          x-sqe-requirements: [FR-11]
+          x-sqe-invalid:
+            - {name: non-existing-product, value: 999999}
+            - {name: inactive-product, value: 6}
+          x-sqe-invalid-types: [string, decimal]
+          x-sqe-observed: "Unknown / inactive / 0 product -> 200 [] instead of 400 (D-A2-13)."
+      responses:
+        "200":
+          description: Array of stock entries (empty when the product has no stock).
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: "#/components/schemas/StockEntry"}
+        "400": {$ref: "#/components/responses/Error400"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "500": {$ref: "#/components/responses/Error500"}
+
+  /stock/bookings/{bookingId}:
+    get:
+      operationId: getBooking
+      tags: [shared-record, undo]
+      summary: Read one booking (stock_log row), active or undone
+      x-sqe-code: BKG
+      x-sqe-requirements: [FR-09, FR-11]
+      x-sqe-base:
+        path: {bookingId: {$fixture: active_purchase_booking}}
+      x-sqe-target-product: {fixed: 1}
+      x-sqe-roles: {manager: 200, clerk: 200}
+      parameters:
+        - name: bookingId
+          in: path
+          required: true
+          schema: {type: integer, minimum: 1}
+          x-sqe-code: BID
+          x-sqe-requirements: [FR-09]
+          x-sqe-valid:
+            - {name: undone-booking-is-readable, value: {$fixture: undone_booking}}
+          x-sqe-invalid:
+            - {name: non-existing-booking, value: 999999}
+          x-sqe-invalid-types: [string]
+      responses:
+        "200":
+          description: The booking.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/StockLogEntry"}
+        "400": {$ref: "#/components/responses/Error400"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+
+  /stock/bookings/{bookingId}/undo:
+    post:
+      operationId: undoBooking
+      tags: [undo]
+      summary: Undo one booking - Active -> Undone (BR-04, FR-09)
+      description: |
+        Allowed only for an Active booking without later dependent bookings. Reverts its stock effect
+        and sets undone = 1. Requires permission STOCK_EDIT (manager); no request body.
+      x-sqe-code: UNB
+      x-sqe-requirements: [FR-09, FR-10, BR-04]
+      x-sqe-base:
+        path: {bookingId: {$fixture: active_purchase_booking}}
+      x-sqe-target-product: {fixed: 1}
+      x-sqe-roles: {manager: 204, clerk: 403}
+      parameters:
+        - name: bookingId
+          in: path
+          required: true
+          schema: {type: integer, minimum: 1}
+          x-sqe-code: BID
+          x-sqe-requirements: [FR-09, BR-04]
+          x-sqe-valid:
+            - {name: active-consume-booking, value: {$fixture: active_consume_booking}}
+          x-sqe-invalid:
+            - {name: non-existing-booking, value: 999999}
+            - {name: already-undone-booking, value: {$fixture: undone_booking}}
+          x-sqe-invalid-types: [string]
+      responses:
+        "204": {description: Booking undone (empty body).}
+        "400": {$ref: "#/components/responses/Error400"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+
+  /stock/transactions/{transactionId}:
+    get:
+      operationId: getTransaction
+      tags: [shared-record, undo]
+      summary: Read all bookings of one transaction
+      x-sqe-code: TRX
+      x-sqe-requirements: [FR-09, FR-11]
+      x-sqe-base:
+        path: {transactionId: {$fixture: purchase_transaction}}
+      x-sqe-target-product: {fixed: 1}
+      x-sqe-roles: {manager: 200, clerk: 200}
+      parameters:
+        - name: transactionId
+          in: path
+          required: true
+          description: Transaction id as returned in bookings (PHP uniqid(), 13 lowercase hex characters).
+          schema: {type: string, pattern: "^[0-9a-f]{13}$"}
+          x-sqe-code: TID
+          x-sqe-requirements: [FR-09]
+          x-sqe-invalid:
+            - {name: well-formed-non-existing, value: "0000000000000"}
+          x-sqe-invalid-types: [pattern]
+      responses:
+        "200":
+          description: Bookings of the transaction (active and undone).
+          content:
+            application/json:
+              schema:
+                type: array
+                minItems: 1
+                items: {$ref: "#/components/schemas/StockLogEntry"}
+        "400": {$ref: "#/components/responses/Error400"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+
+  /stock/transactions/{transactionId}/undo:
+    post:
+      operationId: undoTransaction
+      tags: [undo]
+      summary: Undo every active booking of a transaction (BR-04, FR-09)
+      x-sqe-code: UNT
+      x-sqe-requirements: [FR-09, FR-10, BR-04]
+      x-sqe-base:
+        path: {transactionId: {$fixture: purchase_transaction}}
+      x-sqe-target-product: {fixed: 1}
+      x-sqe-roles: {manager: 204, clerk: 403}
+      parameters:
+        - name: transactionId
+          in: path
+          required: true
+          schema: {type: string, pattern: "^[0-9a-f]{13}$"}
+          x-sqe-code: TID
+          x-sqe-requirements: [FR-09, BR-04]
+          x-sqe-valid:
+            - {name: consume-transaction, value: {$fixture: consume_transaction}}
+          x-sqe-invalid:
+            - {name: well-formed-non-existing, value: "0000000000000"}
+            - {name: already-undone-transaction, value: {$fixture: undone_transaction}}
+          x-sqe-invalid-types: [pattern]
+      responses:
+        "204": {description: All bookings of the transaction undone (empty body).}
+        "400": {$ref: "#/components/responses/Error400"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: GROCY-API-KEY
+      description: Per-user API key. Missing or unknown key => 401. (A query parameter of the same name is also accepted.)
+
+  responses:
+    Error400:
+      description: Handled error - validation, business-rule violation (BR-01/BR-03/BR-04) or not found. No state change.
+      content:
+        application/json:
+          schema: {$ref: "#/components/schemas/Error"}
+    Unauthorized:
+      description: Missing or invalid API key. Contract - JSON error body; observed - empty text/html body (D-A2-15).
+    Forbidden:
+      description: Authenticated user lacks the permission (e.g. clerk consuming / undoing). No state change.
+      content:
+        application/json:
+          schema: {$ref: "#/components/schemas/Error"}
+    Error500:
+      description: |
+        NOT part of the intended contract. Observed when a body/path value has a JSON type PHP cannot
+        coerce (TypeError, D-A2-01); the body then contains error_details with a stack trace (D-A2-02).
+      content:
+        application/json:
+          schema: {$ref: "#/components/schemas/Error"}
+
+  schemas:
+    Error:
+      type: object
+      required: [error_message]
+      properties:
+        error_message: {type: string, minLength: 1}
+        error_details:
+          description: Observed on 400 "Bad Content-Type", 403 and 500 responses; must not be present (A-03, D-A2-02).
+          type: object
+          properties:
+            stack_trace: {type: string}
+            file: {type: string}
+            line: {type: integer}
+      x-sqe-contract: error_details must be absent (A-03).
+
+    StockLogEntry:
+      type: object
+      required: [id, product_id, amount, stock_id, transaction_type, transaction_id, undone]
+      properties:
+        id: {type: integer}
+        product_id: {type: integer}
+        amount: {type: number, description: "> 0 for purchase, < 0 for consume"}
+        best_before_date: {type: [string, "null"], format: date}
+        purchased_date: {type: [string, "null"], format: date}
+        used_date: {type: [string, "null"], format: date}
+        spoiled: {type: integer, enum: [0, 1]}
+        stock_id: {type: string}
+        transaction_type:
+          type: string
+          enum: [purchase, consume, inventory-correction, product-opened, self-production, stock-edit-new, stock-edit-old, transfer_from, transfer_to]
+        price: {type: [number, "null"]}
+        undone: {type: integer, enum: [0, 1]}
+        undone_timestamp: {type: [string, "null"]}
+        opened_date: {type: [string, "null"]}
+        location_id: {type: [integer, "null"]}
+        recipe_id: {type: [integer, "null"]}
+        correlation_id: {type: [string, "null"]}
+        transaction_id: {type: string}
+        stock_row_id: {type: [integer, "null"]}
+        shopping_location_id: {type: [integer, "null"]}
+        user_id: {type: integer}
+        row_created_timestamp: {type: string}
+        note: {type: [string, "null"]}
+
+    StockEntry:
+      type: object
+      required: [id, product_id, amount, stock_id, best_before_date, location_id, open]
+      properties:
+        id: {type: integer}
+        product_id: {type: integer}
+        amount: {type: number, exclusiveMinimum: 0}
+        best_before_date: {type: string, format: date}
+        purchased_date: {type: [string, "null"], format: date}
+        stock_id: {type: string}
+        price: {type: [number, "null"]}
+        open: {type: integer, enum: [0, 1]}
+        opened_date: {type: [string, "null"]}
+        location_id: {type: [integer, "null"]}
+        shopping_location_id: {type: [integer, "null"]}
+        note: {type: [string, "null"]}
+        priority: {type: integer}
+        row_created_timestamp: {type: string}
+
+    ProductDetails:
+      type: object
+      required: [product, stock_amount, stock_amount_opened, location]
+      properties:
+        product:
+          type: object
+          required: [id, name, active]
+          properties:
+            id: {type: integer}
+            name: {type: string}
+            active: {type: integer, enum: [1]}
+        stock_amount: {type: number, minimum: 0}
+        stock_amount_opened: {type: number, minimum: 0}
+        next_due_date: {type: [string, "null"]}
+        last_price: {type: [number, "null"]}
+        location: {type: object}
