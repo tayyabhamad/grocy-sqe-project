@@ -27,7 +27,8 @@ body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.2pt; line-heigh
 h1 { font-size: 19pt; border-bottom: 2px solid #2b5797; padding-bottom: 4px; margin-top: 0; color: #1f3d6d; }
 h2 { font-size: 14pt; color: #1f3d6d; margin-top: 18px; }
 h3 { font-size: 11.5pt; color: #2b5797; }
-h4 { font-size: 10.5pt; }
+h4 { font-size: 10.5pt; break-after: avoid; page-break-after: avoid; }
+p:has(> img) { break-inside: avoid; break-before: avoid; page-break-before: avoid; }
 table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 8.6pt; page-break-inside: auto; }
 tr { page-break-inside: avoid; }
 th, td { border: 1px solid #b9c3d3; padding: 3px 5px; vertical-align: top; text-align: left; }
