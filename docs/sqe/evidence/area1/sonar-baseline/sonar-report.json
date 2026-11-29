@@ -1,0 +1,765 @@
+{
+  "server_version": "26.11.0.134175",
+  "project": {
+    "complexity": "4467",
+    "duplicated_lines_density": "13.6",
+    "duplicated_lines": "4187",
+    "functions": "1912",
+    "security_remediation_effort": "50",
+    "classes": "67",
+    "sqale_index": "98",
+    "sqale_rating": "1.0",
+    "bugs": "12",
+    "lines_to_cover": "577",
+    "ncloc": "26286",
+    "reliability_remediation_effort": "56",
+    "line_coverage": "0.0",
+    "coverage": "0.0",
+    "reliability_rating": "5.0",
+    "code_smells": "31",
+    "security_rating": "3.0",
+    "sqale_debt_ratio": "0.0",
+    "security_hotspots": "0",
+    "security_review_rating": "1.0",
+    "uncovered_lines": "577",
+    "cognitive_complexity": "4378",
+    "duplicated_blocks": "326",
+    "files": "169",
+    "vulnerabilities": "3"
+  },
+  "stockservice": {
+    "complexity": "253",
+    "duplicated_lines_density": "0.0",
+    "duplicated_lines": "0",
+    "functions": "37",
+    "security_remediation_effort": "0",
+    "classes": "1",
+    "sqale_index": "0",
+    "sqale_rating": "1.0",
+    "bugs": "0",
+    "test_failures": "0",
+    "lines_to_cover": "577",
+    "ncloc": "1585",
+    "reliability_remediation_effort": "0",
+    "line_coverage": "0.0",
+    "test_errors": "0",
+    "coverage": "0.0",
+    "reliability_rating": "1.0",
+    "code_smells": "0",
+    "security_rating": "1.0",
+    "sqale_debt_ratio": "0.0",
+    "security_hotspots": "0",
+    "security_review_rating": "1.0",
+    "uncovered_lines": "577",
+    "cognitive_complexity": "367",
+    "duplicated_blocks": "0",
+    "files": "1",
+    "vulnerabilities": "0"
+  },
+  "issues": {
+    "types": {
+      "CODE_SMELL": 31,
+      "BUG": 12,
+      "VULNERABILITY": 3
+    },
+    "severities": {
+      "BLOCKER": 32,
+      "MAJOR": 14,
+      "INFO": 0,
+      "MINOR": 0,
+      "CRITICAL": 0
+    },
+    "rules": {
+      "javascript:S2703": 29,
+      "css:S4649": 4,
+      "php:S2077": 2,
+      "javascript:S8786": 2,
+      "javascript:S9383": 2,
+      "php:S5911": 2,
+      "javascript:S1534": 1,
+      "php:S1764": 1,
+      "php:S2245": 1,
+      "javascript:S2189": 1,
+      "javascript:S905": 1
+    }
+  },
+  "quality_gate": {
+    "status": "OK",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "security_rating",
+        "comparator": "GT",
+        "errorThreshold": "3",
+        "actualValue": "3"
+      },
+      {
+        "status": "OK",
+        "metricKey": "sqale_rating",
+        "comparator": "GT",
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "coverage",
+        "comparator": "LT",
+        "errorThreshold": "0",
+        "actualValue": "0.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "duplicated_lines_density",
+        "comparator": "GT",
+        "errorThreshold": "14",
+        "actualValue": "13.6"
+      },
+      {
+        "status": "OK",
+        "metricKey": "bugs",
+        "comparator": "GT",
+        "errorThreshold": "12",
+        "actualValue": "12"
+      },
+      {
+        "status": "OK",
+        "metricKey": "vulnerabilities",
+        "comparator": "GT",
+        "errorThreshold": "3",
+        "actualValue": "3"
+      }
+    ],
+    "ignoredConditions": false,
+    "caycStatus": "over-compliant"
+  },
+  "bugs_and_vulnerabilities": [
+    {
+      "type": "BUG",
+      "severity": "BLOCKER",
+      "rule": "php:S5911",
+      "file": "helpers/WebhookRunner.php",
+      "line": 33,
+      "message": "Create class \"RequestException\" in namespace or check correct import of class",
+      "effort": "5min"
+    },
+    {
+      "type": "BUG",
+      "severity": "MAJOR",
+      "rule": "css:S4649",
+      "file": "public/css/grocy.css",
+      "line": 305,
+      "message": "Missing generic font family",
+      "effort": "1min"
+    },
+    {
+      "type": "BUG",
+      "severity": "MAJOR",
+      "rule": "css:S4649",
+      "file": "public/css/grocy_menu_layout.css",
+      "line": 31,
+      "message": "Missing generic font family",
+      "effort": "1min"
+    },
+    {
+      "type": "BUG",
+      "severity": "MAJOR",
+      "rule": "css:S4649",
+      "file": "public/css/grocy_menu_layout.css",
+      "line": 81,
+      "message": "Missing generic font family",
+      "effort": "1min"
+    },
+    {
+      "type": "BUG",
+      "severity": "MAJOR",
+      "rule": "css:S4649",
+      "file": "public/css/grocy_menu_layout.css",
+      "line": 415,
+      "message": "Missing generic font family",
+      "effort": "1min"
+    },
+    {
+      "type": "BUG",
+      "severity": "BLOCKER",
+      "rule": "javascript:S2189",
+      "file": "public/js/grocy.js",
+      "line": 471,
+      "message": "'repetitions' is not modified in this loop.",
+      "effort": "15min"
+    },
+    {
+      "type": "BUG",
+      "severity": "MAJOR",
+      "rule": "javascript:S9383",
+      "file": "public/js/grocy_uisound.js",
+      "line": 5,
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "effort": "5min"
+    },
+    {
+      "type": "BUG",
+      "severity": "MAJOR",
+      "rule": "javascript:S9383",
+      "file": "public/viewjs/components/camerabarcodescanner.js",
+      "line": 93,
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "effort": "5min"
+    },
+    {
+      "type": "BUG",
+      "severity": "MAJOR",
+      "rule": "javascript:S1534",
+      "file": "public/viewjs/stockreportspendings.js",
+      "line": 36,
+      "message": "Duplicate name 'tooltips'.",
+      "effort": "5min"
+    },
+    {
+      "type": "BUG",
+      "severity": "MAJOR",
+      "rule": "javascript:S905",
+      "file": "public/viewjs/tasks.js",
+      "line": 46,
+      "message": "Expected an assignment or function call and instead saw an expression.",
+      "effort": "10min"
+    },
+    {
+      "type": "VULNERABILITY",
+      "severity": "MAJOR",
+      "rule": "php:S2077",
+      "file": "services/ApplicationService.php",
+      "line": 90,
+      "message": "Make sure that formatting this SQL query is safe here.",
+      "effort": "20min"
+    },
+    {
+      "type": "VULNERABILITY",
+      "severity": "MAJOR",
+      "rule": "php:S2077",
+      "file": "services/ApplicationService.php",
+      "line": 94,
+      "message": "Make sure that formatting this SQL query is safe here.",
+      "effort": "20min"
+    },
+    {
+      "type": "VULNERABILITY",
+      "severity": "MAJOR",
+      "rule": "php:S2245",
+      "file": "services/DemoDataGeneratorService.php",
+      "line": 463,
+      "message": "Make sure that using this pseudorandom number generator is safe here.",
+      "effort": "10min"
+    },
+    {
+      "type": "BUG",
+      "severity": "MAJOR",
+      "rule": "php:S1764",
+      "file": "services/FilesService.php",
+      "line": 54,
+      "message": "Identical sub-expressions on both sides of operator \"&&\"",
+      "effort": "2min"
+    },
+    {
+      "type": "BUG",
+      "severity": "BLOCKER",
+      "rule": "php:S5911",
+      "file": "services/FilesService.php",
+      "line": 70,
+      "message": "Create class \"ImageResizeException\" in namespace or check correct import of class",
+      "effort": "5min"
+    }
+  ],
+  "code_smells_list": [
+    {
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "rule": "javascript:S2703",
+      "file": "public/js/extensions.js",
+      "line": 1,
+      "message": "Add the \"let\", \"const\" or \"var\" keyword to this declaration of \"EmptyElementWhenMatches\" to make it explicit.",
+      "effort": "2min"
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "javascript:S8786",
+      "file": "public/js/extensions.js",
+      "line": 33,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min"
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "rule": "javascript:S2703",
+      "file": "public/js/extensions.js",
+      "line": 36,
+      "message": "Add the \"let\", \"const\" or \"var\" keyword to this declaration of \"GetUriParam\" to make it explicit.",
+      "effort": "2min"
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "rule": "javascript:S2703",
+      "file": "public/js/extensions.js",
+      "line": 41,
+      "message": "Add the \"let\", \"const\" or \"var\" keyword to this declaration of \"i\" to make it explicit.",
+      "effort": "2min"
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "rule": "javascript:S2703",
+      "file": "public/js/extensions.js",
+      "line": 52,
+      "message": "Add the \"let\", \"const\" or \"var\" keyword to this declaration of \"UpdateUriParam\" to make it explicit.",
+      "effort": "2min"
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "rule": "javascript:S2703",
+      "file": "public/js/extensions.js",
+      "line": 59,
+      "message": "Add the \"let\", \"const\" or \"var\" keyword to this declaration of \"RemoveUriParam\" to make it explicit.",
+      "effort": "2min"
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "rule": "javascript:S2703",
+      "file": "public/js/extensions.js",
+      "line": 66,
+      "message": "Add the \"let\", \"const\" or \"var\" keyword to this declaration of \"BoolVal\" to make it explicit.",
+      "effort": "2min"
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "rule": "javascript:S2703",
+      "file": "public/js/extensions.js",
+      "line": 84,
+      "message": "Add the \"let\", \"const\" or \"var\" keyword to this declaration of \"GetFileNameFromPath\" to make it explicit.",
+      "effort": "2min"
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "rule": "javascript:S2703",
+      "file": "public/js/extensions.js",
+      "line": 89,
+      "message": "Add the \"let\", \"const\" or \"var\" keyword to this declaration of \"GetFileExtension\" to make it explicit.",
+      "effort": "2min"
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "rule": "javascript:S2703",
+      "file": "public/js/extensions.js",
+      "line": 102,
+      "message": "Add the \"let\", \"const\" or \"var\" keyword to this declaration of \"FindObjectInArrayByPropertyValue\" to make it explicit.",
+      "effort": "2min"
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "rule": "javascript:S2703",
+      "file": "public/js/extensions.js",
+      "line": 115,
+      "message": "Add the \"let\", \"const\" or \"var\" keyword to this declaration of \"FindAllObjectsInArrayByPropertyValue\" to make it explicit.",
+      "effort": "2min"
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "rule": "javascript:S2703",
+      "file": "public/js/grocy.js",
+      "line": 229,
+      "message": "Add the \"let\", \"const\" or \"var\" keyword to this declaration of \"U\" to make it explicit.",
+      "effort": "2min"
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "rule": "javascript:S2703",
+      "file": "public/js/grocy.js",
+      "line": 236,
+      "message": "Add the \"let\", \"const\" or \"var\" keyword to this declaration of \"__t\" to make it explicit.",
+      "effort": "2min"
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "rule": "javascript:S2703",
+      "file": "public/js/grocy.js",
+      "line": 261,
+      "message": "Add the \"let\", \"const\" or \"var\" keyword to this declaration of \"__n\" to make it explicit.",
+      "effort": "2min"
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "rule": "javascript:S2703",
+      "file": "public/js/grocy.js",
+      "line": 294,
+      "message": "Add the \"let\", \"const\" or \"var\" keyword to this declaration of \"RefreshContextualTimeago\" to make it explicit.",
+      "effort": "2min"
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "rule": "javascript:S2703",
+      "file": "public/js/grocy.js",
+      "line": 430,
+      "message": "Add the \"let\", \"const\" or \"var\" keyword to this declaration of \"jsonData\" to make it explicit.",
+      "effort": "2min"
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "rule": "javascript:S2703",
+      "file": "public/js/grocy.js",
+      "line": 471,
+      "message": "Add the \"let\", \"const\" or \"var\" keyword to this declaration of \"i\" to make it explicit.",
+      "effort": "2min"
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "rule": "javascript:S2703",
+      "file": "public/js/grocy.js",
+      "line": 544,
+      "message": "Add the \"let\", \"const\" or \"var\" keyword to this declaration of \"ResizeResponsiveEmbeds\" to make it explicit.",
+      "effort": "2min"
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "rule": "javascript:S2703",
+      "file": "public/js/grocy.js",
+      "line": 854,
+      "message": "Add the \"let\", \"const\" or \"var\" keyword to this declaration of \"BootstrapComboboxDefaults\" to make it explicit.",
+      "effort": "2min"
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "rule": "javascript:S2703",
+      "file": "public/js/grocy_summernote.js",
+      "line": 9,
+      "message": "Add the \"let\", \"const\" or \"var\" keyword to this declaration of \"$img\" to make it explicit.",
+      "effort": "2min"
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "rule": "javascript:S2703",
+      "file": "public/viewjs/components/datetimepicker.js",
+      "line": 34,
+      "message": "Add the \"let\", \"const\" or \"var\" keyword to this declaration of \"value\" to make it explicit.",
+      "effort": "2min"
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "rule": "javascript:S2703",
+      "file": "public/viewjs/components/datetimepicker2.js",
+      "line": 34,
+      "message": "Add the \"let\", \"const\" or \"var\" keyword to this declaration of \"value\" to make it explicit.",
+      "effort": "2min"
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "rule": "javascript:S2703",
+      "file": "public/viewjs/components/locationpicker.js",
+      "line": 42,
+      "message": "Add the \"let\", \"const\" or \"var\" keyword to this declaration of \"possibleOptionElement\" to make it explicit.",
+      "effort": "2min"
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "javascript:S8786",
+      "file": "public/viewjs/components/productamountpicker.js",
+      "line": 128,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min"
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "rule": "javascript:S2703",
+      "file": "public/viewjs/components/recipepicker.js",
+      "line": 42,
+      "message": "Add the \"let\", \"const\" or \"var\" keyword to this declaration of \"possibleOptionElement\" to make it explicit.",
+      "effort": "2min"
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "rule": "javascript:S2703",
+      "file": "public/viewjs/components/shoppinglocationpicker.js",
+      "line": 42,
+      "message": "Add the \"let\", \"const\" or \"var\" keyword to this declaration of \"possibleOptionElement\" to make it explicit.",
+      "effort": "2min"
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "rule": "javascript:S2703",
+      "file": "public/viewjs/consume.js",
+      "line": 168,
+      "message": "Add the \"let\", \"const\" or \"var\" keyword to this declaration of \"jsonData\" to make it explicit.",
+      "effort": "2min"
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "rule": "javascript:S2703",
+      "file": "public/viewjs/products.js",
+      "line": 90,
+      "message": "Add the \"let\", \"const\" or \"var\" keyword to this declaration of \"jsonData\" to make it explicit.",
+      "effort": "2min"
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "rule": "javascript:S2703",
+      "file": "public/viewjs/quantityunitform.js",
+      "line": 15,
+      "message": "Add the \"let\", \"const\" or \"var\" keyword to this declaration of \"redirectDestination\" to make it explicit.",
+      "effort": "2min"
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "rule": "javascript:S2703",
+      "file": "public/viewjs/stockentryform.js",
+      "line": 20,
+      "message": "Add the \"let\", \"const\" or \"var\" keyword to this declaration of \"price\" to make it explicit.",
+      "effort": "2min"
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "rule": "javascript:S2703",
+      "file": "public/viewjs/stockreportspendings.js",
+      "line": 16,
+      "message": "Add the \"let\", \"const\" or \"var\" keyword to this declaration of \"i\" to make it explicit.",
+      "effort": "2min"
+    }
+  ],
+  "function_complexity_stockservice": [
+    {
+      "file": "services/StockService.php",
+      "line": 21,
+      "function": "AddMissingProductsToShoppingList",
+      "complexity": 5,
+      "message": "The Cyclomatic Complexity of this function \"AddMissingProductsToShoppingList\" is 5 which is greater than 1 authorized."
+    },
+    {
+      "file": "services/StockService.php",
+      "line": 60,
+      "function": "AddOverdueProductsToShoppingList",
+      "complexity": 4,
+      "message": "The Cyclomatic Complexity of this function \"AddOverdueProductsToShoppingList\" is 4 which is greater than 1 authorized."
+    },
+    {
+      "file": "services/StockService.php",
+      "line": 86,
+      "function": "AddExpiredProductsToShoppingList",
+      "complexity": 4,
+      "message": "The Cyclomatic Complexity of this function \"AddExpiredProductsToShoppingList\" is 4 which is greater than 1 authorized."
+    },
+    {
+      "file": "services/StockService.php",
+      "line": 112,
+      "function": "AddProduct",
+      "complexity": 29,
+      "message": "The Cyclomatic Complexity of this function \"AddProduct\" is 29 which is greater than 1 authorized."
+    },
+    {
+      "file": "services/StockService.php",
+      "line": 307,
+      "function": "AddProductToShoppingList",
+      "complexity": 5,
+      "message": "The Cyclomatic Complexity of this function \"AddProductToShoppingList\" is 5 which is greater than 1 authorized."
+    },
+    {
+      "file": "services/StockService.php",
+      "line": 348,
+      "function": "ClearShoppingList",
+      "complexity": 3,
+      "message": "The Cyclomatic Complexity of this function \"ClearShoppingList\" is 3 which is greater than 1 authorized."
+    },
+    {
+      "file": "services/StockService.php",
+      "line": 365,
+      "function": "ConsumeProduct",
+      "complexity": 24,
+      "message": "The Cyclomatic Complexity of this function \"ConsumeProduct\" is 24 which is greater than 1 authorized."
+    },
+    {
+      "file": "services/StockService.php",
+      "line": 526,
+      "function": "EditStockEntry",
+      "complexity": 5,
+      "message": "The Cyclomatic Complexity of this function \"EditStockEntry\" is 5 which is greater than 1 authorized."
+    },
+    {
+      "file": "services/StockService.php",
+      "line": 607,
+      "function": "ExternalBarcodeLookup",
+      "complexity": 14,
+      "message": "The Cyclomatic Complexity of this function \"ExternalBarcodeLookup\" is 14 which is greater than 1 authorized."
+    },
+    {
+      "file": "services/StockService.php",
+      "line": 692,
+      "function": "GetCurrentStock",
+      "complexity": 2,
+      "message": "The Cyclomatic Complexity of this function \"GetCurrentStock\" is 2 which is greater than 1 authorized."
+    },
+    {
+      "file": "services/StockService.php",
+      "line": 707,
+      "function": "GetCurrentStockLocationContent",
+      "complexity": 2,
+      "message": "The Cyclomatic Complexity of this function \"GetCurrentStockLocationContent\" is 2 which is greater than 1 authorized."
+    },
+    {
+      "file": "services/StockService.php",
+      "line": 725,
+      "function": "GetDueProducts",
+      "complexity": 2,
+      "message": "The Cyclomatic Complexity of this function \"GetDueProducts\" is 2 which is greater than 1 authorized."
+    },
+    {
+      "file": "services/StockService.php",
+      "line": 742,
+      "function": "GetMissingProducts",
+      "complexity": 2,
+      "message": "The Cyclomatic Complexity of this function \"GetMissingProducts\" is 2 which is greater than 1 authorized."
+    },
+    {
+      "file": "services/StockService.php",
+      "line": 755,
+      "function": "GetProductDetails",
+      "complexity": 4,
+      "message": "The Cyclomatic Complexity of this function \"GetProductDetails\" is 4 which is greater than 1 authorized."
+    },
+    {
+      "file": "services/StockService.php",
+      "line": 821,
+      "function": "GetProductIdFromBarcode",
+      "complexity": 4,
+      "message": "The Cyclomatic Complexity of this function \"GetProductIdFromBarcode\" is 4 which is greater than 1 authorized."
+    },
+    {
+      "file": "services/StockService.php",
+      "line": 843,
+      "function": "GetProductPriceHistory",
+      "complexity": 3,
+      "message": "The Cyclomatic Complexity of this function \"GetProductPriceHistory\" is 3 which is greater than 1 authorized."
+    },
+    {
+      "file": "services/StockService.php",
+      "line": 866,
+      "function": "GetProductStockEntries",
+      "complexity": 4,
+      "message": "The Cyclomatic Complexity of this function \"GetProductStockEntries\" is 4 which is greater than 1 authorized."
+    },
+    {
+      "file": "services/StockService.php",
+      "line": 889,
+      "function": "GetLocationStockEntries",
+      "complexity": 2,
+      "message": "The Cyclomatic Complexity of this function \"GetLocationStockEntries\" is 2 which is greater than 1 authorized."
+    },
+    {
+      "file": "services/StockService.php",
+      "line": 899,
+      "function": "GetProductStockLocations",
+      "complexity": 2,
+      "message": "The Cyclomatic Complexity of this function \"GetProductStockLocations\" is 2 which is greater than 1 authorized."
+    },
+    {
+      "file": "services/StockService.php",
+      "line": 915,
+      "function": "InventoryProduct",
+      "complexity": 11,
+      "message": "The Cyclomatic Complexity of this function \"InventoryProduct\" is 11 which is greater than 1 authorized."
+    },
+    {
+      "file": "services/StockService.php",
+      "line": 979,
+      "function": "OpenProduct",
+      "complexity": 25,
+      "message": "The Cyclomatic Complexity of this function \"OpenProduct\" is 25 which is greater than 1 authorized."
+    },
+    {
+      "file": "services/StockService.php",
+      "line": 1163,
+      "function": "RemoveProductFromShoppingList",
+      "complexity": 6,
+      "message": "The Cyclomatic Complexity of this function \"RemoveProductFromShoppingList\" is 6 which is greater than 1 authorized."
+    },
+    {
+      "file": "services/StockService.php",
+      "line": 1189,
+      "function": "GetShoppinglistInPrintableStrings",
+      "complexity": 15,
+      "message": "The Cyclomatic Complexity of this function \"GetShoppinglistInPrintableStrings\" is 15 which is greater than 1 authorized."
+    },
+    {
+      "file": "services/StockService.php",
+      "line": 1272,
+      "function": "TransferProduct",
+      "complexity": 25,
+      "message": "The Cyclomatic Complexity of this function \"TransferProduct\" is 25 which is greater than 1 authorized."
+    },
+    {
+      "file": "services/StockService.php",
+      "line": 1485,
+      "function": "UndoBooking",
+      "complexity": 22,
+      "message": "The Cyclomatic Complexity of this function \"UndoBooking\" is 22 which is greater than 1 authorized."
+    },
+    {
+      "file": "services/StockService.php",
+      "line": 1670,
+      "function": "UndoTransaction",
+      "complexity": 3,
+      "message": "The Cyclomatic Complexity of this function \"UndoTransaction\" is 3 which is greater than 1 authorized."
+    },
+    {
+      "file": "services/StockService.php",
+      "line": 1685,
+      "function": "MergeProducts",
+      "complexity": 5,
+      "message": "The Cyclomatic Complexity of this function \"MergeProducts\" is 5 which is greater than 1 authorized."
+    },
+    {
+      "file": "services/StockService.php",
+      "line": 1732,
+      "function": "CopyProduct",
+      "complexity": 2,
+      "message": "The Cyclomatic Complexity of this function \"CopyProduct\" is 2 which is greater than 1 authorized."
+    },
+    {
+      "file": "services/StockService.php",
+      "line": 1780,
+      "function": "CompactStockEntries",
+      "complexity": 7,
+      "message": "The Cyclomatic Complexity of this function \"CompactStockEntries\" is 7 which is greater than 1 authorized."
+    },
+    {
+      "file": "services/StockService.php",
+      "line": 1828,
+      "function": "LoadExternalBarcodeLookupPlugin",
+      "complexity": 5,
+      "message": "The Cyclomatic Complexity of this function \"LoadExternalBarcodeLookupPlugin\" is 5 which is greater than 1 authorized."
+    }
+  ]
+}
