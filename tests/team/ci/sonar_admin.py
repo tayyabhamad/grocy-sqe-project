@@ -111,6 +111,28 @@ def function_complexity(s):
     return rows
 
 
+def name_functions(rows, source="services/StockService.php"):
+    """SonarQube's S1541 message does not name the function, so resolve it from the reported line."""
+    if not os.path.exists(source):
+        return rows
+    src = open(source, encoding="utf-8").read().splitlines()
+    for r in rows:
+        line = (r.get("line") or 1) - 1
+        for i in range(line, min(line + 3, len(src))):
+            m = re.search(r"function\s+(\w+)", src[i])
+            if m:
+                r["function"] = m.group(1)
+                break
+    return rows
+
+
+def issue_list(s, types):
+    _, r = s.call("GET", "/api/issues/search", {"componentKeys": MAIN_KEY, "types": types, "ps": 500, "resolved": "false"})
+    return [{"type": i.get("type"), "severity": i.get("severity"), "rule": i.get("rule"),
+             "file": i["component"].split(":", 1)[-1], "line": i.get("line"), "message": i.get("message"),
+             "effort": i.get("effort")} for i in r.get("issues", [])]
+
+
 def report(s, outdir):
     os.makedirs(outdir, exist_ok=True)
     _, gate = s.call("GET", "/api/qualitygates/project_status", {"projectKey": MAIN_KEY})
@@ -122,7 +144,9 @@ def report(s, outdir):
         "stockservice": measures(s, f"{MAIN_KEY}:services/StockService.php"),
         "issues": issues_breakdown(s),
         "quality_gate": gate.get("projectStatus", {}),
-        "function_complexity_stockservice": [r for r in function_complexity(s) if r["file"].endswith("services/StockService.php")],
+        "bugs_and_vulnerabilities": issue_list(s, "BUG,VULNERABILITY"),
+        "code_smells_list": issue_list(s, "CODE_SMELL"),
+        "function_complexity_stockservice": name_functions([r for r in function_complexity(s) if r["file"].endswith("services/StockService.php")]),
     }
     with open(os.path.join(outdir, "sonar-report.json"), "w") as f:
         json.dump(data, f, indent=2)
@@ -141,6 +165,13 @@ def report(s, outdir):
             lines += [f"Top rules: " + ", ".join(f"{k} ({v})" for k, v in top), ""]
         else:
             lines += [f"{facet}: " + ", ".join(f"{k}={v}" for k, v in vals.items()), ""]
+    lines += ["## Bugs and vulnerabilities", "", "| Type | Severity | Rule | File:line | Message |", "|---|---|---|---|---|"]
+    for i in data["bugs_and_vulnerabilities"]:
+        lines.append(f"| {i['type']} | {i['severity']} | {i['rule']} | {i['file']}:{i['line']} | {i['message']} |")
+    lines += ["", "## Code smells", "", "| Severity | Rule | File:line | Message |", "|---|---|---|---|"]
+    for i in data["code_smells_list"]:
+        lines.append(f"| {i['severity']} | {i['rule']} | {i['file']}:{i['line']} | {i['message']} |")
+    lines += [""]
     lines += ["## Cyclomatic complexity per function (StockService.php, rule php:S1541 threshold 1)", "",
               "| Function | Line | Complexity |", "|---|---|---|"]
     for r in sorted(data["function_complexity_stockservice"], key=lambda r: r["line"] or 0):

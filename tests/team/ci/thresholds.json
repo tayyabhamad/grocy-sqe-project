@@ -12,7 +12,12 @@
   "sonar_gate": {
     "name": "SQE Gate",
     "conditions": [
-      {"metric": "coverage", "op": "LT", "error": "0"}
+      {"metric": "bugs", "op": "GT", "error": "12", "why": "baseline has 12 upstream bugs; any new bug fails"},
+      {"metric": "vulnerabilities", "op": "GT", "error": "3", "why": "baseline has 3; any new vulnerability fails"},
+      {"metric": "security_rating", "op": "GT", "error": "3", "why": "baseline rating C (3); must not get worse"},
+      {"metric": "sqale_rating", "op": "GT", "error": "1", "why": "baseline maintainability A (1); must stay A"},
+      {"metric": "duplicated_lines_density", "op": "GT", "error": "14", "why": "baseline 13.6 %; allow < 0.5 pt drift"},
+      {"metric": "coverage", "op": "LT", "error": "0", "why": "set from the unit-test evidence"}
     ]
   }
 }
