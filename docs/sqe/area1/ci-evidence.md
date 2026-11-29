@@ -43,14 +43,20 @@ DEF-01 went through its lifecycle to *closed (verified)*, with the red and green
 
 ## Examples of test-generated screenshots
 
-UC-02-EXC3, **before the fix** (original E2E run, defect DEF-01 / D-UC-01). The undo of a partly consumed purchase was **accepted**. The 10-piece purchase is struck through as "Undone", while its −4 consume booking is still active, so stock and journal disagree.
+#### UC-02-EXC3: before the fix (original E2E run, defect DEF-01 / D-UC-01)
 
 ![UC-02-EXC3 before the fix](../evidence/e2e/screenshots/UC-02-EXC3_D-UC-01_undo-after-consume.png)
 
-UC-02-EXC3, **after the fix** (same test re-run on `main` after PR #2, 2026-11-29). The undo is **refused** with "Booking has subsequent dependent bookings, undo not possible", and the purchase stays active.
+*Above, before the fix:* the undo of a partly consumed purchase was **accepted**. The 10-piece purchase is struck through as "Undone", while its −4 consume booking is still active, so stock and journal disagree.
+
+#### UC-02-EXC3: after the fix (same test re-run on `main` after PR #2)
 
 ![UC-02-EXC3 after the fix](../evidence/e2e/screenshots/UC-02-EXC3_after-fix_undo-refused.png)
 
-UC-04-EXC2 (defect D-UC-04): the page reports "Removed 3" although only 2 were booked.
+*Above, after the fix:* the undo is **refused** with "Booking has subsequent dependent bookings, undo not possible", and the purchase stays active.
+
+#### UC-04-EXC2: defect D-UC-04 (consume from a specific stock entry)
 
 ![UC-04-EXC2](../evidence/e2e/screenshots/UC-04-EXC2_D-UC-04_specific-entry-over-consume.png)
+
+*Above:* the page reports "Removed 3 Pieces" although only 2 were booked from the chosen entry.
