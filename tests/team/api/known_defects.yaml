@@ -1,0 +1,110 @@
+# Known-defect register for the Area 2 suite.
+# A test whose id matches one of the `cases` patterns (fnmatch, first defect wins) is marked
+#   @pytest.mark.known_defect(<id>) + @pytest.mark.xfail(strict=True, reason=<id>: <title>)
+# => the suite stays green while the defect exists and turns RED (strict XPASS) the day it is fixed,
+#    so the register can never silently go stale. Generated cases are matched by their case id;
+#    hand-written tests carry the marker in code and are listed here for traceability only.
+# Full reports (steps / expected / actual / evidence): docs/sqe/defects/found-area2.md
+defects:
+  D-A2-01:
+    title: Wrong JSON type / non-numeric path id raises an unhandled TypeError -> HTTP 500
+    severity: S2
+    cases:
+      - API-EP-*-PID-I-TYPE-NON-NUMERIC-STRING
+      - API-EP-*-AMT-I-TYPE-NON-NUMERIC-STRING
+      - API-EP-*-AMT-I-TYPE-ARRAY
+      - API-EP-*-AMT-I-TYPE-NUMBER-OVERFLOW-1E400
+      - API-EP-*-AMT-I-TYPE-NULL
+      - API-EP-CON-SPOIL-I-TYPE-ARRAY
+  D-A2-02:
+    title: Error responses leak stack trace, absolute server paths, call arguments or raw SQL errors (A-03)
+    severity: S2
+    cases: [API-SEC-02, API-SEC-03, API-SEC-04, API-SEC-10]
+  D-A2-03:
+    title: Invalid optional inputs are silently coerced or ignored (HTTP 200, stock changed)
+    severity: S3
+    cases:
+      - API-EP-*-PID-I-TYPE-NON-INTEGER-NUMBER
+      - API-EP-*-AMT-I-TYPE-BOOLEAN-INSTEAD-OF-NUMBER
+      - API-EP-ADD-BBD-I-IMPOSSIBLE-DATE-FEB-30
+      - API-EP-ADD-BBD-I-INVALID-MONTH-13
+      - API-EP-ADD-BBD-I-WRONG-FORMAT-DD-MM-YYYY
+      - API-EP-ADD-BBD-I-NOT-A-DATE
+      - API-EP-ADD-BBD-I-NUMBER-INSTEAD-OF-DATE
+      - API-EP-ADD-PDATE-I-*
+      - API-EP-*-LOC-I-TYPE-NON-NUMERIC-STRING
+      - API-EP-*-LOC-I-TYPE-BOOLEAN-INSTEAD-OF-NUMBER
+      - API-EP-*-LOC-I-TYPE-ARRAY
+      - API-EP-ADD-PRICE-I-TYPE-*
+      - API-EP-ADD-SLOC-I-TYPE-NON-NUMERIC-STRING
+      - API-EP-ADD-LABEL-I-TYPE-NON-NUMERIC-STRING
+      - API-EP-CON-SPOIL-I-TYPE-STRING-INSTEAD-OF-BOOLEAN
+      - API-EP-CON-EXACT-I-TYPE-ARRAY
+      - API-EP-CON-SUBST-I-TYPE-ARRAY
+      - API-BVA-CON-LOC-MIN-BELOW
+  D-A2-04:
+    title: Range limits not enforced (negative price, due date after 2999-12-31, stock_label_type outside 0..2, store id < 1)
+    severity: S3
+    cases:
+      - API-EP-ADD-PRICE-I-BELOW-RANGE
+      - API-BVA-ADD-PRICE-MIN-BELOW
+      - API-EP-ADD-BBD-I-DATE-AFTER-MAXIMUM
+      - API-BVA-ADD-BBD-DMAX-ABOVE
+      - API-EP-ADD-LABEL-I-BELOW-RANGE
+      - API-EP-ADD-LABEL-I-ABOVE-RANGE
+      - API-BVA-ADD-LABEL-MIN-BELOW
+      - API-BVA-ADD-LABEL-MAX-ABOVE
+      - API-EP-ADD-SLOC-I-BELOW-RANGE
+  D-A2-05:
+    title: Purchase stores stock at a non-existing location (when a due date is sent) or for a non-existing store
+    severity: S2
+    cases: [API-EP-ADD-SLOC-I-NON-EXISTING-STORE, API-RR-07]
+  D-A2-06:
+    title: Consume ignores transaction_type (controller reads misspelled key 'transactiontype')
+    severity: S3
+    cases:
+      - API-EP-CON-TTYPE-V-ENUM-INVENTORY-CORRECTION
+      - API-EP-CON-TTYPE-I-NOT-IN-ENUM
+      - API-EP-CON-TTYPE-I-PURCHASE-TYPE-NOT-ALLOWED-FOR-CONSUME
+  D-A2-07:
+    title: Tare-weight consume with a gross weight ABOVE the current gross still removes stock (abs())
+    severity: S2
+    cases: [API-DT-BR03-C4]
+  # D-A2-08 (undo of a partly consumed purchase, A-02) was FIXED in StockService::UndoBooking by the
+  # fix pull request of Member 1; API-ST-04 and API-XW-03 now run as normal (passing) tests.
+  D-A2-09:
+    title: Repeating an identical purchase / consume request creates duplicate bookings (no idempotency, A-01)
+    severity: S3
+    cases: [API-DUP-01, API-DUP-02]
+  D-A2-10:
+    title: 'Content-Type "application/json; charset=utf-8" is rejected with 400 Bad Content-Type'
+    severity: S3
+    cases: [API-CT-*-JSON-CHARSET]
+  D-A2-11:
+    title: Undocumented HTTP methods and unknown /api routes answer 200 with an empty body instead of 405 / 404
+    severity: S3
+    cases: [API-METH-*, API-SEC-08]
+  D-A2-12:
+    title: stock_label_type=2 with a fractional amount silently drops the fraction (2.5 -> 2 units)
+    severity: S3
+    cases: [API-RR-09]
+  D-A2-13:
+    title: GET /stock/products/{id}/entries answers 200 [] for non-existing, inactive or id <= 0 products
+    severity: S4
+    cases:
+      - API-EP-ENT-PID-I-BELOW-RANGE
+      - API-EP-ENT-PID-I-NON-EXISTING-PRODUCT
+      - API-EP-ENT-PID-I-INACTIVE-PRODUCT
+      - API-BVA-ENT-PID-MIN-BELOW
+  D-A2-14:
+    title: Misleading error "No transaction was found by the given transaction id" for a rejected consume
+    severity: S4
+    cases: [API-RR-08, API-RR-10]
+  D-A2-15:
+    title: 401 responses have an empty text/html body instead of a JSON error
+    severity: S4
+    cases: [API-SEC-06]
+  D-A2-16:
+    title: Consume with stock_entry_id checks the amount against the product total, not the entry - reports success but consumes less (code review CR-01)
+    severity: S2
+    cases: [API-RR-13]

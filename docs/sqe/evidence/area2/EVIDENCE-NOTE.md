@@ -1,0 +1,4 @@
+# Note on the Area 2 evidence runs
+
+* `run-final/` is the run reported in `docs/sqe/area2/api-testing.md` and `api-coverage.md`: 365 tests, 277 passed and 88 strict-xfail, **before** the D-A1-01 / D-A2-08 fix. Its `test-results/` subfolder (per-call logs `api-calls.json`, `case-log.json`, `case-results.json`) was **accidentally deleted** on 2026-11-29 while the files were being packaged for hand-over: the copy script treated `test-results` as a cache folder. `junit.xml`, `console.log`, `report.html`, `api-coverage.*` and `test_data.used.json` of that run are the unedited originals.
+* `run-after-fix/` is a **complete re-run** on `main` after PR #2 (fix of the undo defect) with the D-A2-08 markers removed: 365 tests, **279 passed, 86 xfailed**, including all raw per-call logs. The two extra passes are API-ST-04 and API-XW-03, the tests of the fixed defect.

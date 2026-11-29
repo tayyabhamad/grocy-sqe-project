@@ -1,0 +1,49 @@
+{
+ "baseline": {
+  "operations": 8,
+  "cases": 246,
+  "by_technique": {
+   "AUTH": 24,
+   "BVA": 45,
+   "CT": 10,
+   "EP": 141,
+   "METH": 8,
+   "REQ": 2,
+   "ROLE": 16
+  },
+  "valid": 97,
+  "invalid": 149
+ },
+ "changed": {
+  "operations": 8,
+  "cases": 250,
+  "by_technique": {
+   "AUTH": 24,
+   "BVA": 48,
+   "CT": 10,
+   "EP": 142,
+   "METH": 8,
+   "REQ": 2,
+   "ROLE": 16
+  },
+  "valid": 97,
+  "invalid": 153
+ },
+ "added": [
+  "API-EP-ADD-AMT-I-VERY-LARGE-AMOUNT",
+  "API-EP-ADD-AMT-I-ABOVE-RANGE",
+  "API-BVA-ADD-AMT-MAX-BELOW",
+  "API-BVA-ADD-AMT-MAX-AT",
+  "API-BVA-ADD-AMT-MAX-ABOVE",
+  "API-BVA-ADD-PRICE-XMIN-BELOW",
+  "API-BVA-ADD-PRICE-XMIN-AT",
+  "API-BVA-ADD-PRICE-XMIN-ABOVE"
+ ],
+ "removed": [
+  "API-EP-ADD-AMT-V-VERY-LARGE-AMOUNT",
+  "API-BVA-ADD-PRICE-MIN-BELOW",
+  "API-BVA-ADD-PRICE-MIN-AT",
+  "API-BVA-ADD-PRICE-MIN-ABOVE"
+ ],
+ "changed_cases": []
+}

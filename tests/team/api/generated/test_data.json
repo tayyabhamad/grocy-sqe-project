@@ -1,0 +1,7915 @@
+{
+ "generator": {
+  "name": "tests/team/api/generator/generate.py",
+  "version": "1.0.0"
+ },
+ "spec": {
+  "file": "stock-workflows.openapi.yaml",
+  "title": "Grocy stock workflows API (W1 Purchase / W2 Consume / Undo) - SQE test contract",
+  "version": "4.7.1-sqe.1",
+  "sha256": "791333e1569ead98fa71d27d8faa3d48e423ec9636b3787b43233a28c8ecfe09"
+ },
+ "summary": {
+  "operations": 8,
+  "cases": 246,
+  "by_technique": {
+   "AUTH": 24,
+   "BVA": 45,
+   "CT": 10,
+   "EP": 141,
+   "METH": 8,
+   "REQ": 2,
+   "ROLE": 16
+  },
+  "valid": 97,
+  "invalid": 149
+ },
+ "operations": {
+  "getBooking": {
+   "operation_id": "getBooking",
+   "code": "BKG",
+   "method": "GET",
+   "path": "/stock/bookings/{bookingId}",
+   "success_status": 200,
+   "documented_statuses": [
+    200,
+    400,
+    401
+   ],
+   "setup": [],
+   "base": {
+    "path": {
+     "bookingId": {
+      "$fixture": "active_purchase_booking"
+     }
+    }
+   },
+   "target_product": {
+    "fixed": 1
+   },
+   "roles": {
+    "manager": 200,
+    "clerk": 200
+   },
+   "requirements": [
+    "FR-09",
+    "FR-11"
+   ],
+   "has_body": false,
+   "inputs": [
+    {
+     "input": "bookingId",
+     "in": "path",
+     "code": "BID",
+     "required": true,
+     "type": "integer",
+     "valid_classes": 1,
+     "invalid_classes": 3,
+     "bva_points": 3,
+     "bva_skipped_reason": null
+    }
+   ]
+  },
+  "undoBooking": {
+   "operation_id": "undoBooking",
+   "code": "UNB",
+   "method": "POST",
+   "path": "/stock/bookings/{bookingId}/undo",
+   "success_status": 204,
+   "documented_statuses": [
+    204,
+    400,
+    401,
+    403
+   ],
+   "setup": [],
+   "base": {
+    "path": {
+     "bookingId": {
+      "$fixture": "active_purchase_booking"
+     }
+    }
+   },
+   "target_product": {
+    "fixed": 1
+   },
+   "roles": {
+    "manager": 204,
+    "clerk": 403
+   },
+   "requirements": [
+    "FR-09",
+    "FR-10",
+    "BR-04"
+   ],
+   "has_body": false,
+   "inputs": [
+    {
+     "input": "bookingId",
+     "in": "path",
+     "code": "BID",
+     "required": true,
+     "type": "integer",
+     "valid_classes": 1,
+     "invalid_classes": 4,
+     "bva_points": 3,
+     "bva_skipped_reason": null
+    }
+   ]
+  },
+  "getProductDetails": {
+   "operation_id": "getProductDetails",
+   "code": "PROD",
+   "method": "GET",
+   "path": "/stock/products/{productId}",
+   "success_status": 200,
+   "documented_statuses": [
+    200,
+    400,
+    401,
+    500
+   ],
+   "setup": [],
+   "base": {
+    "path": {
+     "productId": 2
+    }
+   },
+   "target_product": {
+    "path": "productId",
+    "fallback": 2
+   },
+   "roles": {
+    "manager": 200,
+    "clerk": 200
+   },
+   "requirements": [
+    "FR-11"
+   ],
+   "has_body": false,
+   "inputs": [
+    {
+     "input": "productId",
+     "in": "path",
+     "code": "PID",
+     "required": true,
+     "type": "integer",
+     "valid_classes": 1,
+     "invalid_classes": 5,
+     "bva_points": 3,
+     "bva_skipped_reason": null
+    }
+   ]
+  },
+  "addProduct": {
+   "operation_id": "addProduct",
+   "code": "ADD",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "success_status": 200,
+   "documented_statuses": [
+    200,
+    400,
+    401,
+    403,
+    500
+   ],
+   "setup": [],
+   "base": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2
+    }
+   },
+   "target_product": {
+    "path": "productId",
+    "fallback": 1
+   },
+   "roles": {
+    "manager": 200,
+    "clerk": 200
+   },
+   "requirements": [
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10",
+    "BR-01"
+   ],
+   "has_body": true,
+   "inputs": [
+    {
+     "input": "productId",
+     "in": "path",
+     "code": "PID",
+     "required": true,
+     "type": "integer",
+     "valid_classes": 1,
+     "invalid_classes": 5,
+     "bva_points": 3,
+     "bva_skipped_reason": null
+    },
+    {
+     "input": "amount",
+     "in": "body",
+     "code": "AMT",
+     "required": true,
+     "type": "number",
+     "valid_classes": 2,
+     "invalid_classes": 6,
+     "bva_points": 3,
+     "bva_skipped_reason": null
+    },
+    {
+     "input": "best_before_date",
+     "in": "body",
+     "code": "BBD",
+     "required": false,
+     "type": "string",
+     "valid_classes": 3,
+     "invalid_classes": 6,
+     "bva_points": 3,
+     "bva_skipped_reason": null
+    },
+    {
+     "input": "location_id",
+     "in": "body",
+     "code": "LOC",
+     "required": false,
+     "type": "integer",
+     "valid_classes": 3,
+     "invalid_classes": 6,
+     "bva_points": 3,
+     "bva_skipped_reason": null
+    },
+    {
+     "input": "note",
+     "in": "body",
+     "code": "NOTE",
+     "required": false,
+     "type": "string",
+     "valid_classes": 2,
+     "invalid_classes": 1,
+     "bva_points": 0,
+     "bva_skipped_reason": null
+    },
+    {
+     "input": "price",
+     "in": "body",
+     "code": "PRICE",
+     "required": false,
+     "type": "number",
+     "valid_classes": 2,
+     "invalid_classes": 5,
+     "bva_points": 3,
+     "bva_skipped_reason": null
+    },
+    {
+     "input": "purchased_date",
+     "in": "body",
+     "code": "PDATE",
+     "required": false,
+     "type": "string",
+     "valid_classes": 2,
+     "invalid_classes": 5,
+     "bva_points": 0,
+     "bva_skipped_reason": null
+    },
+    {
+     "input": "shopping_location_id",
+     "in": "body",
+     "code": "SLOC",
+     "required": false,
+     "type": "integer",
+     "valid_classes": 1,
+     "invalid_classes": 3,
+     "bva_points": 0,
+     "bva_skipped_reason": "The seed data contains no shopping locations, so every id >= 1 is non-existing; EP on existence covers the limit."
+    },
+    {
+     "input": "stock_label_type",
+     "in": "body",
+     "code": "LABEL",
+     "required": false,
+     "type": "integer",
+     "valid_classes": 3,
+     "invalid_classes": 3,
+     "bva_points": 6,
+     "bva_skipped_reason": null
+    },
+    {
+     "input": "transaction_type",
+     "in": "body",
+     "code": "TTYPE",
+     "required": false,
+     "type": "string",
+     "valid_classes": 3,
+     "invalid_classes": 3,
+     "bva_points": 0,
+     "bva_skipped_reason": null
+    }
+   ]
+  },
+  "consumeProduct": {
+   "operation_id": "consumeProduct",
+   "code": "CON",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "success_status": 200,
+   "documented_statuses": [
+    200,
+    400,
+    401,
+    403,
+    500
+   ],
+   "setup": [
+    {
+     "op": "addProduct",
+     "path": {
+      "productId": 1
+     },
+     "body": {
+      "amount": 10,
+      "location_id": 3,
+      "best_before_date": "2030-01-01",
+      "price": 1
+     }
+    }
+   ],
+   "base": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1
+    }
+   },
+   "target_product": {
+    "path": "productId",
+    "fallback": 1
+   },
+   "roles": {
+    "manager": 200,
+    "clerk": 403
+   },
+   "requirements": [
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10",
+    "BR-01"
+   ],
+   "has_body": true,
+   "inputs": [
+    {
+     "input": "productId",
+     "in": "path",
+     "code": "PID",
+     "required": true,
+     "type": "integer",
+     "valid_classes": 1,
+     "invalid_classes": 6,
+     "bva_points": 3,
+     "bva_skipped_reason": null
+    },
+    {
+     "input": "allow_subproduct_substitution",
+     "in": "body",
+     "code": "SUBST",
+     "required": false,
+     "type": "boolean",
+     "valid_classes": 2,
+     "invalid_classes": 1,
+     "bva_points": 0,
+     "bva_skipped_reason": null
+    },
+    {
+     "input": "amount",
+     "in": "body",
+     "code": "AMT",
+     "required": true,
+     "type": "number",
+     "valid_classes": 1,
+     "invalid_classes": 7,
+     "bva_points": 6,
+     "bva_skipped_reason": null
+    },
+    {
+     "input": "exact_amount",
+     "in": "body",
+     "code": "EXACT",
+     "required": false,
+     "type": "boolean",
+     "valid_classes": 2,
+     "invalid_classes": 1,
+     "bva_points": 0,
+     "bva_skipped_reason": null
+    },
+    {
+     "input": "location_id",
+     "in": "body",
+     "code": "LOC",
+     "required": false,
+     "type": "integer",
+     "valid_classes": 2,
+     "invalid_classes": 7,
+     "bva_points": 3,
+     "bva_skipped_reason": null
+    },
+    {
+     "input": "spoiled",
+     "in": "body",
+     "code": "SPOIL",
+     "required": false,
+     "type": "boolean",
+     "valid_classes": 2,
+     "invalid_classes": 2,
+     "bva_points": 0,
+     "bva_skipped_reason": null
+    },
+    {
+     "input": "stock_entry_id",
+     "in": "body",
+     "code": "ENTRY",
+     "required": false,
+     "type": "string",
+     "valid_classes": 1,
+     "invalid_classes": 1,
+     "bva_points": 0,
+     "bva_skipped_reason": null
+    },
+    {
+     "input": "transaction_type",
+     "in": "body",
+     "code": "TTYPE",
+     "required": false,
+     "type": "string",
+     "valid_classes": 2,
+     "invalid_classes": 2,
+     "bva_points": 0,
+     "bva_skipped_reason": null
+    }
+   ]
+  },
+  "getProductStockEntries": {
+   "operation_id": "getProductStockEntries",
+   "code": "ENT",
+   "method": "GET",
+   "path": "/stock/products/{productId}/entries",
+   "success_status": 200,
+   "documented_statuses": [
+    200,
+    400,
+    401,
+    500
+   ],
+   "setup": [],
+   "base": {
+    "path": {
+     "productId": 2
+    }
+   },
+   "target_product": {
+    "path": "productId",
+    "fallback": 2
+   },
+   "roles": {
+    "manager": 200,
+    "clerk": 200
+   },
+   "requirements": [
+    "FR-11",
+    "FR-05"
+   ],
+   "has_body": false,
+   "inputs": [
+    {
+     "input": "productId",
+     "in": "path",
+     "code": "PID",
+     "required": true,
+     "type": "integer",
+     "valid_classes": 1,
+     "invalid_classes": 5,
+     "bva_points": 3,
+     "bva_skipped_reason": null
+    }
+   ]
+  },
+  "getTransaction": {
+   "operation_id": "getTransaction",
+   "code": "TRX",
+   "method": "GET",
+   "path": "/stock/transactions/{transactionId}",
+   "success_status": 200,
+   "documented_statuses": [
+    200,
+    400,
+    401
+   ],
+   "setup": [],
+   "base": {
+    "path": {
+     "transactionId": {
+      "$fixture": "purchase_transaction"
+     }
+    }
+   },
+   "target_product": {
+    "fixed": 1
+   },
+   "roles": {
+    "manager": 200,
+    "clerk": 200
+   },
+   "requirements": [
+    "FR-09",
+    "FR-11"
+   ],
+   "has_body": false,
+   "inputs": [
+    {
+     "input": "transactionId",
+     "in": "path",
+     "code": "TID",
+     "required": true,
+     "type": "string",
+     "valid_classes": 1,
+     "invalid_classes": 2,
+     "bva_points": 0,
+     "bva_skipped_reason": null
+    }
+   ]
+  },
+  "undoTransaction": {
+   "operation_id": "undoTransaction",
+   "code": "UNT",
+   "method": "POST",
+   "path": "/stock/transactions/{transactionId}/undo",
+   "success_status": 204,
+   "documented_statuses": [
+    204,
+    400,
+    401,
+    403
+   ],
+   "setup": [],
+   "base": {
+    "path": {
+     "transactionId": {
+      "$fixture": "purchase_transaction"
+     }
+    }
+   },
+   "target_product": {
+    "fixed": 1
+   },
+   "roles": {
+    "manager": 204,
+    "clerk": 403
+   },
+   "requirements": [
+    "FR-09",
+    "FR-10",
+    "BR-04"
+   ],
+   "has_body": false,
+   "inputs": [
+    {
+     "input": "transactionId",
+     "in": "path",
+     "code": "TID",
+     "required": true,
+     "type": "string",
+     "valid_classes": 1,
+     "invalid_classes": 3,
+     "bva_points": 0,
+     "bva_skipped_reason": null
+    }
+   ]
+  }
+ },
+ "skipped_inputs": [
+  {
+   "operation": "consumeProduct",
+   "input": "recipe_id",
+   "reason": "Recipes are out of scope (00-test-basis section 7); no recipes in the seed data."
+  }
+ ],
+ "cases": [
+  {
+   "id": "API-EP-BKG-BASE",
+   "technique": "EP",
+   "operation": "getBooking",
+   "method": "GET",
+   "path": "/stock/bookings/{bookingId}",
+   "input": null,
+   "in": null,
+   "class": "base request (all optional inputs omitted)",
+   "valid": true,
+   "value": null,
+   "request": {
+    "path": {
+     "bookingId": {
+      "$fixture": "active_purchase_booking"
+     }
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "FR-09",
+    "FR-11"
+   ],
+   "seq": 1
+  },
+  {
+   "id": "API-EP-BKG-BID-V-UNDONE-BOOKING-IS-READABLE",
+   "technique": "EP",
+   "operation": "getBooking",
+   "method": "GET",
+   "path": "/stock/bookings/{bookingId}",
+   "input": "bookingId",
+   "in": "path",
+   "class": "undone-booking-is-readable",
+   "valid": true,
+   "value": {
+    "$fixture": "undone_booking"
+   },
+   "request": {
+    "path": {
+     "bookingId": {
+      "$fixture": "undone_booking"
+     }
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "FR-09",
+    "FR-11"
+   ],
+   "seq": 2
+  },
+  {
+   "id": "API-EP-BKG-BID-I-TYPE-NON-NUMERIC-STRING",
+   "technique": "EP",
+   "operation": "getBooking",
+   "method": "GET",
+   "path": "/stock/bookings/{bookingId}",
+   "input": "bookingId",
+   "in": "path",
+   "class": "type-non-numeric-string",
+   "valid": false,
+   "value": "abc",
+   "request": {
+    "path": {
+     "bookingId": "abc"
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "FR-09",
+    "FR-11"
+   ],
+   "seq": 3
+  },
+  {
+   "id": "API-EP-BKG-BID-I-BELOW-RANGE",
+   "technique": "EP",
+   "operation": "getBooking",
+   "method": "GET",
+   "path": "/stock/bookings/{bookingId}",
+   "input": "bookingId",
+   "in": "path",
+   "class": "below-range",
+   "valid": false,
+   "value": -99,
+   "request": {
+    "path": {
+     "bookingId": -99
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "FR-09",
+    "FR-11"
+   ],
+   "seq": 4
+  },
+  {
+   "id": "API-EP-BKG-BID-I-NON-EXISTING-BOOKING",
+   "technique": "EP",
+   "operation": "getBooking",
+   "method": "GET",
+   "path": "/stock/bookings/{bookingId}",
+   "input": "bookingId",
+   "in": "path",
+   "class": "non-existing-booking",
+   "valid": false,
+   "value": 999999,
+   "request": {
+    "path": {
+     "bookingId": 999999
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "FR-09",
+    "FR-11"
+   ],
+   "seq": 5
+  },
+  {
+   "id": "API-BVA-BKG-BID-MIN-BELOW",
+   "technique": "BVA",
+   "operation": "getBooking",
+   "method": "GET",
+   "path": "/stock/bookings/{bookingId}",
+   "input": "bookingId",
+   "in": "path",
+   "class": "min-incl 1: below",
+   "valid": false,
+   "value": 0,
+   "request": {
+    "path": {
+     "bookingId": 0
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "FR-09",
+    "FR-11"
+   ],
+   "limit": "MIN",
+   "limit_value": 1,
+   "point": "BELOW",
+   "seq": 6
+  },
+  {
+   "id": "API-BVA-BKG-BID-MIN-AT",
+   "technique": "BVA",
+   "operation": "getBooking",
+   "method": "GET",
+   "path": "/stock/bookings/{bookingId}",
+   "input": "bookingId",
+   "in": "path",
+   "class": "min-incl 1: at",
+   "valid": true,
+   "value": 1,
+   "request": {
+    "path": {
+     "bookingId": 1
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "FR-09",
+    "FR-11"
+   ],
+   "limit": "MIN",
+   "limit_value": 1,
+   "point": "AT",
+   "seq": 7
+  },
+  {
+   "id": "API-BVA-BKG-BID-MIN-ABOVE",
+   "technique": "BVA",
+   "operation": "getBooking",
+   "method": "GET",
+   "path": "/stock/bookings/{bookingId}",
+   "input": "bookingId",
+   "in": "path",
+   "class": "min-incl 1: above",
+   "valid": true,
+   "value": 2,
+   "request": {
+    "path": {
+     "bookingId": 2
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "FR-09",
+    "FR-11"
+   ],
+   "limit": "MIN",
+   "limit_value": 1,
+   "point": "ABOVE",
+   "seq": 8
+  },
+  {
+   "id": "API-AUTH-BKG-NONE",
+   "technique": "AUTH",
+   "operation": "getBooking",
+   "method": "GET",
+   "path": "/stock/bookings/{bookingId}",
+   "input": null,
+   "in": null,
+   "class": "API key none",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "bookingId": {
+      "$fixture": "active_purchase_booking"
+     }
+    }
+   },
+   "expected_status": 401,
+   "requirements": [
+    "FR-09",
+    "FR-11"
+   ],
+   "auth": "none",
+   "seq": 9
+  },
+  {
+   "id": "API-AUTH-BKG-INVALID",
+   "technique": "AUTH",
+   "operation": "getBooking",
+   "method": "GET",
+   "path": "/stock/bookings/{bookingId}",
+   "input": null,
+   "in": null,
+   "class": "API key invalid",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "bookingId": {
+      "$fixture": "active_purchase_booking"
+     }
+    }
+   },
+   "expected_status": 401,
+   "requirements": [
+    "FR-09",
+    "FR-11"
+   ],
+   "auth": "invalid",
+   "seq": 10
+  },
+  {
+   "id": "API-AUTH-BKG-VALID",
+   "technique": "AUTH",
+   "operation": "getBooking",
+   "method": "GET",
+   "path": "/stock/bookings/{bookingId}",
+   "input": null,
+   "in": null,
+   "class": "API key valid (manager)",
+   "valid": true,
+   "value": null,
+   "request": {
+    "path": {
+     "bookingId": {
+      "$fixture": "active_purchase_booking"
+     }
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "FR-09",
+    "FR-11"
+   ],
+   "auth": "valid",
+   "seq": 11
+  },
+  {
+   "id": "API-ROLE-BKG-CLERK",
+   "technique": "ROLE",
+   "operation": "getBooking",
+   "method": "GET",
+   "path": "/stock/bookings/{bookingId}",
+   "input": null,
+   "in": null,
+   "class": "role clerk",
+   "valid": true,
+   "value": null,
+   "request": {
+    "path": {
+     "bookingId": {
+      "$fixture": "active_purchase_booking"
+     }
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "FR-09",
+    "FR-11"
+   ],
+   "role": "clerk",
+   "seq": 12
+  },
+  {
+   "id": "API-ROLE-BKG-MANAGER",
+   "technique": "ROLE",
+   "operation": "getBooking",
+   "method": "GET",
+   "path": "/stock/bookings/{bookingId}",
+   "input": null,
+   "in": null,
+   "class": "role manager",
+   "valid": true,
+   "value": null,
+   "request": {
+    "path": {
+     "bookingId": {
+      "$fixture": "active_purchase_booking"
+     }
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "FR-09",
+    "FR-11"
+   ],
+   "role": "manager",
+   "seq": 13
+  },
+  {
+   "id": "API-METH-BKG-PUT",
+   "technique": "METH",
+   "operation": "getBooking",
+   "method": "GET",
+   "path": "/stock/bookings/{bookingId}",
+   "input": null,
+   "in": null,
+   "class": "undocumented method PUT",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "bookingId": {
+      "$fixture": "active_purchase_booking"
+     }
+    }
+   },
+   "expected_status": 405,
+   "requirements": [
+    "FR-09",
+    "FR-11"
+   ],
+   "send_method": "PUT",
+   "seq": 14
+  },
+  {
+   "id": "API-EP-UNB-BASE",
+   "technique": "EP",
+   "operation": "undoBooking",
+   "method": "POST",
+   "path": "/stock/bookings/{bookingId}/undo",
+   "input": null,
+   "in": null,
+   "class": "base request (all optional inputs omitted)",
+   "valid": true,
+   "value": null,
+   "request": {
+    "path": {
+     "bookingId": {
+      "$fixture": "active_purchase_booking"
+     }
+    }
+   },
+   "expected_status": 204,
+   "requirements": [
+    "BR-04",
+    "FR-09",
+    "FR-10"
+   ],
+   "seq": 15
+  },
+  {
+   "id": "API-EP-UNB-BID-V-ACTIVE-CONSUME-BOOKING",
+   "technique": "EP",
+   "operation": "undoBooking",
+   "method": "POST",
+   "path": "/stock/bookings/{bookingId}/undo",
+   "input": "bookingId",
+   "in": "path",
+   "class": "active-consume-booking",
+   "valid": true,
+   "value": {
+    "$fixture": "active_consume_booking"
+   },
+   "request": {
+    "path": {
+     "bookingId": {
+      "$fixture": "active_consume_booking"
+     }
+    }
+   },
+   "expected_status": 204,
+   "requirements": [
+    "BR-04",
+    "FR-09",
+    "FR-10"
+   ],
+   "seq": 16
+  },
+  {
+   "id": "API-EP-UNB-BID-I-TYPE-NON-NUMERIC-STRING",
+   "technique": "EP",
+   "operation": "undoBooking",
+   "method": "POST",
+   "path": "/stock/bookings/{bookingId}/undo",
+   "input": "bookingId",
+   "in": "path",
+   "class": "type-non-numeric-string",
+   "valid": false,
+   "value": "abc",
+   "request": {
+    "path": {
+     "bookingId": "abc"
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-04",
+    "FR-09",
+    "FR-10"
+   ],
+   "seq": 17
+  },
+  {
+   "id": "API-EP-UNB-BID-I-BELOW-RANGE",
+   "technique": "EP",
+   "operation": "undoBooking",
+   "method": "POST",
+   "path": "/stock/bookings/{bookingId}/undo",
+   "input": "bookingId",
+   "in": "path",
+   "class": "below-range",
+   "valid": false,
+   "value": -99,
+   "request": {
+    "path": {
+     "bookingId": -99
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-04",
+    "FR-09",
+    "FR-10"
+   ],
+   "seq": 18
+  },
+  {
+   "id": "API-EP-UNB-BID-I-NON-EXISTING-BOOKING",
+   "technique": "EP",
+   "operation": "undoBooking",
+   "method": "POST",
+   "path": "/stock/bookings/{bookingId}/undo",
+   "input": "bookingId",
+   "in": "path",
+   "class": "non-existing-booking",
+   "valid": false,
+   "value": 999999,
+   "request": {
+    "path": {
+     "bookingId": 999999
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-04",
+    "FR-09",
+    "FR-10"
+   ],
+   "seq": 19
+  },
+  {
+   "id": "API-EP-UNB-BID-I-ALREADY-UNDONE-BOOKING",
+   "technique": "EP",
+   "operation": "undoBooking",
+   "method": "POST",
+   "path": "/stock/bookings/{bookingId}/undo",
+   "input": "bookingId",
+   "in": "path",
+   "class": "already-undone-booking",
+   "valid": false,
+   "value": {
+    "$fixture": "undone_booking"
+   },
+   "request": {
+    "path": {
+     "bookingId": {
+      "$fixture": "undone_booking"
+     }
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-04",
+    "FR-09",
+    "FR-10"
+   ],
+   "seq": 20
+  },
+  {
+   "id": "API-BVA-UNB-BID-MIN-BELOW",
+   "technique": "BVA",
+   "operation": "undoBooking",
+   "method": "POST",
+   "path": "/stock/bookings/{bookingId}/undo",
+   "input": "bookingId",
+   "in": "path",
+   "class": "min-incl 1: below",
+   "valid": false,
+   "value": 0,
+   "request": {
+    "path": {
+     "bookingId": 0
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-04",
+    "FR-09",
+    "FR-10"
+   ],
+   "limit": "MIN",
+   "limit_value": 1,
+   "point": "BELOW",
+   "seq": 21
+  },
+  {
+   "id": "API-BVA-UNB-BID-MIN-AT",
+   "technique": "BVA",
+   "operation": "undoBooking",
+   "method": "POST",
+   "path": "/stock/bookings/{bookingId}/undo",
+   "input": "bookingId",
+   "in": "path",
+   "class": "min-incl 1: at",
+   "valid": true,
+   "value": 1,
+   "request": {
+    "path": {
+     "bookingId": 1
+    }
+   },
+   "expected_status": 204,
+   "requirements": [
+    "BR-04",
+    "FR-09",
+    "FR-10"
+   ],
+   "limit": "MIN",
+   "limit_value": 1,
+   "point": "AT",
+   "seq": 22
+  },
+  {
+   "id": "API-BVA-UNB-BID-MIN-ABOVE",
+   "technique": "BVA",
+   "operation": "undoBooking",
+   "method": "POST",
+   "path": "/stock/bookings/{bookingId}/undo",
+   "input": "bookingId",
+   "in": "path",
+   "class": "min-incl 1: above",
+   "valid": true,
+   "value": 2,
+   "request": {
+    "path": {
+     "bookingId": 2
+    }
+   },
+   "expected_status": 204,
+   "requirements": [
+    "BR-04",
+    "FR-09",
+    "FR-10"
+   ],
+   "limit": "MIN",
+   "limit_value": 1,
+   "point": "ABOVE",
+   "seq": 23
+  },
+  {
+   "id": "API-AUTH-UNB-NONE",
+   "technique": "AUTH",
+   "operation": "undoBooking",
+   "method": "POST",
+   "path": "/stock/bookings/{bookingId}/undo",
+   "input": null,
+   "in": null,
+   "class": "API key none",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "bookingId": {
+      "$fixture": "active_purchase_booking"
+     }
+    }
+   },
+   "expected_status": 401,
+   "requirements": [
+    "BR-04",
+    "FR-09",
+    "FR-10"
+   ],
+   "auth": "none",
+   "seq": 24
+  },
+  {
+   "id": "API-AUTH-UNB-INVALID",
+   "technique": "AUTH",
+   "operation": "undoBooking",
+   "method": "POST",
+   "path": "/stock/bookings/{bookingId}/undo",
+   "input": null,
+   "in": null,
+   "class": "API key invalid",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "bookingId": {
+      "$fixture": "active_purchase_booking"
+     }
+    }
+   },
+   "expected_status": 401,
+   "requirements": [
+    "BR-04",
+    "FR-09",
+    "FR-10"
+   ],
+   "auth": "invalid",
+   "seq": 25
+  },
+  {
+   "id": "API-AUTH-UNB-VALID",
+   "technique": "AUTH",
+   "operation": "undoBooking",
+   "method": "POST",
+   "path": "/stock/bookings/{bookingId}/undo",
+   "input": null,
+   "in": null,
+   "class": "API key valid (manager)",
+   "valid": true,
+   "value": null,
+   "request": {
+    "path": {
+     "bookingId": {
+      "$fixture": "active_purchase_booking"
+     }
+    }
+   },
+   "expected_status": 204,
+   "requirements": [
+    "BR-04",
+    "FR-09",
+    "FR-10"
+   ],
+   "auth": "valid",
+   "seq": 26
+  },
+  {
+   "id": "API-ROLE-UNB-CLERK",
+   "technique": "ROLE",
+   "operation": "undoBooking",
+   "method": "POST",
+   "path": "/stock/bookings/{bookingId}/undo",
+   "input": null,
+   "in": null,
+   "class": "role clerk",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "bookingId": {
+      "$fixture": "active_purchase_booking"
+     }
+    }
+   },
+   "expected_status": 403,
+   "requirements": [
+    "BR-04",
+    "FR-09",
+    "FR-10"
+   ],
+   "role": "clerk",
+   "seq": 27
+  },
+  {
+   "id": "API-ROLE-UNB-MANAGER",
+   "technique": "ROLE",
+   "operation": "undoBooking",
+   "method": "POST",
+   "path": "/stock/bookings/{bookingId}/undo",
+   "input": null,
+   "in": null,
+   "class": "role manager",
+   "valid": true,
+   "value": null,
+   "request": {
+    "path": {
+     "bookingId": {
+      "$fixture": "active_purchase_booking"
+     }
+    }
+   },
+   "expected_status": 204,
+   "requirements": [
+    "BR-04",
+    "FR-09",
+    "FR-10"
+   ],
+   "role": "manager",
+   "seq": 28
+  },
+  {
+   "id": "API-METH-UNB-PUT",
+   "technique": "METH",
+   "operation": "undoBooking",
+   "method": "POST",
+   "path": "/stock/bookings/{bookingId}/undo",
+   "input": null,
+   "in": null,
+   "class": "undocumented method PUT",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "bookingId": {
+      "$fixture": "active_purchase_booking"
+     }
+    }
+   },
+   "expected_status": 405,
+   "requirements": [
+    "BR-04",
+    "FR-09",
+    "FR-10"
+   ],
+   "send_method": "PUT",
+   "seq": 29
+  },
+  {
+   "id": "API-EP-PROD-BASE",
+   "technique": "EP",
+   "operation": "getProductDetails",
+   "method": "GET",
+   "path": "/stock/products/{productId}",
+   "input": null,
+   "in": null,
+   "class": "base request (all optional inputs omitted)",
+   "valid": true,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 2
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "FR-11"
+   ],
+   "seq": 30
+  },
+  {
+   "id": "API-EP-PROD-PID-V-REPRESENTATIVE",
+   "technique": "EP",
+   "operation": "getProductDetails",
+   "method": "GET",
+   "path": "/stock/products/{productId}",
+   "input": "productId",
+   "in": "path",
+   "class": "representative",
+   "valid": true,
+   "value": 2,
+   "request": {
+    "path": {
+     "productId": 2
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "FR-11"
+   ],
+   "seq": 31
+  },
+  {
+   "id": "API-EP-PROD-PID-I-TYPE-NON-NUMERIC-STRING",
+   "technique": "EP",
+   "operation": "getProductDetails",
+   "method": "GET",
+   "path": "/stock/products/{productId}",
+   "input": "productId",
+   "in": "path",
+   "class": "type-non-numeric-string",
+   "valid": false,
+   "value": "abc",
+   "request": {
+    "path": {
+     "productId": "abc"
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "FR-11"
+   ],
+   "seq": 32
+  },
+  {
+   "id": "API-EP-PROD-PID-I-TYPE-NON-INTEGER-NUMBER",
+   "technique": "EP",
+   "operation": "getProductDetails",
+   "method": "GET",
+   "path": "/stock/products/{productId}",
+   "input": "productId",
+   "in": "path",
+   "class": "type-non-integer-number",
+   "valid": false,
+   "value": "1.5",
+   "request": {
+    "path": {
+     "productId": "1.5"
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "FR-11"
+   ],
+   "seq": 33
+  },
+  {
+   "id": "API-EP-PROD-PID-I-BELOW-RANGE",
+   "technique": "EP",
+   "operation": "getProductDetails",
+   "method": "GET",
+   "path": "/stock/products/{productId}",
+   "input": "productId",
+   "in": "path",
+   "class": "below-range",
+   "valid": false,
+   "value": -99,
+   "request": {
+    "path": {
+     "productId": -99
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "FR-11"
+   ],
+   "seq": 34
+  },
+  {
+   "id": "API-EP-PROD-PID-I-NON-EXISTING-PRODUCT",
+   "technique": "EP",
+   "operation": "getProductDetails",
+   "method": "GET",
+   "path": "/stock/products/{productId}",
+   "input": "productId",
+   "in": "path",
+   "class": "non-existing-product",
+   "valid": false,
+   "value": 999999,
+   "request": {
+    "path": {
+     "productId": 999999
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "FR-11"
+   ],
+   "seq": 35
+  },
+  {
+   "id": "API-EP-PROD-PID-I-INACTIVE-PRODUCT",
+   "technique": "EP",
+   "operation": "getProductDetails",
+   "method": "GET",
+   "path": "/stock/products/{productId}",
+   "input": "productId",
+   "in": "path",
+   "class": "inactive-product",
+   "valid": false,
+   "value": 6,
+   "request": {
+    "path": {
+     "productId": 6
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "FR-11"
+   ],
+   "seq": 36
+  },
+  {
+   "id": "API-BVA-PROD-PID-MIN-BELOW",
+   "technique": "BVA",
+   "operation": "getProductDetails",
+   "method": "GET",
+   "path": "/stock/products/{productId}",
+   "input": "productId",
+   "in": "path",
+   "class": "min-incl 1: below",
+   "valid": false,
+   "value": 0,
+   "request": {
+    "path": {
+     "productId": 0
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "FR-11"
+   ],
+   "limit": "MIN",
+   "limit_value": 1,
+   "point": "BELOW",
+   "seq": 37
+  },
+  {
+   "id": "API-BVA-PROD-PID-MIN-AT",
+   "technique": "BVA",
+   "operation": "getProductDetails",
+   "method": "GET",
+   "path": "/stock/products/{productId}",
+   "input": "productId",
+   "in": "path",
+   "class": "min-incl 1: at",
+   "valid": true,
+   "value": 1,
+   "request": {
+    "path": {
+     "productId": 1
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "FR-11"
+   ],
+   "limit": "MIN",
+   "limit_value": 1,
+   "point": "AT",
+   "seq": 38
+  },
+  {
+   "id": "API-BVA-PROD-PID-MIN-ABOVE",
+   "technique": "BVA",
+   "operation": "getProductDetails",
+   "method": "GET",
+   "path": "/stock/products/{productId}",
+   "input": "productId",
+   "in": "path",
+   "class": "min-incl 1: above",
+   "valid": true,
+   "value": 2,
+   "request": {
+    "path": {
+     "productId": 2
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "FR-11"
+   ],
+   "limit": "MIN",
+   "limit_value": 1,
+   "point": "ABOVE",
+   "seq": 39
+  },
+  {
+   "id": "API-AUTH-PROD-NONE",
+   "technique": "AUTH",
+   "operation": "getProductDetails",
+   "method": "GET",
+   "path": "/stock/products/{productId}",
+   "input": null,
+   "in": null,
+   "class": "API key none",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 2
+    }
+   },
+   "expected_status": 401,
+   "requirements": [
+    "FR-11"
+   ],
+   "auth": "none",
+   "seq": 40
+  },
+  {
+   "id": "API-AUTH-PROD-INVALID",
+   "technique": "AUTH",
+   "operation": "getProductDetails",
+   "method": "GET",
+   "path": "/stock/products/{productId}",
+   "input": null,
+   "in": null,
+   "class": "API key invalid",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 2
+    }
+   },
+   "expected_status": 401,
+   "requirements": [
+    "FR-11"
+   ],
+   "auth": "invalid",
+   "seq": 41
+  },
+  {
+   "id": "API-AUTH-PROD-VALID",
+   "technique": "AUTH",
+   "operation": "getProductDetails",
+   "method": "GET",
+   "path": "/stock/products/{productId}",
+   "input": null,
+   "in": null,
+   "class": "API key valid (manager)",
+   "valid": true,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 2
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "FR-11"
+   ],
+   "auth": "valid",
+   "seq": 42
+  },
+  {
+   "id": "API-ROLE-PROD-CLERK",
+   "technique": "ROLE",
+   "operation": "getProductDetails",
+   "method": "GET",
+   "path": "/stock/products/{productId}",
+   "input": null,
+   "in": null,
+   "class": "role clerk",
+   "valid": true,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 2
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "FR-11"
+   ],
+   "role": "clerk",
+   "seq": 43
+  },
+  {
+   "id": "API-ROLE-PROD-MANAGER",
+   "technique": "ROLE",
+   "operation": "getProductDetails",
+   "method": "GET",
+   "path": "/stock/products/{productId}",
+   "input": null,
+   "in": null,
+   "class": "role manager",
+   "valid": true,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 2
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "FR-11"
+   ],
+   "role": "manager",
+   "seq": 44
+  },
+  {
+   "id": "API-METH-PROD-PUT",
+   "technique": "METH",
+   "operation": "getProductDetails",
+   "method": "GET",
+   "path": "/stock/products/{productId}",
+   "input": null,
+   "in": null,
+   "class": "undocumented method PUT",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 2
+    }
+   },
+   "expected_status": 405,
+   "requirements": [
+    "FR-11"
+   ],
+   "send_method": "PUT",
+   "seq": 45
+  },
+  {
+   "id": "API-EP-ADD-BASE",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": null,
+   "in": null,
+   "class": "base request (all optional inputs omitted)",
+   "valid": true,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 46
+  },
+  {
+   "id": "API-EP-ADD-PID-V-ACTIVE-PRODUCT-MOUSE",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "productId",
+   "in": "path",
+   "class": "active-product-mouse",
+   "valid": true,
+   "value": 2,
+   "request": {
+    "path": {
+     "productId": 2
+    },
+    "body": {
+     "amount": 2
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 47
+  },
+  {
+   "id": "API-EP-ADD-PID-I-TYPE-NON-NUMERIC-STRING",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "productId",
+   "in": "path",
+   "class": "type-non-numeric-string",
+   "valid": false,
+   "value": "abc",
+   "request": {
+    "path": {
+     "productId": "abc"
+    },
+    "body": {
+     "amount": 2
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 48
+  },
+  {
+   "id": "API-EP-ADD-PID-I-TYPE-NON-INTEGER-NUMBER",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "productId",
+   "in": "path",
+   "class": "type-non-integer-number",
+   "valid": false,
+   "value": "1.5",
+   "request": {
+    "path": {
+     "productId": "1.5"
+    },
+    "body": {
+     "amount": 2
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 49
+  },
+  {
+   "id": "API-EP-ADD-PID-I-BELOW-RANGE",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "productId",
+   "in": "path",
+   "class": "below-range",
+   "valid": false,
+   "value": -99,
+   "request": {
+    "path": {
+     "productId": -99
+    },
+    "body": {
+     "amount": 2
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 50
+  },
+  {
+   "id": "API-EP-ADD-PID-I-NON-EXISTING-PRODUCT",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "productId",
+   "in": "path",
+   "class": "non-existing-product",
+   "valid": false,
+   "value": 999999,
+   "request": {
+    "path": {
+     "productId": 999999
+    },
+    "body": {
+     "amount": 2
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 51
+  },
+  {
+   "id": "API-EP-ADD-PID-I-INACTIVE-PRODUCT",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "productId",
+   "in": "path",
+   "class": "inactive-product",
+   "valid": false,
+   "value": 6,
+   "request": {
+    "path": {
+     "productId": 6
+    },
+    "body": {
+     "amount": 2
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 52
+  },
+  {
+   "id": "API-BVA-ADD-PID-MIN-BELOW",
+   "technique": "BVA",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "productId",
+   "in": "path",
+   "class": "min-incl 1: below",
+   "valid": false,
+   "value": 0,
+   "request": {
+    "path": {
+     "productId": 0
+    },
+    "body": {
+     "amount": 2
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "limit": "MIN",
+   "limit_value": 1,
+   "point": "BELOW",
+   "seq": 53
+  },
+  {
+   "id": "API-BVA-ADD-PID-MIN-AT",
+   "technique": "BVA",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "productId",
+   "in": "path",
+   "class": "min-incl 1: at",
+   "valid": true,
+   "value": 1,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "limit": "MIN",
+   "limit_value": 1,
+   "point": "AT",
+   "seq": 54
+  },
+  {
+   "id": "API-BVA-ADD-PID-MIN-ABOVE",
+   "technique": "BVA",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "productId",
+   "in": "path",
+   "class": "min-incl 1: above",
+   "valid": true,
+   "value": 2,
+   "request": {
+    "path": {
+     "productId": 2
+    },
+    "body": {
+     "amount": 2
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "limit": "MIN",
+   "limit_value": 1,
+   "point": "ABOVE",
+   "seq": 55
+  },
+  {
+   "id": "API-EP-ADD-AMT-V-FRACTIONAL-AMOUNT",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "amount",
+   "in": "body",
+   "class": "fractional-amount",
+   "valid": true,
+   "value": 2.5,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2.5
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 56
+  },
+  {
+   "id": "API-EP-ADD-AMT-V-VERY-LARGE-AMOUNT",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "amount",
+   "in": "body",
+   "class": "very-large-amount",
+   "valid": true,
+   "value": 1e+300,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1e+300
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 57
+  },
+  {
+   "id": "API-EP-ADD-AMT-I-TYPE-NON-NUMERIC-STRING",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "amount",
+   "in": "body",
+   "class": "type-non-numeric-string",
+   "valid": false,
+   "value": "abc",
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": "abc"
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 58
+  },
+  {
+   "id": "API-EP-ADD-AMT-I-TYPE-BOOLEAN-INSTEAD-OF-NUMBER",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "amount",
+   "in": "body",
+   "class": "type-boolean-instead-of-number",
+   "valid": false,
+   "value": true,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": true
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 59
+  },
+  {
+   "id": "API-EP-ADD-AMT-I-TYPE-ARRAY",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "amount",
+   "in": "body",
+   "class": "type-array",
+   "valid": false,
+   "value": [
+    1
+   ],
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": [
+      1
+     ]
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 60
+  },
+  {
+   "id": "API-EP-ADD-AMT-I-TYPE-NUMBER-OVERFLOW-1E400",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "amount",
+   "in": "body",
+   "class": "type-number-overflow-1e400",
+   "valid": false,
+   "value": {
+    "$raw": "1e400"
+   },
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": {
+      "$raw": "1e400"
+     }
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 61
+  },
+  {
+   "id": "API-EP-ADD-AMT-I-TYPE-NULL",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "amount",
+   "in": "body",
+   "class": "type-null",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": null
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 62
+  },
+  {
+   "id": "API-EP-ADD-AMT-I-BELOW-RANGE",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "amount",
+   "in": "body",
+   "class": "below-range",
+   "valid": false,
+   "value": -1.0,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": -1.0
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 63
+  },
+  {
+   "id": "API-BVA-ADD-AMT-XMIN-BELOW",
+   "technique": "BVA",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "amount",
+   "in": "body",
+   "class": "min-excl 0: below",
+   "valid": false,
+   "value": -0.01,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": -0.01
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "limit": "XMIN",
+   "limit_value": 0,
+   "point": "BELOW",
+   "seq": 64
+  },
+  {
+   "id": "API-BVA-ADD-AMT-XMIN-AT",
+   "technique": "BVA",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "amount",
+   "in": "body",
+   "class": "min-excl 0: at",
+   "valid": false,
+   "value": 0.0,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 0.0
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "limit": "XMIN",
+   "limit_value": 0,
+   "point": "AT",
+   "seq": 65
+  },
+  {
+   "id": "API-BVA-ADD-AMT-XMIN-ABOVE",
+   "technique": "BVA",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "amount",
+   "in": "body",
+   "class": "min-excl 0: above",
+   "valid": true,
+   "value": 0.01,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 0.01
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "limit": "XMIN",
+   "limit_value": 0,
+   "point": "ABOVE",
+   "seq": 66
+  },
+  {
+   "id": "API-REQ-ADD-AMT-OMITTED",
+   "technique": "REQ",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "amount",
+   "in": "body",
+   "class": "required field omitted",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {}
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 67
+  },
+  {
+   "id": "API-EP-ADD-BBD-V-NORMAL-DATE",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "best_before_date",
+   "in": "body",
+   "class": "normal-date",
+   "valid": true,
+   "value": "2030-06-15",
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "best_before_date": "2030-06-15"
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "stored_as": "best_before_date",
+   "seq": 68
+  },
+  {
+   "id": "API-EP-ADD-BBD-V-LEAP-DAY",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "best_before_date",
+   "in": "body",
+   "class": "leap-day",
+   "valid": true,
+   "value": "2028-02-29",
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "best_before_date": "2028-02-29"
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "stored_as": "best_before_date",
+   "seq": 69
+  },
+  {
+   "id": "API-EP-ADD-BBD-V-NULL",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "best_before_date",
+   "in": "body",
+   "class": "null",
+   "valid": true,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "best_before_date": null
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "stored_as": "best_before_date",
+   "seq": 70
+  },
+  {
+   "id": "API-EP-ADD-BBD-I-IMPOSSIBLE-DATE-FEB-30",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "best_before_date",
+   "in": "body",
+   "class": "impossible-date-feb-30",
+   "valid": false,
+   "value": "2026-02-30",
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "best_before_date": "2026-02-30"
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 71
+  },
+  {
+   "id": "API-EP-ADD-BBD-I-INVALID-MONTH-13",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "best_before_date",
+   "in": "body",
+   "class": "invalid-month-13",
+   "valid": false,
+   "value": "2026-13-01",
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "best_before_date": "2026-13-01"
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 72
+  },
+  {
+   "id": "API-EP-ADD-BBD-I-WRONG-FORMAT-DD-MM-YYYY",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "best_before_date",
+   "in": "body",
+   "class": "wrong-format-dd-mm-yyyy",
+   "valid": false,
+   "value": "31/12/2026",
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "best_before_date": "31/12/2026"
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 73
+  },
+  {
+   "id": "API-EP-ADD-BBD-I-NOT-A-DATE",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "best_before_date",
+   "in": "body",
+   "class": "not-a-date",
+   "valid": false,
+   "value": "not-a-date",
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "best_before_date": "not-a-date"
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 74
+  },
+  {
+   "id": "API-EP-ADD-BBD-I-NUMBER-INSTEAD-OF-DATE",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "best_before_date",
+   "in": "body",
+   "class": "number-instead-of-date",
+   "valid": false,
+   "value": 20261231,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "best_before_date": 20261231
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 75
+  },
+  {
+   "id": "API-EP-ADD-BBD-I-DATE-AFTER-MAXIMUM",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "best_before_date",
+   "in": "body",
+   "class": "date-after-maximum",
+   "valid": false,
+   "value": "9999-12-31",
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "best_before_date": "9999-12-31"
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 76
+  },
+  {
+   "id": "API-BVA-ADD-BBD-DMAX-BELOW",
+   "technique": "BVA",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "best_before_date",
+   "in": "body",
+   "class": "formatMaximum 2999-12-31: below",
+   "valid": true,
+   "value": "2999-12-30",
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "best_before_date": "2999-12-30"
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "stored_as": "best_before_date",
+   "limit": "DMAX",
+   "limit_value": "2999-12-31",
+   "point": "BELOW",
+   "seq": 77
+  },
+  {
+   "id": "API-BVA-ADD-BBD-DMAX-AT",
+   "technique": "BVA",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "best_before_date",
+   "in": "body",
+   "class": "formatMaximum 2999-12-31: at",
+   "valid": true,
+   "value": "2999-12-31",
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "best_before_date": "2999-12-31"
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "stored_as": "best_before_date",
+   "limit": "DMAX",
+   "limit_value": "2999-12-31",
+   "point": "AT",
+   "seq": 78
+  },
+  {
+   "id": "API-BVA-ADD-BBD-DMAX-ABOVE",
+   "technique": "BVA",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "best_before_date",
+   "in": "body",
+   "class": "formatMaximum 2999-12-31: above",
+   "valid": false,
+   "value": "3000-01-01",
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "best_before_date": "3000-01-01"
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "limit": "DMAX",
+   "limit_value": "2999-12-31",
+   "point": "ABOVE",
+   "seq": 79
+  },
+  {
+   "id": "API-EP-ADD-LOC-V-NON-FREEZER-LOCATION",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "location_id",
+   "in": "body",
+   "class": "non-freezer-location",
+   "valid": true,
+   "value": 3,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "location_id": 3
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "stored_as": "location_id",
+   "seq": 80
+  },
+  {
+   "id": "API-EP-ADD-LOC-V-FREEZER-LOCATION",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "location_id",
+   "in": "body",
+   "class": "freezer-location",
+   "valid": true,
+   "value": 5,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "location_id": 5
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "stored_as": "location_id",
+   "seq": 81
+  },
+  {
+   "id": "API-EP-ADD-LOC-V-NULL",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "location_id",
+   "in": "body",
+   "class": "null",
+   "valid": true,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "location_id": null
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "stored_as": "location_id",
+   "seq": 82
+  },
+  {
+   "id": "API-EP-ADD-LOC-I-TYPE-NON-NUMERIC-STRING",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "location_id",
+   "in": "body",
+   "class": "type-non-numeric-string",
+   "valid": false,
+   "value": "abc",
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "location_id": "abc"
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 83
+  },
+  {
+   "id": "API-EP-ADD-LOC-I-TYPE-NON-INTEGER-NUMBER",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "location_id",
+   "in": "body",
+   "class": "type-non-integer-number",
+   "valid": false,
+   "value": 1.5,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "location_id": 1.5
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 84
+  },
+  {
+   "id": "API-EP-ADD-LOC-I-TYPE-BOOLEAN-INSTEAD-OF-NUMBER",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "location_id",
+   "in": "body",
+   "class": "type-boolean-instead-of-number",
+   "valid": false,
+   "value": true,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "location_id": true
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 85
+  },
+  {
+   "id": "API-EP-ADD-LOC-I-TYPE-ARRAY",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "location_id",
+   "in": "body",
+   "class": "type-array",
+   "valid": false,
+   "value": [
+    1
+   ],
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "location_id": [
+      1
+     ]
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 86
+  },
+  {
+   "id": "API-EP-ADD-LOC-I-BELOW-RANGE",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "location_id",
+   "in": "body",
+   "class": "below-range",
+   "valid": false,
+   "value": -99,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "location_id": -99
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 87
+  },
+  {
+   "id": "API-EP-ADD-LOC-I-NON-EXISTING-LOCATION",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "location_id",
+   "in": "body",
+   "class": "non-existing-location",
+   "valid": false,
+   "value": 999,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "location_id": 999
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 88
+  },
+  {
+   "id": "API-BVA-ADD-LOC-MIN-BELOW",
+   "technique": "BVA",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "location_id",
+   "in": "body",
+   "class": "min-incl 1: below",
+   "valid": false,
+   "value": 0,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "location_id": 0
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "limit": "MIN",
+   "limit_value": 1,
+   "point": "BELOW",
+   "seq": 89
+  },
+  {
+   "id": "API-BVA-ADD-LOC-MIN-AT",
+   "technique": "BVA",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "location_id",
+   "in": "body",
+   "class": "min-incl 1: at",
+   "valid": false,
+   "value": 1,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "location_id": 1
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "limit": "MIN",
+   "limit_value": 1,
+   "point": "AT",
+   "domain_note": "location id 1 does not exist in the seed data",
+   "seq": 90
+  },
+  {
+   "id": "API-BVA-ADD-LOC-MIN-ABOVE",
+   "technique": "BVA",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "location_id",
+   "in": "body",
+   "class": "min-incl 1: above",
+   "valid": true,
+   "value": 2,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "location_id": 2
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "stored_as": "location_id",
+   "limit": "MIN",
+   "limit_value": 1,
+   "point": "ABOVE",
+   "seq": 91
+  },
+  {
+   "id": "API-EP-ADD-NOTE-V-PLAIN-TEXT",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "note",
+   "in": "body",
+   "class": "plain-text",
+   "valid": true,
+   "value": "Delivered by SQE supplier",
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "note": "Delivered by SQE supplier"
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "stored_as": "note",
+   "seq": 92
+  },
+  {
+   "id": "API-EP-ADD-NOTE-V-NULL",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "note",
+   "in": "body",
+   "class": "null",
+   "valid": true,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "note": null
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "stored_as": "note",
+   "seq": 93
+  },
+  {
+   "id": "API-EP-ADD-NOTE-I-TYPE-ARRAY",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "note",
+   "in": "body",
+   "class": "type-array",
+   "valid": false,
+   "value": [
+    1
+   ],
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "note": [
+      1
+     ]
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 94
+  },
+  {
+   "id": "API-EP-ADD-PRICE-V-NORMAL-PRICE",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "price",
+   "in": "body",
+   "class": "normal-price",
+   "valid": true,
+   "value": 2.5,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "price": 2.5
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "stored_as": "price",
+   "seq": 95
+  },
+  {
+   "id": "API-EP-ADD-PRICE-V-NULL",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "price",
+   "in": "body",
+   "class": "null",
+   "valid": true,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "price": null
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "stored_as": "price",
+   "seq": 96
+  },
+  {
+   "id": "API-EP-ADD-PRICE-I-TYPE-NON-NUMERIC-STRING",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "price",
+   "in": "body",
+   "class": "type-non-numeric-string",
+   "valid": false,
+   "value": "abc",
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "price": "abc"
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 97
+  },
+  {
+   "id": "API-EP-ADD-PRICE-I-TYPE-BOOLEAN-INSTEAD-OF-NUMBER",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "price",
+   "in": "body",
+   "class": "type-boolean-instead-of-number",
+   "valid": false,
+   "value": true,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "price": true
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 98
+  },
+  {
+   "id": "API-EP-ADD-PRICE-I-TYPE-ARRAY",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "price",
+   "in": "body",
+   "class": "type-array",
+   "valid": false,
+   "value": [
+    1
+   ],
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "price": [
+      1
+     ]
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 99
+  },
+  {
+   "id": "API-EP-ADD-PRICE-I-TYPE-NUMBER-OVERFLOW-1E400",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "price",
+   "in": "body",
+   "class": "type-number-overflow-1e400",
+   "valid": false,
+   "value": {
+    "$raw": "1e400"
+   },
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "price": {
+      "$raw": "1e400"
+     }
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 100
+  },
+  {
+   "id": "API-EP-ADD-PRICE-I-BELOW-RANGE",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "price",
+   "in": "body",
+   "class": "below-range",
+   "valid": false,
+   "value": -1.0,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "price": -1.0
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 101
+  },
+  {
+   "id": "API-BVA-ADD-PRICE-MIN-BELOW",
+   "technique": "BVA",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "price",
+   "in": "body",
+   "class": "min-incl 0: below",
+   "valid": false,
+   "value": -0.01,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "price": -0.01
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "limit": "MIN",
+   "limit_value": 0,
+   "point": "BELOW",
+   "seq": 102
+  },
+  {
+   "id": "API-BVA-ADD-PRICE-MIN-AT",
+   "technique": "BVA",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "price",
+   "in": "body",
+   "class": "min-incl 0: at",
+   "valid": true,
+   "value": 0.0,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "price": 0.0
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "stored_as": "price",
+   "limit": "MIN",
+   "limit_value": 0,
+   "point": "AT",
+   "seq": 103
+  },
+  {
+   "id": "API-BVA-ADD-PRICE-MIN-ABOVE",
+   "technique": "BVA",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "price",
+   "in": "body",
+   "class": "min-incl 0: above",
+   "valid": true,
+   "value": 0.01,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "price": 0.01
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "stored_as": "price",
+   "limit": "MIN",
+   "limit_value": 0,
+   "point": "ABOVE",
+   "seq": 104
+  },
+  {
+   "id": "API-EP-ADD-PDATE-V-PAST-DATE",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "purchased_date",
+   "in": "body",
+   "class": "past-date",
+   "valid": true,
+   "value": "2026-01-15",
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "purchased_date": "2026-01-15"
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "stored_as": "purchased_date",
+   "seq": 105
+  },
+  {
+   "id": "API-EP-ADD-PDATE-V-NULL",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "purchased_date",
+   "in": "body",
+   "class": "null",
+   "valid": true,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "purchased_date": null
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "stored_as": "purchased_date",
+   "seq": 106
+  },
+  {
+   "id": "API-EP-ADD-PDATE-I-IMPOSSIBLE-DATE-FEB-30",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "purchased_date",
+   "in": "body",
+   "class": "impossible-date-feb-30",
+   "valid": false,
+   "value": "2026-02-30",
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "purchased_date": "2026-02-30"
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 107
+  },
+  {
+   "id": "API-EP-ADD-PDATE-I-INVALID-MONTH-13",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "purchased_date",
+   "in": "body",
+   "class": "invalid-month-13",
+   "valid": false,
+   "value": "2026-13-01",
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "purchased_date": "2026-13-01"
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 108
+  },
+  {
+   "id": "API-EP-ADD-PDATE-I-WRONG-FORMAT-DD-MM-YYYY",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "purchased_date",
+   "in": "body",
+   "class": "wrong-format-dd-mm-yyyy",
+   "valid": false,
+   "value": "31/12/2026",
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "purchased_date": "31/12/2026"
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 109
+  },
+  {
+   "id": "API-EP-ADD-PDATE-I-NOT-A-DATE",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "purchased_date",
+   "in": "body",
+   "class": "not-a-date",
+   "valid": false,
+   "value": "not-a-date",
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "purchased_date": "not-a-date"
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 110
+  },
+  {
+   "id": "API-EP-ADD-PDATE-I-NUMBER-INSTEAD-OF-DATE",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "purchased_date",
+   "in": "body",
+   "class": "number-instead-of-date",
+   "valid": false,
+   "value": 20261231,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "purchased_date": 20261231
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 111
+  },
+  {
+   "id": "API-EP-ADD-SLOC-V-NULL",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "shopping_location_id",
+   "in": "body",
+   "class": "null",
+   "valid": true,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "shopping_location_id": null
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "stored_as": "shopping_location_id",
+   "seq": 112
+  },
+  {
+   "id": "API-EP-ADD-SLOC-I-TYPE-NON-NUMERIC-STRING",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "shopping_location_id",
+   "in": "body",
+   "class": "type-non-numeric-string",
+   "valid": false,
+   "value": "abc",
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "shopping_location_id": "abc"
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 113
+  },
+  {
+   "id": "API-EP-ADD-SLOC-I-BELOW-RANGE",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "shopping_location_id",
+   "in": "body",
+   "class": "below-range",
+   "valid": false,
+   "value": -99,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "shopping_location_id": -99
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 114
+  },
+  {
+   "id": "API-EP-ADD-SLOC-I-NON-EXISTING-STORE",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "shopping_location_id",
+   "in": "body",
+   "class": "non-existing-store",
+   "valid": false,
+   "value": 999,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "shopping_location_id": 999
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 115
+  },
+  {
+   "id": "API-EP-ADD-LABEL-V-NO-LABEL",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "stock_label_type",
+   "in": "body",
+   "class": "no-label",
+   "valid": true,
+   "value": 0,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "stock_label_type": 0
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 116
+  },
+  {
+   "id": "API-EP-ADD-LABEL-V-SINGLE-LABEL",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "stock_label_type",
+   "in": "body",
+   "class": "single-label",
+   "valid": true,
+   "value": 1,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "stock_label_type": 1
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 117
+  },
+  {
+   "id": "API-EP-ADD-LABEL-V-LABEL-PER-UNIT",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "stock_label_type",
+   "in": "body",
+   "class": "label-per-unit",
+   "valid": true,
+   "value": 2,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "stock_label_type": 2
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 118
+  },
+  {
+   "id": "API-EP-ADD-LABEL-I-TYPE-NON-NUMERIC-STRING",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "stock_label_type",
+   "in": "body",
+   "class": "type-non-numeric-string",
+   "valid": false,
+   "value": "abc",
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "stock_label_type": "abc"
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 119
+  },
+  {
+   "id": "API-EP-ADD-LABEL-I-BELOW-RANGE",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "stock_label_type",
+   "in": "body",
+   "class": "below-range",
+   "valid": false,
+   "value": -100,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "stock_label_type": -100
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 120
+  },
+  {
+   "id": "API-EP-ADD-LABEL-I-ABOVE-RANGE",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "stock_label_type",
+   "in": "body",
+   "class": "above-range",
+   "valid": false,
+   "value": 102,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "stock_label_type": 102
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 121
+  },
+  {
+   "id": "API-BVA-ADD-LABEL-MIN-BELOW",
+   "technique": "BVA",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "stock_label_type",
+   "in": "body",
+   "class": "min-incl 0: below",
+   "valid": false,
+   "value": -1,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "stock_label_type": -1
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "limit": "MIN",
+   "limit_value": 0,
+   "point": "BELOW",
+   "seq": 122
+  },
+  {
+   "id": "API-BVA-ADD-LABEL-MIN-AT",
+   "technique": "BVA",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "stock_label_type",
+   "in": "body",
+   "class": "min-incl 0: at",
+   "valid": true,
+   "value": 0,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "stock_label_type": 0
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "limit": "MIN",
+   "limit_value": 0,
+   "point": "AT",
+   "seq": 123
+  },
+  {
+   "id": "API-BVA-ADD-LABEL-MIN-ABOVE",
+   "technique": "BVA",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "stock_label_type",
+   "in": "body",
+   "class": "min-incl 0: above",
+   "valid": true,
+   "value": 1,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "stock_label_type": 1
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "limit": "MIN",
+   "limit_value": 0,
+   "point": "ABOVE",
+   "seq": 124
+  },
+  {
+   "id": "API-BVA-ADD-LABEL-MAX-BELOW",
+   "technique": "BVA",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "stock_label_type",
+   "in": "body",
+   "class": "max-incl 2: below",
+   "valid": true,
+   "value": 1,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "stock_label_type": 1
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "limit": "MAX",
+   "limit_value": 2,
+   "point": "BELOW",
+   "seq": 125
+  },
+  {
+   "id": "API-BVA-ADD-LABEL-MAX-AT",
+   "technique": "BVA",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "stock_label_type",
+   "in": "body",
+   "class": "max-incl 2: at",
+   "valid": true,
+   "value": 2,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "stock_label_type": 2
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "limit": "MAX",
+   "limit_value": 2,
+   "point": "AT",
+   "seq": 126
+  },
+  {
+   "id": "API-BVA-ADD-LABEL-MAX-ABOVE",
+   "technique": "BVA",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "stock_label_type",
+   "in": "body",
+   "class": "max-incl 2: above",
+   "valid": false,
+   "value": 3,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "stock_label_type": 3
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "limit": "MAX",
+   "limit_value": 2,
+   "point": "ABOVE",
+   "seq": 127
+  },
+  {
+   "id": "API-EP-ADD-TTYPE-V-ENUM-PURCHASE",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "transaction_type",
+   "in": "body",
+   "class": "enum-purchase",
+   "valid": true,
+   "value": "purchase",
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "transaction_type": "purchase"
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "stored_as": "transaction_type",
+   "seq": 128
+  },
+  {
+   "id": "API-EP-ADD-TTYPE-V-ENUM-INVENTORY-CORRECTION",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "transaction_type",
+   "in": "body",
+   "class": "enum-inventory-correction",
+   "valid": true,
+   "value": "inventory-correction",
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "transaction_type": "inventory-correction"
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "stored_as": "transaction_type",
+   "seq": 129
+  },
+  {
+   "id": "API-EP-ADD-TTYPE-V-ENUM-SELF-PRODUCTION",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "transaction_type",
+   "in": "body",
+   "class": "enum-self-production",
+   "valid": true,
+   "value": "self-production",
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "transaction_type": "self-production"
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "stored_as": "transaction_type",
+   "seq": 130
+  },
+  {
+   "id": "API-EP-ADD-TTYPE-I-TYPE-NUMBER-INSTEAD-OF-STRING",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "transaction_type",
+   "in": "body",
+   "class": "type-number-instead-of-string",
+   "valid": false,
+   "value": 123,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "transaction_type": 123
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 131
+  },
+  {
+   "id": "API-EP-ADD-TTYPE-I-NOT-IN-ENUM",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "transaction_type",
+   "in": "body",
+   "class": "not-in-enum",
+   "valid": false,
+   "value": "bogus-value",
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "transaction_type": "bogus-value"
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 132
+  },
+  {
+   "id": "API-EP-ADD-TTYPE-I-CONSUME-TYPE-NOT-ALLOWED-FOR-ADD",
+   "technique": "EP",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": "transaction_type",
+   "in": "body",
+   "class": "consume-type-not-allowed-for-add",
+   "valid": false,
+   "value": "consume",
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2,
+     "transaction_type": "consume"
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "seq": 133
+  },
+  {
+   "id": "API-CT-ADD-TEXT-PLAIN",
+   "technique": "CT",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": null,
+   "in": null,
+   "class": "Content-Type text/plain",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "transport": {
+    "content_type": "text/plain"
+   },
+   "seq": 134
+  },
+  {
+   "id": "API-CT-ADD-MISSING",
+   "technique": "CT",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": null,
+   "in": null,
+   "class": "no Content-Type header",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "transport": {
+    "content_type": null
+   },
+   "seq": 135
+  },
+  {
+   "id": "API-CT-ADD-JSON-CHARSET",
+   "technique": "CT",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": null,
+   "in": null,
+   "class": "Content-Type application/json; charset=utf-8 (valid media type)",
+   "valid": true,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "transport": {
+    "content_type": "application/json; charset=utf-8"
+   },
+   "seq": 136
+  },
+  {
+   "id": "API-CT-ADD-MALFORMED-JSON",
+   "technique": "CT",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": null,
+   "in": null,
+   "class": "malformed JSON body",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "transport": {
+    "raw_body": "{\"amount\": 2"
+   },
+   "seq": 137
+  },
+  {
+   "id": "API-CT-ADD-EMPTY-BODY",
+   "technique": "CT",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": null,
+   "in": null,
+   "class": "empty body with JSON Content-Type",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "transport": {
+    "raw_body": ""
+   },
+   "seq": 138
+  },
+  {
+   "id": "API-AUTH-ADD-NONE",
+   "technique": "AUTH",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": null,
+   "in": null,
+   "class": "API key none",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2
+    }
+   },
+   "expected_status": 401,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "auth": "none",
+   "seq": 139
+  },
+  {
+   "id": "API-AUTH-ADD-INVALID",
+   "technique": "AUTH",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": null,
+   "in": null,
+   "class": "API key invalid",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2
+    }
+   },
+   "expected_status": 401,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "auth": "invalid",
+   "seq": 140
+  },
+  {
+   "id": "API-AUTH-ADD-VALID",
+   "technique": "AUTH",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": null,
+   "in": null,
+   "class": "API key valid (manager)",
+   "valid": true,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "auth": "valid",
+   "seq": 141
+  },
+  {
+   "id": "API-ROLE-ADD-CLERK",
+   "technique": "ROLE",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": null,
+   "in": null,
+   "class": "role clerk",
+   "valid": true,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "role": "clerk",
+   "seq": 142
+  },
+  {
+   "id": "API-ROLE-ADD-MANAGER",
+   "technique": "ROLE",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": null,
+   "in": null,
+   "class": "role manager",
+   "valid": true,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "role": "manager",
+   "seq": 143
+  },
+  {
+   "id": "API-METH-ADD-PUT",
+   "technique": "METH",
+   "operation": "addProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/add",
+   "input": null,
+   "in": null,
+   "class": "undocumented method PUT",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 2
+    }
+   },
+   "expected_status": 405,
+   "requirements": [
+    "BR-01",
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-10"
+   ],
+   "send_method": "PUT",
+   "seq": 144
+  },
+  {
+   "id": "API-EP-CON-BASE",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": null,
+   "in": null,
+   "class": "base request (all optional inputs omitted)",
+   "valid": true,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "seq": 145
+  },
+  {
+   "id": "API-EP-CON-PID-V-ACTIVE-PRODUCT-WITH-STOCK-MOUSE",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "productId",
+   "in": "path",
+   "class": "active-product-with-stock-mouse",
+   "valid": true,
+   "value": 2,
+   "request": {
+    "path": {
+     "productId": 2
+    },
+    "body": {
+     "amount": 1
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "seq": 146
+  },
+  {
+   "id": "API-EP-CON-PID-I-TYPE-NON-NUMERIC-STRING",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "productId",
+   "in": "path",
+   "class": "type-non-numeric-string",
+   "valid": false,
+   "value": "abc",
+   "request": {
+    "path": {
+     "productId": "abc"
+    },
+    "body": {
+     "amount": 1
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "seq": 147
+  },
+  {
+   "id": "API-EP-CON-PID-I-TYPE-NON-INTEGER-NUMBER",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "productId",
+   "in": "path",
+   "class": "type-non-integer-number",
+   "valid": false,
+   "value": "1.5",
+   "request": {
+    "path": {
+     "productId": "1.5"
+    },
+    "body": {
+     "amount": 1
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "seq": 148
+  },
+  {
+   "id": "API-EP-CON-PID-I-BELOW-RANGE",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "productId",
+   "in": "path",
+   "class": "below-range",
+   "valid": false,
+   "value": -99,
+   "request": {
+    "path": {
+     "productId": -99
+    },
+    "body": {
+     "amount": 1
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "seq": 149
+  },
+  {
+   "id": "API-EP-CON-PID-I-NON-EXISTING-PRODUCT",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "productId",
+   "in": "path",
+   "class": "non-existing-product",
+   "valid": false,
+   "value": 999999,
+   "request": {
+    "path": {
+     "productId": 999999
+    },
+    "body": {
+     "amount": 1
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "seq": 150
+  },
+  {
+   "id": "API-EP-CON-PID-I-INACTIVE-PRODUCT",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "productId",
+   "in": "path",
+   "class": "inactive-product",
+   "valid": false,
+   "value": 6,
+   "request": {
+    "path": {
+     "productId": 6
+    },
+    "body": {
+     "amount": 1
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "seq": 151
+  },
+  {
+   "id": "API-EP-CON-PID-I-PRODUCT-WITHOUT-STOCK",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "productId",
+   "in": "path",
+   "class": "product-without-stock",
+   "valid": false,
+   "value": 3,
+   "request": {
+    "path": {
+     "productId": 3
+    },
+    "body": {
+     "amount": 1
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "seq": 152
+  },
+  {
+   "id": "API-BVA-CON-PID-MIN-BELOW",
+   "technique": "BVA",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "productId",
+   "in": "path",
+   "class": "min-incl 1: below",
+   "valid": false,
+   "value": 0,
+   "request": {
+    "path": {
+     "productId": 0
+    },
+    "body": {
+     "amount": 1
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "limit": "MIN",
+   "limit_value": 1,
+   "point": "BELOW",
+   "seq": 153
+  },
+  {
+   "id": "API-BVA-CON-PID-MIN-AT",
+   "technique": "BVA",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "productId",
+   "in": "path",
+   "class": "min-incl 1: at",
+   "valid": true,
+   "value": 1,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "limit": "MIN",
+   "limit_value": 1,
+   "point": "AT",
+   "seq": 154
+  },
+  {
+   "id": "API-BVA-CON-PID-MIN-ABOVE",
+   "technique": "BVA",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "productId",
+   "in": "path",
+   "class": "min-incl 1: above",
+   "valid": true,
+   "value": 2,
+   "request": {
+    "path": {
+     "productId": 2
+    },
+    "body": {
+     "amount": 1
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "limit": "MIN",
+   "limit_value": 1,
+   "point": "ABOVE",
+   "seq": 155
+  },
+  {
+   "id": "API-EP-CON-SUBST-V-TRUE",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "allow_subproduct_substitution",
+   "in": "body",
+   "class": "true",
+   "valid": true,
+   "value": true,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1,
+     "allow_subproduct_substitution": true
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "seq": 156
+  },
+  {
+   "id": "API-EP-CON-SUBST-V-FALSE",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "allow_subproduct_substitution",
+   "in": "body",
+   "class": "false",
+   "valid": true,
+   "value": false,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1,
+     "allow_subproduct_substitution": false
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "seq": 157
+  },
+  {
+   "id": "API-EP-CON-SUBST-I-TYPE-ARRAY",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "allow_subproduct_substitution",
+   "in": "body",
+   "class": "type-array",
+   "valid": false,
+   "value": [
+    1
+   ],
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1,
+     "allow_subproduct_substitution": [
+      1
+     ]
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "seq": 158
+  },
+  {
+   "id": "API-EP-CON-AMT-V-REPRESENTATIVE",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "amount",
+   "in": "body",
+   "class": "representative",
+   "valid": true,
+   "value": 1,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "seq": 159
+  },
+  {
+   "id": "API-EP-CON-AMT-I-TYPE-NON-NUMERIC-STRING",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "amount",
+   "in": "body",
+   "class": "type-non-numeric-string",
+   "valid": false,
+   "value": "abc",
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": "abc"
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "seq": 160
+  },
+  {
+   "id": "API-EP-CON-AMT-I-TYPE-BOOLEAN-INSTEAD-OF-NUMBER",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "amount",
+   "in": "body",
+   "class": "type-boolean-instead-of-number",
+   "valid": false,
+   "value": true,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": true
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "seq": 161
+  },
+  {
+   "id": "API-EP-CON-AMT-I-TYPE-ARRAY",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "amount",
+   "in": "body",
+   "class": "type-array",
+   "valid": false,
+   "value": [
+    1
+   ],
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": [
+      1
+     ]
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "seq": 162
+  },
+  {
+   "id": "API-EP-CON-AMT-I-TYPE-NUMBER-OVERFLOW-1E400",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "amount",
+   "in": "body",
+   "class": "type-number-overflow-1e400",
+   "valid": false,
+   "value": {
+    "$raw": "1e400"
+   },
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": {
+      "$raw": "1e400"
+     }
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "seq": 163
+  },
+  {
+   "id": "API-EP-CON-AMT-I-TYPE-NULL",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "amount",
+   "in": "body",
+   "class": "type-null",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": null
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "seq": 164
+  },
+  {
+   "id": "API-EP-CON-AMT-I-BELOW-RANGE",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "amount",
+   "in": "body",
+   "class": "below-range",
+   "valid": false,
+   "value": -1.0,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": -1.0
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "seq": 165
+  },
+  {
+   "id": "API-EP-CON-AMT-I-FAR-ABOVE-STOCK",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "amount",
+   "in": "body",
+   "class": "far-above-stock",
+   "valid": false,
+   "value": {
+    "$dynamic": "stock_amount",
+    "offset": 5
+   },
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": {
+      "$dynamic": "stock_amount",
+      "offset": 5
+     }
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "seq": 166
+  },
+  {
+   "id": "API-BVA-CON-AMT-XMIN-BELOW",
+   "technique": "BVA",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "amount",
+   "in": "body",
+   "class": "min-excl 0: below",
+   "valid": false,
+   "value": -0.01,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": -0.01
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "limit": "XMIN",
+   "limit_value": 0,
+   "point": "BELOW",
+   "seq": 167
+  },
+  {
+   "id": "API-BVA-CON-AMT-XMIN-AT",
+   "technique": "BVA",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "amount",
+   "in": "body",
+   "class": "min-excl 0: at",
+   "valid": false,
+   "value": 0.0,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 0.0
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "limit": "XMIN",
+   "limit_value": 0,
+   "point": "AT",
+   "seq": 168
+  },
+  {
+   "id": "API-BVA-CON-AMT-XMIN-ABOVE",
+   "technique": "BVA",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "amount",
+   "in": "body",
+   "class": "min-excl 0: above",
+   "valid": true,
+   "value": 0.01,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 0.01
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "limit": "XMIN",
+   "limit_value": 0,
+   "point": "ABOVE",
+   "seq": 169
+  },
+  {
+   "id": "API-BVA-CON-AMT-DMAX-BELOW",
+   "technique": "BVA",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "amount",
+   "in": "body",
+   "class": "dynamic maximum stock_amount: below",
+   "valid": true,
+   "value": {
+    "$dynamic": "stock_amount",
+    "offset": -0.01
+   },
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": {
+      "$dynamic": "stock_amount",
+      "offset": -0.01
+     }
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "limit": "DMAX",
+   "limit_value": "$stock_amount",
+   "point": "BELOW",
+   "seq": 170
+  },
+  {
+   "id": "API-BVA-CON-AMT-DMAX-AT",
+   "technique": "BVA",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "amount",
+   "in": "body",
+   "class": "dynamic maximum stock_amount: at",
+   "valid": true,
+   "value": {
+    "$dynamic": "stock_amount",
+    "offset": 0.0
+   },
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": {
+      "$dynamic": "stock_amount",
+      "offset": 0.0
+     }
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "limit": "DMAX",
+   "limit_value": "$stock_amount",
+   "point": "AT",
+   "seq": 171
+  },
+  {
+   "id": "API-BVA-CON-AMT-DMAX-ABOVE",
+   "technique": "BVA",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "amount",
+   "in": "body",
+   "class": "dynamic maximum stock_amount: above",
+   "valid": false,
+   "value": {
+    "$dynamic": "stock_amount",
+    "offset": 0.01
+   },
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": {
+      "$dynamic": "stock_amount",
+      "offset": 0.01
+     }
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "limit": "DMAX",
+   "limit_value": "$stock_amount",
+   "point": "ABOVE",
+   "seq": 172
+  },
+  {
+   "id": "API-REQ-CON-AMT-OMITTED",
+   "technique": "REQ",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "amount",
+   "in": "body",
+   "class": "required field omitted",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {}
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "seq": 173
+  },
+  {
+   "id": "API-EP-CON-EXACT-V-TRUE",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "exact_amount",
+   "in": "body",
+   "class": "true",
+   "valid": true,
+   "value": true,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1,
+     "exact_amount": true
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "BR-03",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "seq": 174
+  },
+  {
+   "id": "API-EP-CON-EXACT-V-FALSE",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "exact_amount",
+   "in": "body",
+   "class": "false",
+   "valid": true,
+   "value": false,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1,
+     "exact_amount": false
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "BR-03",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "seq": 175
+  },
+  {
+   "id": "API-EP-CON-EXACT-I-TYPE-ARRAY",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "exact_amount",
+   "in": "body",
+   "class": "type-array",
+   "valid": false,
+   "value": [
+    1
+   ],
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1,
+     "exact_amount": [
+      1
+     ]
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "BR-03",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "seq": 176
+  },
+  {
+   "id": "API-EP-CON-LOC-V-LOCATION-WITH-STOCK",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "location_id",
+   "in": "body",
+   "class": "location-with-stock",
+   "valid": true,
+   "value": 3,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1,
+     "location_id": 3
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "stored_as": "location_id",
+   "seq": 177
+  },
+  {
+   "id": "API-EP-CON-LOC-V-NULL",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "location_id",
+   "in": "body",
+   "class": "null",
+   "valid": true,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1,
+     "location_id": null
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "stored_as": "location_id",
+   "seq": 178
+  },
+  {
+   "id": "API-EP-CON-LOC-I-TYPE-NON-NUMERIC-STRING",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "location_id",
+   "in": "body",
+   "class": "type-non-numeric-string",
+   "valid": false,
+   "value": "abc",
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1,
+     "location_id": "abc"
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "seq": 179
+  },
+  {
+   "id": "API-EP-CON-LOC-I-TYPE-NON-INTEGER-NUMBER",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "location_id",
+   "in": "body",
+   "class": "type-non-integer-number",
+   "valid": false,
+   "value": 1.5,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1,
+     "location_id": 1.5
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "seq": 180
+  },
+  {
+   "id": "API-EP-CON-LOC-I-TYPE-BOOLEAN-INSTEAD-OF-NUMBER",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "location_id",
+   "in": "body",
+   "class": "type-boolean-instead-of-number",
+   "valid": false,
+   "value": true,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1,
+     "location_id": true
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "seq": 181
+  },
+  {
+   "id": "API-EP-CON-LOC-I-TYPE-ARRAY",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "location_id",
+   "in": "body",
+   "class": "type-array",
+   "valid": false,
+   "value": [
+    1
+   ],
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1,
+     "location_id": [
+      1
+     ]
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "seq": 182
+  },
+  {
+   "id": "API-EP-CON-LOC-I-BELOW-RANGE",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "location_id",
+   "in": "body",
+   "class": "below-range",
+   "valid": false,
+   "value": -99,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1,
+     "location_id": -99
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "seq": 183
+  },
+  {
+   "id": "API-EP-CON-LOC-I-LOCATION-WITHOUT-STOCK",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "location_id",
+   "in": "body",
+   "class": "location-without-stock",
+   "valid": false,
+   "value": 2,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1,
+     "location_id": 2
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "seq": 184
+  },
+  {
+   "id": "API-EP-CON-LOC-I-NON-EXISTING-LOCATION",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "location_id",
+   "in": "body",
+   "class": "non-existing-location",
+   "valid": false,
+   "value": 999,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1,
+     "location_id": 999
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "seq": 185
+  },
+  {
+   "id": "API-BVA-CON-LOC-MIN-BELOW",
+   "technique": "BVA",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "location_id",
+   "in": "body",
+   "class": "min-incl 1: below",
+   "valid": false,
+   "value": 0,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1,
+     "location_id": 0
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "limit": "MIN",
+   "limit_value": 1,
+   "point": "BELOW",
+   "seq": 186
+  },
+  {
+   "id": "API-BVA-CON-LOC-MIN-AT",
+   "technique": "BVA",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "location_id",
+   "in": "body",
+   "class": "min-incl 1: at",
+   "valid": false,
+   "value": 1,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1,
+     "location_id": 1
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "limit": "MIN",
+   "limit_value": 1,
+   "point": "AT",
+   "domain_note": "location id 1 does not exist in the seed data",
+   "seq": 187
+  },
+  {
+   "id": "API-BVA-CON-LOC-MIN-ABOVE",
+   "technique": "BVA",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "location_id",
+   "in": "body",
+   "class": "min-incl 1: above",
+   "valid": false,
+   "value": 2,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1,
+     "location_id": 2
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "limit": "MIN",
+   "limit_value": 1,
+   "point": "ABOVE",
+   "domain_note": "no stock of the product at location 2 (Fridge)",
+   "seq": 188
+  },
+  {
+   "id": "API-EP-CON-SPOIL-V-TRUE",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "spoiled",
+   "in": "body",
+   "class": "true",
+   "valid": true,
+   "value": true,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1,
+     "spoiled": true
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "stored_as": "spoiled",
+   "seq": 189
+  },
+  {
+   "id": "API-EP-CON-SPOIL-V-FALSE",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "spoiled",
+   "in": "body",
+   "class": "false",
+   "valid": true,
+   "value": false,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1,
+     "spoiled": false
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "stored_as": "spoiled",
+   "seq": 190
+  },
+  {
+   "id": "API-EP-CON-SPOIL-I-TYPE-STRING-INSTEAD-OF-BOOLEAN",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "spoiled",
+   "in": "body",
+   "class": "type-string-instead-of-boolean",
+   "valid": false,
+   "value": "yes",
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1,
+     "spoiled": "yes"
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "seq": 191
+  },
+  {
+   "id": "API-EP-CON-SPOIL-I-TYPE-ARRAY",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "spoiled",
+   "in": "body",
+   "class": "type-array",
+   "valid": false,
+   "value": [
+    1
+   ],
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1,
+     "spoiled": [
+      1
+     ]
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "seq": 192
+  },
+  {
+   "id": "API-EP-CON-ENTRY-V-EXISTING-STOCK-ENTRY",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "stock_entry_id",
+   "in": "body",
+   "class": "existing-stock-entry",
+   "valid": true,
+   "value": {
+    "$fixture": "stock_entry_id"
+   },
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1,
+     "stock_entry_id": {
+      "$fixture": "stock_entry_id"
+     }
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "stored_as": "stock_id",
+   "seq": 193
+  },
+  {
+   "id": "API-EP-CON-ENTRY-I-NON-EXISTING-STOCK-ENTRY",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "stock_entry_id",
+   "in": "body",
+   "class": "non-existing-stock-entry",
+   "valid": false,
+   "value": "sqe-no-such-entry",
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1,
+     "stock_entry_id": "sqe-no-such-entry"
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "seq": 194
+  },
+  {
+   "id": "API-EP-CON-TTYPE-V-ENUM-CONSUME",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "transaction_type",
+   "in": "body",
+   "class": "enum-consume",
+   "valid": true,
+   "value": "consume",
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1,
+     "transaction_type": "consume"
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "stored_as": "transaction_type",
+   "seq": 195
+  },
+  {
+   "id": "API-EP-CON-TTYPE-V-ENUM-INVENTORY-CORRECTION",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "transaction_type",
+   "in": "body",
+   "class": "enum-inventory-correction",
+   "valid": true,
+   "value": "inventory-correction",
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1,
+     "transaction_type": "inventory-correction"
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "stored_as": "transaction_type",
+   "seq": 196
+  },
+  {
+   "id": "API-EP-CON-TTYPE-I-NOT-IN-ENUM",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "transaction_type",
+   "in": "body",
+   "class": "not-in-enum",
+   "valid": false,
+   "value": "bogus-value",
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1,
+     "transaction_type": "bogus-value"
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "seq": 197
+  },
+  {
+   "id": "API-EP-CON-TTYPE-I-PURCHASE-TYPE-NOT-ALLOWED-FOR-CONSUME",
+   "technique": "EP",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": "transaction_type",
+   "in": "body",
+   "class": "purchase-type-not-allowed-for-consume",
+   "valid": false,
+   "value": "purchase",
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1,
+     "transaction_type": "purchase"
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "seq": 198
+  },
+  {
+   "id": "API-CT-CON-TEXT-PLAIN",
+   "technique": "CT",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": null,
+   "in": null,
+   "class": "Content-Type text/plain",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "transport": {
+    "content_type": "text/plain"
+   },
+   "seq": 199
+  },
+  {
+   "id": "API-CT-CON-MISSING",
+   "technique": "CT",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": null,
+   "in": null,
+   "class": "no Content-Type header",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "transport": {
+    "content_type": null
+   },
+   "seq": 200
+  },
+  {
+   "id": "API-CT-CON-JSON-CHARSET",
+   "technique": "CT",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": null,
+   "in": null,
+   "class": "Content-Type application/json; charset=utf-8 (valid media type)",
+   "valid": true,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "transport": {
+    "content_type": "application/json; charset=utf-8"
+   },
+   "seq": 201
+  },
+  {
+   "id": "API-CT-CON-MALFORMED-JSON",
+   "technique": "CT",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": null,
+   "in": null,
+   "class": "malformed JSON body",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "transport": {
+    "raw_body": "{\"amount\": 1"
+   },
+   "seq": 202
+  },
+  {
+   "id": "API-CT-CON-EMPTY-BODY",
+   "technique": "CT",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": null,
+   "in": null,
+   "class": "empty body with JSON Content-Type",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "transport": {
+    "raw_body": ""
+   },
+   "seq": 203
+  },
+  {
+   "id": "API-AUTH-CON-NONE",
+   "technique": "AUTH",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": null,
+   "in": null,
+   "class": "API key none",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1
+    }
+   },
+   "expected_status": 401,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "auth": "none",
+   "seq": 204
+  },
+  {
+   "id": "API-AUTH-CON-INVALID",
+   "technique": "AUTH",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": null,
+   "in": null,
+   "class": "API key invalid",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1
+    }
+   },
+   "expected_status": 401,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "auth": "invalid",
+   "seq": 205
+  },
+  {
+   "id": "API-AUTH-CON-VALID",
+   "technique": "AUTH",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": null,
+   "in": null,
+   "class": "API key valid (manager)",
+   "valid": true,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "auth": "valid",
+   "seq": 206
+  },
+  {
+   "id": "API-ROLE-CON-CLERK",
+   "technique": "ROLE",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": null,
+   "in": null,
+   "class": "role clerk",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1
+    }
+   },
+   "expected_status": 403,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "role": "clerk",
+   "seq": 207
+  },
+  {
+   "id": "API-ROLE-CON-MANAGER",
+   "technique": "ROLE",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": null,
+   "in": null,
+   "class": "role manager",
+   "valid": true,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "role": "manager",
+   "seq": 208
+  },
+  {
+   "id": "API-METH-CON-PUT",
+   "technique": "METH",
+   "operation": "consumeProduct",
+   "method": "POST",
+   "path": "/stock/products/{productId}/consume",
+   "input": null,
+   "in": null,
+   "class": "undocumented method PUT",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 1
+    },
+    "body": {
+     "amount": 1
+    }
+   },
+   "expected_status": 405,
+   "requirements": [
+    "BR-01",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-10"
+   ],
+   "send_method": "PUT",
+   "seq": 209
+  },
+  {
+   "id": "API-EP-ENT-BASE",
+   "technique": "EP",
+   "operation": "getProductStockEntries",
+   "method": "GET",
+   "path": "/stock/products/{productId}/entries",
+   "input": null,
+   "in": null,
+   "class": "base request (all optional inputs omitted)",
+   "valid": true,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 2
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "FR-05",
+    "FR-11"
+   ],
+   "seq": 210
+  },
+  {
+   "id": "API-EP-ENT-PID-V-REPRESENTATIVE",
+   "technique": "EP",
+   "operation": "getProductStockEntries",
+   "method": "GET",
+   "path": "/stock/products/{productId}/entries",
+   "input": "productId",
+   "in": "path",
+   "class": "representative",
+   "valid": true,
+   "value": 2,
+   "request": {
+    "path": {
+     "productId": 2
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "FR-05",
+    "FR-11"
+   ],
+   "seq": 211
+  },
+  {
+   "id": "API-EP-ENT-PID-I-TYPE-NON-NUMERIC-STRING",
+   "technique": "EP",
+   "operation": "getProductStockEntries",
+   "method": "GET",
+   "path": "/stock/products/{productId}/entries",
+   "input": "productId",
+   "in": "path",
+   "class": "type-non-numeric-string",
+   "valid": false,
+   "value": "abc",
+   "request": {
+    "path": {
+     "productId": "abc"
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "FR-05",
+    "FR-11"
+   ],
+   "seq": 212
+  },
+  {
+   "id": "API-EP-ENT-PID-I-TYPE-NON-INTEGER-NUMBER",
+   "technique": "EP",
+   "operation": "getProductStockEntries",
+   "method": "GET",
+   "path": "/stock/products/{productId}/entries",
+   "input": "productId",
+   "in": "path",
+   "class": "type-non-integer-number",
+   "valid": false,
+   "value": "1.5",
+   "request": {
+    "path": {
+     "productId": "1.5"
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "FR-05",
+    "FR-11"
+   ],
+   "seq": 213
+  },
+  {
+   "id": "API-EP-ENT-PID-I-BELOW-RANGE",
+   "technique": "EP",
+   "operation": "getProductStockEntries",
+   "method": "GET",
+   "path": "/stock/products/{productId}/entries",
+   "input": "productId",
+   "in": "path",
+   "class": "below-range",
+   "valid": false,
+   "value": -99,
+   "request": {
+    "path": {
+     "productId": -99
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "FR-05",
+    "FR-11"
+   ],
+   "seq": 214
+  },
+  {
+   "id": "API-EP-ENT-PID-I-NON-EXISTING-PRODUCT",
+   "technique": "EP",
+   "operation": "getProductStockEntries",
+   "method": "GET",
+   "path": "/stock/products/{productId}/entries",
+   "input": "productId",
+   "in": "path",
+   "class": "non-existing-product",
+   "valid": false,
+   "value": 999999,
+   "request": {
+    "path": {
+     "productId": 999999
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "FR-05",
+    "FR-11"
+   ],
+   "seq": 215
+  },
+  {
+   "id": "API-EP-ENT-PID-I-INACTIVE-PRODUCT",
+   "technique": "EP",
+   "operation": "getProductStockEntries",
+   "method": "GET",
+   "path": "/stock/products/{productId}/entries",
+   "input": "productId",
+   "in": "path",
+   "class": "inactive-product",
+   "valid": false,
+   "value": 6,
+   "request": {
+    "path": {
+     "productId": 6
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "FR-05",
+    "FR-11"
+   ],
+   "seq": 216
+  },
+  {
+   "id": "API-BVA-ENT-PID-MIN-BELOW",
+   "technique": "BVA",
+   "operation": "getProductStockEntries",
+   "method": "GET",
+   "path": "/stock/products/{productId}/entries",
+   "input": "productId",
+   "in": "path",
+   "class": "min-incl 1: below",
+   "valid": false,
+   "value": 0,
+   "request": {
+    "path": {
+     "productId": 0
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "FR-05",
+    "FR-11"
+   ],
+   "limit": "MIN",
+   "limit_value": 1,
+   "point": "BELOW",
+   "seq": 217
+  },
+  {
+   "id": "API-BVA-ENT-PID-MIN-AT",
+   "technique": "BVA",
+   "operation": "getProductStockEntries",
+   "method": "GET",
+   "path": "/stock/products/{productId}/entries",
+   "input": "productId",
+   "in": "path",
+   "class": "min-incl 1: at",
+   "valid": true,
+   "value": 1,
+   "request": {
+    "path": {
+     "productId": 1
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "FR-05",
+    "FR-11"
+   ],
+   "limit": "MIN",
+   "limit_value": 1,
+   "point": "AT",
+   "seq": 218
+  },
+  {
+   "id": "API-BVA-ENT-PID-MIN-ABOVE",
+   "technique": "BVA",
+   "operation": "getProductStockEntries",
+   "method": "GET",
+   "path": "/stock/products/{productId}/entries",
+   "input": "productId",
+   "in": "path",
+   "class": "min-incl 1: above",
+   "valid": true,
+   "value": 2,
+   "request": {
+    "path": {
+     "productId": 2
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "FR-05",
+    "FR-11"
+   ],
+   "limit": "MIN",
+   "limit_value": 1,
+   "point": "ABOVE",
+   "seq": 219
+  },
+  {
+   "id": "API-AUTH-ENT-NONE",
+   "technique": "AUTH",
+   "operation": "getProductStockEntries",
+   "method": "GET",
+   "path": "/stock/products/{productId}/entries",
+   "input": null,
+   "in": null,
+   "class": "API key none",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 2
+    }
+   },
+   "expected_status": 401,
+   "requirements": [
+    "FR-05",
+    "FR-11"
+   ],
+   "auth": "none",
+   "seq": 220
+  },
+  {
+   "id": "API-AUTH-ENT-INVALID",
+   "technique": "AUTH",
+   "operation": "getProductStockEntries",
+   "method": "GET",
+   "path": "/stock/products/{productId}/entries",
+   "input": null,
+   "in": null,
+   "class": "API key invalid",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 2
+    }
+   },
+   "expected_status": 401,
+   "requirements": [
+    "FR-05",
+    "FR-11"
+   ],
+   "auth": "invalid",
+   "seq": 221
+  },
+  {
+   "id": "API-AUTH-ENT-VALID",
+   "technique": "AUTH",
+   "operation": "getProductStockEntries",
+   "method": "GET",
+   "path": "/stock/products/{productId}/entries",
+   "input": null,
+   "in": null,
+   "class": "API key valid (manager)",
+   "valid": true,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 2
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "FR-05",
+    "FR-11"
+   ],
+   "auth": "valid",
+   "seq": 222
+  },
+  {
+   "id": "API-ROLE-ENT-CLERK",
+   "technique": "ROLE",
+   "operation": "getProductStockEntries",
+   "method": "GET",
+   "path": "/stock/products/{productId}/entries",
+   "input": null,
+   "in": null,
+   "class": "role clerk",
+   "valid": true,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 2
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "FR-05",
+    "FR-11"
+   ],
+   "role": "clerk",
+   "seq": 223
+  },
+  {
+   "id": "API-ROLE-ENT-MANAGER",
+   "technique": "ROLE",
+   "operation": "getProductStockEntries",
+   "method": "GET",
+   "path": "/stock/products/{productId}/entries",
+   "input": null,
+   "in": null,
+   "class": "role manager",
+   "valid": true,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 2
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "FR-05",
+    "FR-11"
+   ],
+   "role": "manager",
+   "seq": 224
+  },
+  {
+   "id": "API-METH-ENT-PUT",
+   "technique": "METH",
+   "operation": "getProductStockEntries",
+   "method": "GET",
+   "path": "/stock/products/{productId}/entries",
+   "input": null,
+   "in": null,
+   "class": "undocumented method PUT",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "productId": 2
+    }
+   },
+   "expected_status": 405,
+   "requirements": [
+    "FR-05",
+    "FR-11"
+   ],
+   "send_method": "PUT",
+   "seq": 225
+  },
+  {
+   "id": "API-EP-TRX-BASE",
+   "technique": "EP",
+   "operation": "getTransaction",
+   "method": "GET",
+   "path": "/stock/transactions/{transactionId}",
+   "input": null,
+   "in": null,
+   "class": "base request (all optional inputs omitted)",
+   "valid": true,
+   "value": null,
+   "request": {
+    "path": {
+     "transactionId": {
+      "$fixture": "purchase_transaction"
+     }
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "FR-09",
+    "FR-11"
+   ],
+   "seq": 226
+  },
+  {
+   "id": "API-EP-TRX-TID-V-REPRESENTATIVE",
+   "technique": "EP",
+   "operation": "getTransaction",
+   "method": "GET",
+   "path": "/stock/transactions/{transactionId}",
+   "input": "transactionId",
+   "in": "path",
+   "class": "representative",
+   "valid": true,
+   "value": {
+    "$fixture": "purchase_transaction"
+   },
+   "request": {
+    "path": {
+     "transactionId": {
+      "$fixture": "purchase_transaction"
+     }
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "FR-09",
+    "FR-11"
+   ],
+   "seq": 227
+  },
+  {
+   "id": "API-EP-TRX-TID-I-TYPE-PATTERN-VIOLATION",
+   "technique": "EP",
+   "operation": "getTransaction",
+   "method": "GET",
+   "path": "/stock/transactions/{transactionId}",
+   "input": "transactionId",
+   "in": "path",
+   "class": "type-pattern-violation",
+   "valid": false,
+   "value": "not-a-valid-id",
+   "request": {
+    "path": {
+     "transactionId": "not-a-valid-id"
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "FR-09",
+    "FR-11"
+   ],
+   "seq": 228
+  },
+  {
+   "id": "API-EP-TRX-TID-I-WELL-FORMED-NON-EXISTING",
+   "technique": "EP",
+   "operation": "getTransaction",
+   "method": "GET",
+   "path": "/stock/transactions/{transactionId}",
+   "input": "transactionId",
+   "in": "path",
+   "class": "well-formed-non-existing",
+   "valid": false,
+   "value": "0000000000000",
+   "request": {
+    "path": {
+     "transactionId": "0000000000000"
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "FR-09",
+    "FR-11"
+   ],
+   "seq": 229
+  },
+  {
+   "id": "API-AUTH-TRX-NONE",
+   "technique": "AUTH",
+   "operation": "getTransaction",
+   "method": "GET",
+   "path": "/stock/transactions/{transactionId}",
+   "input": null,
+   "in": null,
+   "class": "API key none",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "transactionId": {
+      "$fixture": "purchase_transaction"
+     }
+    }
+   },
+   "expected_status": 401,
+   "requirements": [
+    "FR-09",
+    "FR-11"
+   ],
+   "auth": "none",
+   "seq": 230
+  },
+  {
+   "id": "API-AUTH-TRX-INVALID",
+   "technique": "AUTH",
+   "operation": "getTransaction",
+   "method": "GET",
+   "path": "/stock/transactions/{transactionId}",
+   "input": null,
+   "in": null,
+   "class": "API key invalid",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "transactionId": {
+      "$fixture": "purchase_transaction"
+     }
+    }
+   },
+   "expected_status": 401,
+   "requirements": [
+    "FR-09",
+    "FR-11"
+   ],
+   "auth": "invalid",
+   "seq": 231
+  },
+  {
+   "id": "API-AUTH-TRX-VALID",
+   "technique": "AUTH",
+   "operation": "getTransaction",
+   "method": "GET",
+   "path": "/stock/transactions/{transactionId}",
+   "input": null,
+   "in": null,
+   "class": "API key valid (manager)",
+   "valid": true,
+   "value": null,
+   "request": {
+    "path": {
+     "transactionId": {
+      "$fixture": "purchase_transaction"
+     }
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "FR-09",
+    "FR-11"
+   ],
+   "auth": "valid",
+   "seq": 232
+  },
+  {
+   "id": "API-ROLE-TRX-CLERK",
+   "technique": "ROLE",
+   "operation": "getTransaction",
+   "method": "GET",
+   "path": "/stock/transactions/{transactionId}",
+   "input": null,
+   "in": null,
+   "class": "role clerk",
+   "valid": true,
+   "value": null,
+   "request": {
+    "path": {
+     "transactionId": {
+      "$fixture": "purchase_transaction"
+     }
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "FR-09",
+    "FR-11"
+   ],
+   "role": "clerk",
+   "seq": 233
+  },
+  {
+   "id": "API-ROLE-TRX-MANAGER",
+   "technique": "ROLE",
+   "operation": "getTransaction",
+   "method": "GET",
+   "path": "/stock/transactions/{transactionId}",
+   "input": null,
+   "in": null,
+   "class": "role manager",
+   "valid": true,
+   "value": null,
+   "request": {
+    "path": {
+     "transactionId": {
+      "$fixture": "purchase_transaction"
+     }
+    }
+   },
+   "expected_status": 200,
+   "requirements": [
+    "FR-09",
+    "FR-11"
+   ],
+   "role": "manager",
+   "seq": 234
+  },
+  {
+   "id": "API-METH-TRX-PUT",
+   "technique": "METH",
+   "operation": "getTransaction",
+   "method": "GET",
+   "path": "/stock/transactions/{transactionId}",
+   "input": null,
+   "in": null,
+   "class": "undocumented method PUT",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "transactionId": {
+      "$fixture": "purchase_transaction"
+     }
+    }
+   },
+   "expected_status": 405,
+   "requirements": [
+    "FR-09",
+    "FR-11"
+   ],
+   "send_method": "PUT",
+   "seq": 235
+  },
+  {
+   "id": "API-EP-UNT-BASE",
+   "technique": "EP",
+   "operation": "undoTransaction",
+   "method": "POST",
+   "path": "/stock/transactions/{transactionId}/undo",
+   "input": null,
+   "in": null,
+   "class": "base request (all optional inputs omitted)",
+   "valid": true,
+   "value": null,
+   "request": {
+    "path": {
+     "transactionId": {
+      "$fixture": "purchase_transaction"
+     }
+    }
+   },
+   "expected_status": 204,
+   "requirements": [
+    "BR-04",
+    "FR-09",
+    "FR-10"
+   ],
+   "seq": 236
+  },
+  {
+   "id": "API-EP-UNT-TID-V-CONSUME-TRANSACTION",
+   "technique": "EP",
+   "operation": "undoTransaction",
+   "method": "POST",
+   "path": "/stock/transactions/{transactionId}/undo",
+   "input": "transactionId",
+   "in": "path",
+   "class": "consume-transaction",
+   "valid": true,
+   "value": {
+    "$fixture": "consume_transaction"
+   },
+   "request": {
+    "path": {
+     "transactionId": {
+      "$fixture": "consume_transaction"
+     }
+    }
+   },
+   "expected_status": 204,
+   "requirements": [
+    "BR-04",
+    "FR-09",
+    "FR-10"
+   ],
+   "seq": 237
+  },
+  {
+   "id": "API-EP-UNT-TID-I-TYPE-PATTERN-VIOLATION",
+   "technique": "EP",
+   "operation": "undoTransaction",
+   "method": "POST",
+   "path": "/stock/transactions/{transactionId}/undo",
+   "input": "transactionId",
+   "in": "path",
+   "class": "type-pattern-violation",
+   "valid": false,
+   "value": "not-a-valid-id",
+   "request": {
+    "path": {
+     "transactionId": "not-a-valid-id"
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-04",
+    "FR-09",
+    "FR-10"
+   ],
+   "seq": 238
+  },
+  {
+   "id": "API-EP-UNT-TID-I-WELL-FORMED-NON-EXISTING",
+   "technique": "EP",
+   "operation": "undoTransaction",
+   "method": "POST",
+   "path": "/stock/transactions/{transactionId}/undo",
+   "input": "transactionId",
+   "in": "path",
+   "class": "well-formed-non-existing",
+   "valid": false,
+   "value": "0000000000000",
+   "request": {
+    "path": {
+     "transactionId": "0000000000000"
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-04",
+    "FR-09",
+    "FR-10"
+   ],
+   "seq": 239
+  },
+  {
+   "id": "API-EP-UNT-TID-I-ALREADY-UNDONE-TRANSACTION",
+   "technique": "EP",
+   "operation": "undoTransaction",
+   "method": "POST",
+   "path": "/stock/transactions/{transactionId}/undo",
+   "input": "transactionId",
+   "in": "path",
+   "class": "already-undone-transaction",
+   "valid": false,
+   "value": {
+    "$fixture": "undone_transaction"
+   },
+   "request": {
+    "path": {
+     "transactionId": {
+      "$fixture": "undone_transaction"
+     }
+    }
+   },
+   "expected_status": 400,
+   "requirements": [
+    "BR-04",
+    "FR-09",
+    "FR-10"
+   ],
+   "seq": 240
+  },
+  {
+   "id": "API-AUTH-UNT-NONE",
+   "technique": "AUTH",
+   "operation": "undoTransaction",
+   "method": "POST",
+   "path": "/stock/transactions/{transactionId}/undo",
+   "input": null,
+   "in": null,
+   "class": "API key none",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "transactionId": {
+      "$fixture": "purchase_transaction"
+     }
+    }
+   },
+   "expected_status": 401,
+   "requirements": [
+    "BR-04",
+    "FR-09",
+    "FR-10"
+   ],
+   "auth": "none",
+   "seq": 241
+  },
+  {
+   "id": "API-AUTH-UNT-INVALID",
+   "technique": "AUTH",
+   "operation": "undoTransaction",
+   "method": "POST",
+   "path": "/stock/transactions/{transactionId}/undo",
+   "input": null,
+   "in": null,
+   "class": "API key invalid",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "transactionId": {
+      "$fixture": "purchase_transaction"
+     }
+    }
+   },
+   "expected_status": 401,
+   "requirements": [
+    "BR-04",
+    "FR-09",
+    "FR-10"
+   ],
+   "auth": "invalid",
+   "seq": 242
+  },
+  {
+   "id": "API-AUTH-UNT-VALID",
+   "technique": "AUTH",
+   "operation": "undoTransaction",
+   "method": "POST",
+   "path": "/stock/transactions/{transactionId}/undo",
+   "input": null,
+   "in": null,
+   "class": "API key valid (manager)",
+   "valid": true,
+   "value": null,
+   "request": {
+    "path": {
+     "transactionId": {
+      "$fixture": "purchase_transaction"
+     }
+    }
+   },
+   "expected_status": 204,
+   "requirements": [
+    "BR-04",
+    "FR-09",
+    "FR-10"
+   ],
+   "auth": "valid",
+   "seq": 243
+  },
+  {
+   "id": "API-ROLE-UNT-CLERK",
+   "technique": "ROLE",
+   "operation": "undoTransaction",
+   "method": "POST",
+   "path": "/stock/transactions/{transactionId}/undo",
+   "input": null,
+   "in": null,
+   "class": "role clerk",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "transactionId": {
+      "$fixture": "purchase_transaction"
+     }
+    }
+   },
+   "expected_status": 403,
+   "requirements": [
+    "BR-04",
+    "FR-09",
+    "FR-10"
+   ],
+   "role": "clerk",
+   "seq": 244
+  },
+  {
+   "id": "API-ROLE-UNT-MANAGER",
+   "technique": "ROLE",
+   "operation": "undoTransaction",
+   "method": "POST",
+   "path": "/stock/transactions/{transactionId}/undo",
+   "input": null,
+   "in": null,
+   "class": "role manager",
+   "valid": true,
+   "value": null,
+   "request": {
+    "path": {
+     "transactionId": {
+      "$fixture": "purchase_transaction"
+     }
+    }
+   },
+   "expected_status": 204,
+   "requirements": [
+    "BR-04",
+    "FR-09",
+    "FR-10"
+   ],
+   "role": "manager",
+   "seq": 245
+  },
+  {
+   "id": "API-METH-UNT-PUT",
+   "technique": "METH",
+   "operation": "undoTransaction",
+   "method": "POST",
+   "path": "/stock/transactions/{transactionId}/undo",
+   "input": null,
+   "in": null,
+   "class": "undocumented method PUT",
+   "valid": false,
+   "value": null,
+   "request": {
+    "path": {
+     "transactionId": {
+      "$fixture": "purchase_transaction"
+     }
+    }
+   },
+   "expected_status": 405,
+   "requirements": [
+    "BR-04",
+    "FR-09",
+    "FR-10"
+   ],
+   "send_method": "PUT",
+   "seq": 246
+  }
+ ]
+}

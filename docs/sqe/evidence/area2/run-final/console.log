@@ -1,0 +1,391 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0
+rootdir: E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\tests\team\api
+configfile: pytest.ini
+plugins: html-4.2.0, metadata-3.1.1
+collected 365 items
+
+tests\team\api\tests\api\test_decision_tables.py ....................... [  6%]
+.......................x.....                                            [ 14%]
+tests\team\api\tests\api\test_duplicates_and_crossflow.py xx......x..... [ 18%]
+                                                                         [ 18%]
+tests\team\api\tests\api\test_generated_cases.py ...................xx.. [ 24%]
+......xx........xxxxx........xxxxxx..x...x.xx..........xxxxxx....xxxxx.x [ 44%]
+xx...xxxx....x........xx.........x.xxxxx...........x..x.xx...x....xx...x [ 63%]
+xx..xxxxxx................x.....x.....x..x.......x..x.......x.....x..... [ 83%]
+x.....x.                                                                 [ 85%]
+tests\team\api\tests\api\test_rules_and_security.py ........xxxxx.xxxx.x [ 91%]
+.x.                                                                      [ 92%]
+tests\team\api\tests\api\test_state_transitions.py ...x......            [ 94%]
+tests\team\api\tests\unit\test_generator.py ...................          [100%]
+
+=================================== PASSES ====================================
+- generated xml file: E:\Fast_University\Semester 6\SQE\Final_Project\grocy-sqe-project\docs\sqe\evidence\area2\run-final\junit.xml -
+- Generated html report: file:///E:/Fast_University/Semester%206/SQE/Final_Project/grocy-sqe-project/docs/sqe/evidence/area2/run-final/report.html -
+=========================== short test summary info ===========================
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-01]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-02]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-03]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-04]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-05]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-06]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-07]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-08]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-09]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-10]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-11]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-12]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-13]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-14]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-15]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-16]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-17]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-18]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-19]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-20]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-21]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-22]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-23]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-24]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-25]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-26]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-27]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-28]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-29]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-30]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-31]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-32]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-33]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-34]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-35]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br02_default_due_date[API-DT-BR02-36]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br02_explicit_due_date_overrides_every_rule
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br02_location_omitted_default_location_is_freezer
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br03_tare_weight[API-DT-BR03-P1]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br03_tare_weight[API-DT-BR03-P2]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br03_tare_weight[API-DT-BR03-P3]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br03_tare_weight[API-DT-BR03-P4]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br03_tare_weight[API-DT-BR03-P5]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br03_tare_weight[API-DT-BR03-C1]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br03_tare_weight[API-DT-BR03-C2]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br03_tare_weight[API-DT-BR03-C3]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br03_tare_weight[API-DT-BR03-C5]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br03_tare_weight[API-DT-BR03-C6]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br03_tare_weight[API-DT-BR03-C7]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br03_tare_weight[API-DT-BR03-C8]
+PASSED tests\team\api\tests\api\test_decision_tables.py::test_br03_tare_weight[API-DT-BR03-C9]
+PASSED tests\team\api\tests\api\test_duplicates_and_crossflow.py::test_undo_sent_twice_reverts_once
+PASSED tests\team\api\tests\api\test_duplicates_and_crossflow.py::test_undo_transaction_sent_twice
+PASSED tests\team\api\tests\api\test_duplicates_and_crossflow.py::test_rejected_consume_sent_twice_changes_nothing
+PASSED tests\team\api\tests\api\test_duplicates_and_crossflow.py::test_repeated_reads_are_safe
+PASSED tests\team\api\tests\api\test_duplicates_and_crossflow.py::test_worked_example_purchase_consume_reject
+PASSED tests\team\api\tests\api\test_duplicates_and_crossflow.py::test_consume_uses_first_due_first_out
+PASSED tests\team\api\tests\api\test_duplicates_and_crossflow.py::test_undone_consume_makes_stock_consumable_again
+PASSED tests\team\api\tests\api\test_duplicates_and_crossflow.py::test_undo_in_reverse_order_is_allowed
+PASSED tests\team\api\tests\api\test_duplicates_and_crossflow.py::test_clerk_purchases_manager_consumes
+PASSED tests\team\api\tests\api\test_duplicates_and_crossflow.py::test_consume_restricted_to_location
+PASSED tests\team\api\tests\api\test_duplicates_and_crossflow.py::test_consume_specific_stock_entry_overrides_fifo
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-BKG-BASE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-BKG-BID-V-UNDONE-BOOKING-IS-READABLE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-BKG-BID-I-TYPE-NON-NUMERIC-STRING]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-BKG-BID-I-BELOW-RANGE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-BKG-BID-I-NON-EXISTING-BOOKING]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-BKG-BID-MIN-BELOW]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-BKG-BID-MIN-AT]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-BKG-BID-MIN-ABOVE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-UNB-BASE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-UNB-BID-V-ACTIVE-CONSUME-BOOKING]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-UNB-BID-I-TYPE-NON-NUMERIC-STRING]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-UNB-BID-I-BELOW-RANGE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-UNB-BID-I-NON-EXISTING-BOOKING]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-UNB-BID-I-ALREADY-UNDONE-BOOKING]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-UNB-BID-MIN-BELOW]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-UNB-BID-MIN-AT]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-UNB-BID-MIN-ABOVE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-PROD-BASE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-PROD-PID-V-REPRESENTATIVE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-PROD-PID-I-BELOW-RANGE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-PROD-PID-I-NON-EXISTING-PRODUCT]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-PROD-PID-I-INACTIVE-PRODUCT]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-PROD-PID-MIN-BELOW]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-PROD-PID-MIN-AT]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-PROD-PID-MIN-ABOVE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-BASE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-PID-V-ACTIVE-PRODUCT-MOUSE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-PID-I-BELOW-RANGE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-PID-I-NON-EXISTING-PRODUCT]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-PID-I-INACTIVE-PRODUCT]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-ADD-PID-MIN-BELOW]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-ADD-PID-MIN-AT]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-ADD-PID-MIN-ABOVE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-AMT-V-FRACTIONAL-AMOUNT]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-AMT-V-VERY-LARGE-AMOUNT]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-AMT-I-BELOW-RANGE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-ADD-AMT-XMIN-BELOW]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-ADD-AMT-XMIN-AT]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-ADD-AMT-XMIN-ABOVE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-REQ-ADD-AMT-OMITTED]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-BBD-V-NORMAL-DATE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-BBD-V-LEAP-DAY]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-BBD-V-NULL]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-ADD-BBD-DMAX-BELOW]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-ADD-BBD-DMAX-AT]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-LOC-V-NON-FREEZER-LOCATION]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-LOC-V-FREEZER-LOCATION]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-LOC-V-NULL]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-LOC-I-TYPE-NON-INTEGER-NUMBER]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-LOC-I-BELOW-RANGE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-LOC-I-NON-EXISTING-LOCATION]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-ADD-LOC-MIN-BELOW]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-ADD-LOC-MIN-AT]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-ADD-LOC-MIN-ABOVE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-NOTE-V-PLAIN-TEXT]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-NOTE-V-NULL]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-NOTE-I-TYPE-ARRAY]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-PRICE-V-NORMAL-PRICE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-PRICE-V-NULL]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-ADD-PRICE-MIN-AT]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-ADD-PRICE-MIN-ABOVE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-PDATE-V-PAST-DATE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-PDATE-V-NULL]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-SLOC-V-NULL]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-LABEL-V-NO-LABEL]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-LABEL-V-SINGLE-LABEL]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-LABEL-V-LABEL-PER-UNIT]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-ADD-LABEL-MIN-AT]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-ADD-LABEL-MIN-ABOVE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-ADD-LABEL-MAX-BELOW]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-ADD-LABEL-MAX-AT]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-TTYPE-V-ENUM-PURCHASE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-TTYPE-V-ENUM-INVENTORY-CORRECTION]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-TTYPE-V-ENUM-SELF-PRODUCTION]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-TTYPE-I-TYPE-NUMBER-INSTEAD-OF-STRING]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-TTYPE-I-NOT-IN-ENUM]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-TTYPE-I-CONSUME-TYPE-NOT-ALLOWED-FOR-ADD]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-BASE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-PID-V-ACTIVE-PRODUCT-WITH-STOCK-MOUSE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-PID-I-BELOW-RANGE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-PID-I-NON-EXISTING-PRODUCT]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-PID-I-INACTIVE-PRODUCT]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-PID-I-PRODUCT-WITHOUT-STOCK]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-CON-PID-MIN-BELOW]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-CON-PID-MIN-AT]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-CON-PID-MIN-ABOVE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-SUBST-V-TRUE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-SUBST-V-FALSE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-AMT-V-REPRESENTATIVE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-AMT-I-BELOW-RANGE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-AMT-I-FAR-ABOVE-STOCK]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-CON-AMT-XMIN-BELOW]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-CON-AMT-XMIN-AT]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-CON-AMT-XMIN-ABOVE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-CON-AMT-DMAX-BELOW]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-CON-AMT-DMAX-AT]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-CON-AMT-DMAX-ABOVE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-REQ-CON-AMT-OMITTED]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-EXACT-V-TRUE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-EXACT-V-FALSE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-LOC-V-LOCATION-WITH-STOCK]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-LOC-V-NULL]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-LOC-I-TYPE-NON-INTEGER-NUMBER]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-LOC-I-BELOW-RANGE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-LOC-I-LOCATION-WITHOUT-STOCK]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-LOC-I-NON-EXISTING-LOCATION]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-CON-LOC-MIN-AT]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-CON-LOC-MIN-ABOVE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-SPOIL-V-TRUE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-SPOIL-V-FALSE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-ENTRY-V-EXISTING-STOCK-ENTRY]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-ENTRY-I-NON-EXISTING-STOCK-ENTRY]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-TTYPE-V-ENUM-CONSUME]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ENT-BASE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ENT-PID-V-REPRESENTATIVE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-ENT-PID-MIN-AT]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-ENT-PID-MIN-ABOVE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-TRX-BASE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-TRX-TID-V-REPRESENTATIVE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-TRX-TID-I-TYPE-PATTERN-VIOLATION]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-TRX-TID-I-WELL-FORMED-NON-EXISTING]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-UNT-BASE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-UNT-TID-V-CONSUME-TRANSACTION]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-UNT-TID-I-TYPE-PATTERN-VIOLATION]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-UNT-TID-I-WELL-FORMED-NON-EXISTING]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-UNT-TID-I-ALREADY-UNDONE-TRANSACTION]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-AUTH-BKG-NONE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-AUTH-BKG-INVALID]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-AUTH-BKG-VALID]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-ROLE-BKG-CLERK]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-ROLE-BKG-MANAGER]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-AUTH-UNB-NONE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-AUTH-UNB-INVALID]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-AUTH-UNB-VALID]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-ROLE-UNB-CLERK]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-ROLE-UNB-MANAGER]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-AUTH-PROD-NONE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-AUTH-PROD-INVALID]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-AUTH-PROD-VALID]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-ROLE-PROD-CLERK]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-ROLE-PROD-MANAGER]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-CT-ADD-TEXT-PLAIN]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-CT-ADD-MISSING]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-CT-ADD-MALFORMED-JSON]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-CT-ADD-EMPTY-BODY]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-AUTH-ADD-NONE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-AUTH-ADD-INVALID]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-AUTH-ADD-VALID]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-ROLE-ADD-CLERK]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-ROLE-ADD-MANAGER]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-CT-CON-TEXT-PLAIN]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-CT-CON-MISSING]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-CT-CON-MALFORMED-JSON]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-CT-CON-EMPTY-BODY]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-AUTH-CON-NONE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-AUTH-CON-INVALID]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-AUTH-CON-VALID]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-ROLE-CON-CLERK]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-ROLE-CON-MANAGER]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-AUTH-ENT-NONE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-AUTH-ENT-INVALID]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-AUTH-ENT-VALID]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-ROLE-ENT-CLERK]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-ROLE-ENT-MANAGER]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-AUTH-TRX-NONE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-AUTH-TRX-INVALID]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-AUTH-TRX-VALID]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-ROLE-TRX-CLERK]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-ROLE-TRX-MANAGER]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-AUTH-UNT-NONE]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-AUTH-UNT-INVALID]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-AUTH-UNT-VALID]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-ROLE-UNT-CLERK]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-ROLE-UNT-MANAGER]
+PASSED tests\team\api\tests\api\test_generated_cases.py::test_generated_data_matches_spec
+PASSED tests\team\api\tests\api\test_rules_and_security.py::test_rule_rejection_message_and_no_change[API-RR-01]
+PASSED tests\team\api\tests\api\test_rules_and_security.py::test_rule_rejection_message_and_no_change[API-RR-02]
+PASSED tests\team\api\tests\api\test_rules_and_security.py::test_rule_rejection_message_and_no_change[API-RR-03]
+PASSED tests\team\api\tests\api\test_rules_and_security.py::test_rule_rejection_message_and_no_change[API-RR-04]
+PASSED tests\team\api\tests\api\test_rules_and_security.py::test_rule_rejection_message_and_no_change[API-RR-05]
+PASSED tests\team\api\tests\api\test_rules_and_security.py::test_rule_rejection_message_and_no_change[API-RR-06]
+PASSED tests\team\api\tests\api\test_rules_and_security.py::test_rule_rejection_message_and_no_change[API-RR-11]
+PASSED tests\team\api\tests\api\test_rules_and_security.py::test_rule_rejection_message_and_no_change[API-RR-12]
+PASSED tests\team\api\tests\api\test_rules_and_security.py::test_handled_400_reveals_no_internals
+PASSED tests\team\api\tests\api\test_rules_and_security.py::test_api_key_in_query_string_is_accepted
+PASSED tests\team\api\tests\api\test_rules_and_security.py::test_invalid_key_cannot_write
+PASSED tests\team\api\tests\api\test_rules_and_security.py::test_html_in_note_is_sanitised
+PASSED tests\team\api\tests\api\test_state_transitions.py::test_active_purchase_to_undone
+PASSED tests\team\api\tests\api\test_state_transitions.py::test_undone_booking_cannot_be_undone_again
+PASSED tests\team\api\tests\api\test_state_transitions.py::test_active_consume_to_undone_restores_stock
+PASSED tests\team\api\tests\api\test_state_transitions.py::test_purchase_with_correlated_later_booking_cannot_be_undone
+PASSED tests\team\api\tests\api\test_state_transitions.py::test_undo_transaction_then_again
+PASSED tests\team\api\tests\api\test_state_transitions.py::test_undo_booking_of_undone_transaction
+PASSED tests\team\api\tests\api\test_state_transitions.py::test_partially_undone_transaction_then_undo_rest
+PASSED tests\team\api\tests\api\test_state_transitions.py::test_clerk_cannot_undo
+PASSED tests\team\api\tests\api\test_state_transitions.py::test_undo_non_existing_booking
+PASSED tests\team\api\tests\unit\test_generator.py::test_bva_exclusive_minimum_three_points
+PASSED tests\team\api\tests\unit\test_generator.py::test_bva_inclusive_min_and_max
+PASSED tests\team\api\tests\unit\test_generator.py::test_bva_exclusive_maximum
+PASSED tests\team\api\tests\unit\test_generator.py::test_bva_dynamic_maximum_uses_runtime_placeholder
+PASSED tests\team\api\tests\unit\test_generator.py::test_bva_date_maximum
+PASSED tests\team\api\tests\unit\test_generator.py::test_bva_relative_date_today
+PASSED tests\team\api\tests\unit\test_generator.py::test_ep_enum_boolean_nullable_and_date_classes
+PASSED tests\team\api\tests\unit\test_generator.py::test_ep_type_classes_for_numbers_and_path
+PASSED tests\team\api\tests\unit\test_generator.py::test_domain_invalid_value_flips_bva_validity
+PASSED tests\team\api\tests\unit\test_generator.py::test_bva_can_be_disabled_and_inputs_skipped
+PASSED tests\team\api\tests\unit\test_generator.py::test_required_field_omission_case
+PASSED tests\team\api\tests\unit\test_generator.py::test_expected_status_from_validity_and_roles
+PASSED tests\team\api\tests\unit\test_generator.py::test_content_type_cases_only_for_operations_with_body
+PASSED tests\team\api\tests\unit\test_generator.py::test_one_changed_input_per_case
+PASSED tests\team\api\tests\unit\test_generator.py::test_deterministic_and_unique_ids
+PASSED tests\team\api\tests\unit\test_generator.py::test_committed_generated_file_is_up_to_date
+PASSED tests\team\api\tests\unit\test_generator.py::test_every_spec_input_is_generated_or_explicitly_skipped
+PASSED tests\team\api\tests\unit\test_generator.py::test_known_defect_patterns_all_match_something
+PASSED tests\team\api\tests\unit\test_generator.py::test_valid_example_breaking_a_new_limit_becomes_invalid
+XFAIL tests\team\api\tests\api\test_decision_tables.py::test_br03_tare_weight[API-DT-BR03-C4] - D-A2-07: abs() turns a gross increase into a consumption
+XFAIL tests\team\api\tests\api\test_duplicates_and_crossflow.py::test_identical_purchase_sent_twice - D-A2-09: Repeating an identical purchase / consume request creates duplicate bookings (no idempotency, A-01)
+XFAIL tests\team\api\tests\api\test_duplicates_and_crossflow.py::test_identical_consume_sent_twice - D-A2-09: Repeating an identical purchase / consume request creates duplicate bookings (no idempotency, A-01)
+XFAIL tests\team\api\tests\api\test_duplicates_and_crossflow.py::test_undo_purchase_after_partial_consume_keeps_journal_consistent - D-A2-08: Purchase booking can be undone after part of its stock was consumed - journal and stock disagree (A-02)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-PROD-PID-I-TYPE-NON-NUMERIC-STRING] - D-A2-01: Wrong JSON type / non-numeric path id raises an unhandled TypeError -> HTTP 500
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-PROD-PID-I-TYPE-NON-INTEGER-NUMBER] - D-A2-03: Invalid optional inputs are silently coerced or ignored (HTTP 200, stock changed)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-PID-I-TYPE-NON-NUMERIC-STRING] - D-A2-01: Wrong JSON type / non-numeric path id raises an unhandled TypeError -> HTTP 500
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-PID-I-TYPE-NON-INTEGER-NUMBER] - D-A2-03: Invalid optional inputs are silently coerced or ignored (HTTP 200, stock changed)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-AMT-I-TYPE-NON-NUMERIC-STRING] - D-A2-01: Wrong JSON type / non-numeric path id raises an unhandled TypeError -> HTTP 500
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-AMT-I-TYPE-BOOLEAN-INSTEAD-OF-NUMBER] - D-A2-03: Invalid optional inputs are silently coerced or ignored (HTTP 200, stock changed)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-AMT-I-TYPE-ARRAY] - D-A2-01: Wrong JSON type / non-numeric path id raises an unhandled TypeError -> HTTP 500
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-AMT-I-TYPE-NUMBER-OVERFLOW-1E400] - D-A2-01: Wrong JSON type / non-numeric path id raises an unhandled TypeError -> HTTP 500
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-AMT-I-TYPE-NULL] - D-A2-01: Wrong JSON type / non-numeric path id raises an unhandled TypeError -> HTTP 500
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-BBD-I-IMPOSSIBLE-DATE-FEB-30] - D-A2-03: Invalid optional inputs are silently coerced or ignored (HTTP 200, stock changed)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-BBD-I-INVALID-MONTH-13] - D-A2-03: Invalid optional inputs are silently coerced or ignored (HTTP 200, stock changed)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-BBD-I-WRONG-FORMAT-DD-MM-YYYY] - D-A2-03: Invalid optional inputs are silently coerced or ignored (HTTP 200, stock changed)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-BBD-I-NOT-A-DATE] - D-A2-03: Invalid optional inputs are silently coerced or ignored (HTTP 200, stock changed)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-BBD-I-NUMBER-INSTEAD-OF-DATE] - D-A2-03: Invalid optional inputs are silently coerced or ignored (HTTP 200, stock changed)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-BBD-I-DATE-AFTER-MAXIMUM] - D-A2-04: Range limits not enforced (negative price, due date after 2999-12-31, stock_label_type outside 0..2, store id < 1)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-ADD-BBD-DMAX-ABOVE] - D-A2-04: Range limits not enforced (negative price, due date after 2999-12-31, stock_label_type outside 0..2, store id < 1)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-LOC-I-TYPE-NON-NUMERIC-STRING] - D-A2-03: Invalid optional inputs are silently coerced or ignored (HTTP 200, stock changed)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-LOC-I-TYPE-BOOLEAN-INSTEAD-OF-NUMBER] - D-A2-03: Invalid optional inputs are silently coerced or ignored (HTTP 200, stock changed)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-LOC-I-TYPE-ARRAY] - D-A2-03: Invalid optional inputs are silently coerced or ignored (HTTP 200, stock changed)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-PRICE-I-TYPE-NON-NUMERIC-STRING] - D-A2-03: Invalid optional inputs are silently coerced or ignored (HTTP 200, stock changed)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-PRICE-I-TYPE-BOOLEAN-INSTEAD-OF-NUMBER] - D-A2-03: Invalid optional inputs are silently coerced or ignored (HTTP 200, stock changed)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-PRICE-I-TYPE-ARRAY] - D-A2-03: Invalid optional inputs are silently coerced or ignored (HTTP 200, stock changed)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-PRICE-I-TYPE-NUMBER-OVERFLOW-1E400] - D-A2-03: Invalid optional inputs are silently coerced or ignored (HTTP 200, stock changed)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-PRICE-I-BELOW-RANGE] - D-A2-04: Range limits not enforced (negative price, due date after 2999-12-31, stock_label_type outside 0..2, store id < 1)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-ADD-PRICE-MIN-BELOW] - D-A2-04: Range limits not enforced (negative price, due date after 2999-12-31, stock_label_type outside 0..2, store id < 1)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-PDATE-I-IMPOSSIBLE-DATE-FEB-30] - D-A2-03: Invalid optional inputs are silently coerced or ignored (HTTP 200, stock changed)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-PDATE-I-INVALID-MONTH-13] - D-A2-03: Invalid optional inputs are silently coerced or ignored (HTTP 200, stock changed)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-PDATE-I-WRONG-FORMAT-DD-MM-YYYY] - D-A2-03: Invalid optional inputs are silently coerced or ignored (HTTP 200, stock changed)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-PDATE-I-NOT-A-DATE] - D-A2-03: Invalid optional inputs are silently coerced or ignored (HTTP 200, stock changed)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-PDATE-I-NUMBER-INSTEAD-OF-DATE] - D-A2-03: Invalid optional inputs are silently coerced or ignored (HTTP 200, stock changed)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-SLOC-I-TYPE-NON-NUMERIC-STRING] - D-A2-03: Invalid optional inputs are silently coerced or ignored (HTTP 200, stock changed)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-SLOC-I-BELOW-RANGE] - D-A2-04: Range limits not enforced (negative price, due date after 2999-12-31, stock_label_type outside 0..2, store id < 1)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-SLOC-I-NON-EXISTING-STORE] - D-A2-05: Purchase stores stock at a non-existing location (when a due date is sent) or for a non-existing store
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-LABEL-I-TYPE-NON-NUMERIC-STRING] - D-A2-03: Invalid optional inputs are silently coerced or ignored (HTTP 200, stock changed)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-LABEL-I-BELOW-RANGE] - D-A2-04: Range limits not enforced (negative price, due date after 2999-12-31, stock_label_type outside 0..2, store id < 1)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ADD-LABEL-I-ABOVE-RANGE] - D-A2-04: Range limits not enforced (negative price, due date after 2999-12-31, stock_label_type outside 0..2, store id < 1)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-ADD-LABEL-MIN-BELOW] - D-A2-04: Range limits not enforced (negative price, due date after 2999-12-31, stock_label_type outside 0..2, store id < 1)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-ADD-LABEL-MAX-ABOVE] - D-A2-04: Range limits not enforced (negative price, due date after 2999-12-31, stock_label_type outside 0..2, store id < 1)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-PID-I-TYPE-NON-NUMERIC-STRING] - D-A2-01: Wrong JSON type / non-numeric path id raises an unhandled TypeError -> HTTP 500
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-PID-I-TYPE-NON-INTEGER-NUMBER] - D-A2-03: Invalid optional inputs are silently coerced or ignored (HTTP 200, stock changed)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-SUBST-I-TYPE-ARRAY] - D-A2-03: Invalid optional inputs are silently coerced or ignored (HTTP 200, stock changed)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-AMT-I-TYPE-NON-NUMERIC-STRING] - D-A2-01: Wrong JSON type / non-numeric path id raises an unhandled TypeError -> HTTP 500
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-AMT-I-TYPE-BOOLEAN-INSTEAD-OF-NUMBER] - D-A2-03: Invalid optional inputs are silently coerced or ignored (HTTP 200, stock changed)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-AMT-I-TYPE-ARRAY] - D-A2-01: Wrong JSON type / non-numeric path id raises an unhandled TypeError -> HTTP 500
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-AMT-I-TYPE-NUMBER-OVERFLOW-1E400] - D-A2-01: Wrong JSON type / non-numeric path id raises an unhandled TypeError -> HTTP 500
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-AMT-I-TYPE-NULL] - D-A2-01: Wrong JSON type / non-numeric path id raises an unhandled TypeError -> HTTP 500
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-EXACT-I-TYPE-ARRAY] - D-A2-03: Invalid optional inputs are silently coerced or ignored (HTTP 200, stock changed)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-LOC-I-TYPE-NON-NUMERIC-STRING] - D-A2-03: Invalid optional inputs are silently coerced or ignored (HTTP 200, stock changed)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-LOC-I-TYPE-BOOLEAN-INSTEAD-OF-NUMBER] - D-A2-03: Invalid optional inputs are silently coerced or ignored (HTTP 200, stock changed)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-LOC-I-TYPE-ARRAY] - D-A2-03: Invalid optional inputs are silently coerced or ignored (HTTP 200, stock changed)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-CON-LOC-MIN-BELOW] - D-A2-03: Invalid optional inputs are silently coerced or ignored (HTTP 200, stock changed)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-SPOIL-I-TYPE-STRING-INSTEAD-OF-BOOLEAN] - D-A2-03: Invalid optional inputs are silently coerced or ignored (HTTP 200, stock changed)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-SPOIL-I-TYPE-ARRAY] - D-A2-01: Wrong JSON type / non-numeric path id raises an unhandled TypeError -> HTTP 500
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-TTYPE-V-ENUM-INVENTORY-CORRECTION] - D-A2-06: Consume ignores transaction_type (controller reads misspelled key 'transactiontype')
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-TTYPE-I-NOT-IN-ENUM] - D-A2-06: Consume ignores transaction_type (controller reads misspelled key 'transactiontype')
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-CON-TTYPE-I-PURCHASE-TYPE-NOT-ALLOWED-FOR-CONSUME] - D-A2-06: Consume ignores transaction_type (controller reads misspelled key 'transactiontype')
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ENT-PID-I-TYPE-NON-NUMERIC-STRING] - D-A2-01: Wrong JSON type / non-numeric path id raises an unhandled TypeError -> HTTP 500
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ENT-PID-I-TYPE-NON-INTEGER-NUMBER] - D-A2-03: Invalid optional inputs are silently coerced or ignored (HTTP 200, stock changed)
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ENT-PID-I-BELOW-RANGE] - D-A2-13: GET /stock/products/{id}/entries answers 200 [] for non-existing, inactive or id <= 0 products
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ENT-PID-I-NON-EXISTING-PRODUCT] - D-A2-13: GET /stock/products/{id}/entries answers 200 [] for non-existing, inactive or id <= 0 products
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-EP-ENT-PID-I-INACTIVE-PRODUCT] - D-A2-13: GET /stock/products/{id}/entries answers 200 [] for non-existing, inactive or id <= 0 products
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_input_partition[API-BVA-ENT-PID-MIN-BELOW] - D-A2-13: GET /stock/products/{id}/entries answers 200 [] for non-existing, inactive or id <= 0 products
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-METH-BKG-PUT] - D-A2-11: Undocumented HTTP methods and unknown /api routes answer 200 with an empty body instead of 405 / 404
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-METH-UNB-PUT] - D-A2-11: Undocumented HTTP methods and unknown /api routes answer 200 with an empty body instead of 405 / 404
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-METH-PROD-PUT] - D-A2-11: Undocumented HTTP methods and unknown /api routes answer 200 with an empty body instead of 405 / 404
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-CT-ADD-JSON-CHARSET] - D-A2-10: Content-Type "application/json; charset=utf-8" is rejected with 400 Bad Content-Type
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-METH-ADD-PUT] - D-A2-11: Undocumented HTTP methods and unknown /api routes answer 200 with an empty body instead of 405 / 404
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-CT-CON-JSON-CHARSET] - D-A2-10: Content-Type "application/json; charset=utf-8" is rejected with 400 Bad Content-Type
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-METH-CON-PUT] - D-A2-11: Undocumented HTTP methods and unknown /api routes answer 200 with an empty body instead of 405 / 404
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-METH-ENT-PUT] - D-A2-11: Undocumented HTTP methods and unknown /api routes answer 200 with an empty body instead of 405 / 404
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-METH-TRX-PUT] - D-A2-11: Undocumented HTTP methods and unknown /api routes answer 200 with an empty body instead of 405 / 404
+XFAIL tests\team\api\tests\api\test_generated_cases.py::test_protocol[API-METH-UNT-PUT] - D-A2-11: Undocumented HTTP methods and unknown /api routes answer 200 with an empty body instead of 405 / 404
+XFAIL tests\team\api\tests\api\test_rules_and_security.py::test_purchase_at_non_existing_location_with_due_date - D-A2-05: Purchase stores stock at a non-existing location (when a due date is sent) or for a non-existing store
+XFAIL tests\team\api\tests\api\test_rules_and_security.py::test_unknown_stock_entry_gives_meaningful_error - D-A2-14: Misleading error "No transaction was found by the given transaction id" for a rejected consume
+XFAIL tests\team\api\tests\api\test_rules_and_security.py::test_label_per_unit_with_fractional_amount - D-A2-12: stock_label_type=2 with a fractional amount silently drops the fraction (2.5 -> 2 units)
+XFAIL tests\team\api\tests\api\test_rules_and_security.py::test_consume_more_than_selected_entry_holds - D-A2-16: Consume with stock_entry_id checks the amount against the product total, not the entry - reports success but consumes less (code review CR-01)
+XFAIL tests\team\api\tests\api\test_rules_and_security.py::test_tare_zero_consume_gives_meaningful_error - D-A2-14: Misleading error "No transaction was found by the given transaction id" for a rejected consume
+XFAIL tests\team\api\tests\api\test_rules_and_security.py::test_bad_content_type_reveals_no_internals - D-A2-02: Error responses leak stack trace, absolute server paths, call arguments or raw SQL errors (A-03)
+XFAIL tests\team\api\tests\api\test_rules_and_security.py::test_forbidden_reveals_no_internals - D-A2-02: Error responses leak stack trace, absolute server paths, call arguments or raw SQL errors (A-03)
+XFAIL tests\team\api\tests\api\test_rules_and_security.py::test_server_error_reveals_no_internals - D-A2-02: Error responses leak stack trace, absolute server paths, call arguments or raw SQL errors (A-03)
+XFAIL tests\team\api\tests\api\test_rules_and_security.py::test_database_error_reveals_no_internals - D-A2-02: Error responses leak stack trace, absolute server paths, call arguments or raw SQL errors (A-03)
+XFAIL tests\team\api\tests\api\test_rules_and_security.py::test_401_has_json_error_body - D-A2-15: 401 responses have an empty text/html body instead of a JSON error
+XFAIL tests\team\api\tests\api\test_rules_and_security.py::test_unknown_api_route_is_404 - D-A2-11: Undocumented HTTP methods and unknown /api routes answer 200 with an empty body instead of 405 / 404
+XFAIL tests\team\api\tests\api\test_state_transitions.py::test_purchase_with_dependent_consume_cannot_be_undone - D-A2-08: Purchase booking can be undone after part of its stock was consumed - journal and stock disagree (A-02)
+================= 277 passed, 88 xfailed in 299.03s (0:04:59) =================

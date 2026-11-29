@@ -1,0 +1,9 @@
+# Area 2 - API & integration tests (install into tests/team/api/.venv)
+#   python -m venv tests/team/api/.venv
+#   tests/team/api/.venv/Scripts/python -m pip install -r tests/team/api/requirements.txt   (Windows)
+#   tests/team/api/.venv/bin/python -m pip install -r tests/team/api/requirements.txt       (Linux / CI)
+pytest==9.2.0
+pytest-html==4.2.0
+requests==2.34.2
+PyYAML==6.0.4
+jsonschema==4.26.0

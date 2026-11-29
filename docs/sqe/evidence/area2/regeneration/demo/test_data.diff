@@ -1,0 +1,2730 @@
+--- test_data.baseline.json
++++ test_data.changed.json
+@@ -5,17 +5,17 @@
+  },
+  "spec": {
+-  "file": "stock-workflows.openapi.yaml",
++  "file": "stock-workflows.changed.openapi.yaml",
+   "title": "Grocy stock workflows API (W1 Purchase / W2 Consume / Undo) - SQE test contract",
+-  "version": "4.7.1-sqe.1",
+-  "sha256": "791333e1569ead98fa71d27d8faa3d48e423ec9636b3787b43233a28c8ecfe09"
++  "version": "4.7.1-sqe.1-demo",
++  "sha256": "e124becaf1a67aeade606f4c5bbae2d936304979da27bd7a0d72b3fe4f8e1dda"
+  },
+  "summary": {
+   "operations": 8,
+-  "cases": 246,
++  "cases": 250,
+   "by_technique": {
+    "AUTH": 24,
+-   "BVA": 45,
++   "BVA": 48,
+    "CT": 10,
+-   "EP": 141,
++   "EP": 142,
+    "METH": 8,
+    "REQ": 2,
+@@ -23,5 +23,5 @@
+   },
+   "valid": 97,
+-  "invalid": 149
++  "invalid": 153
+  },
+  "operations": {
+@@ -219,7 +219,7 @@
+      "required": true,
+      "type": "number",
+-     "valid_classes": 2,
+-     "invalid_classes": 6,
+-     "bva_points": 3,
++     "valid_classes": 1,
++     "invalid_classes": 8,
++     "bva_points": 6,
+      "bva_skipped_reason": null
+     },
+@@ -2062,5 +2062,5 @@
+   },
+   {
+-   "id": "API-EP-ADD-AMT-V-VERY-LARGE-AMOUNT",
++   "id": "API-EP-ADD-AMT-I-VERY-LARGE-AMOUNT",
+    "technique": "EP",
+    "operation": "addProduct",
+@@ -2070,5 +2070,5 @@
+    "in": "body",
+    "class": "very-large-amount",
+-   "valid": true,
++   "valid": false,
+    "value": 1e+300,
+    "request": {
+@@ -2080,13 +2080,14 @@
+     }
+    },
+-   "expected_status": 200,
+-   "requirements": [
+-    "BR-01",
+-    "FR-01",
+-    "FR-02",
+-    "FR-03",
+-    "FR-04",
+-    "FR-10"
+-   ],
++   "expected_status": 400,
++   "requirements": [
++    "BR-01",
++    "FR-01",
++    "FR-02",
++    "FR-03",
++    "FR-04",
++    "FR-10"
++   ],
++   "note": "violates maximum 1000",
+    "seq": 57
+   },
+@@ -2280,4 +2281,34 @@
+   },
+   {
++   "id": "API-EP-ADD-AMT-I-ABOVE-RANGE",
++   "technique": "EP",
++   "operation": "addProduct",
++   "method": "POST",
++   "path": "/stock/products/{productId}/add",
++   "input": "amount",
++   "in": "body",
++   "class": "above-range",
++   "valid": false,
++   "value": 1001.0,
++   "request": {
++    "path": {
++     "productId": 1
++    },
++    "body": {
++     "amount": 1001.0
++    }
++   },
++   "expected_status": 400,
++   "requirements": [
++    "BR-01",
++    "FR-01",
++    "FR-02",
++    "FR-03",
++    "FR-04",
++    "FR-10"
++   ],
++   "seq": 64
++  },
++  {
+    "id": "API-BVA-ADD-AMT-XMIN-BELOW",
+    "technique": "BVA",
+@@ -2310,5 +2341,5 @@
+    "limit_value": 0,
+    "point": "BELOW",
+-   "seq": 64
++   "seq": 65
+   },
+   {
+@@ -2343,5 +2374,5 @@
+    "limit_value": 0,
+    "point": "AT",
+-   "seq": 65
++   "seq": 66
+   },
+   {
+@@ -2376,5 +2407,104 @@
+    "limit_value": 0,
+    "point": "ABOVE",
+-   "seq": 66
++   "seq": 67
++  },
++  {
++   "id": "API-BVA-ADD-AMT-MAX-BELOW",
++   "technique": "BVA",
++   "operation": "addProduct",
++   "method": "POST",
++   "path": "/stock/products/{productId}/add",
++   "input": "amount",
++   "in": "body",
++   "class": "max-incl 1000: below",
++   "valid": true,
++   "value": 999.99,
++   "request": {
++    "path": {
++     "productId": 1
++    },
++    "body": {
++     "amount": 999.99
++    }
++   },
++   "expected_status": 200,
++   "requirements": [
++    "BR-01",
++    "FR-01",
++    "FR-02",
++    "FR-03",
++    "FR-04",
++    "FR-10"
++   ],
++   "limit": "MAX",
++   "limit_value": 1000,
++   "point": "BELOW",
++   "seq": 68
++  },
++  {
++   "id": "API-BVA-ADD-AMT-MAX-AT",
++   "technique": "BVA",
++   "operation": "addProduct",
++   "method": "POST",
++   "path": "/stock/products/{productId}/add",
++   "input": "amount",
++   "in": "body",
++   "class": "max-incl 1000: at",
++   "valid": true,
++   "value": 1000.0,
++   "request": {
++    "path": {
++     "productId": 1
++    },
++    "body": {
++     "amount": 1000.0
++    }
++   },
++   "expected_status": 200,
++   "requirements": [
++    "BR-01",
++    "FR-01",
++    "FR-02",
++    "FR-03",
++    "FR-04",
++    "FR-10"
++   ],
++   "limit": "MAX",
++   "limit_value": 1000,
++   "point": "AT",
++   "seq": 69
++  },
++  {
++   "id": "API-BVA-ADD-AMT-MAX-ABOVE",
++   "technique": "BVA",
++   "operation": "addProduct",
++   "method": "POST",
++   "path": "/stock/products/{productId}/add",
++   "input": "amount",
++   "in": "body",
++   "class": "max-incl 1000: above",
++   "valid": false,
++   "value": 1000.01,
++   "request": {
++    "path": {
++     "productId": 1
++    },
++    "body": {
++     "amount": 1000.01
++    }
++   },
++   "expected_status": 400,
++   "requirements": [
++    "BR-01",
++    "FR-01",
++    "FR-02",
++    "FR-03",
++    "FR-04",
++    "FR-10"
++   ],
++   "limit": "MAX",
++   "limit_value": 1000,
++   "point": "ABOVE",
++   "seq": 70
+   },
+   {
+@@ -2404,5 +2534,5 @@
+     "FR-10"
+    ],
+-   "seq": 67
++   "seq": 71
+   },
+   {
+@@ -2436,5 +2566,5 @@
+    ],
+    "stored_as": "best_before_date",
+-   "seq": 68
++   "seq": 72
+   },
+   {
+@@ -2468,5 +2598,5 @@
+    ],
+    "stored_as": "best_before_date",
+-   "seq": 69
++   "seq": 73
+   },
+   {
+@@ -2500,5 +2630,5 @@
+    ],
+    "stored_as": "best_before_date",
+-   "seq": 70
++   "seq": 74
+   },
+   {
+@@ -2531,5 +2661,5 @@
+     "FR-10"
+    ],
+-   "seq": 71
++   "seq": 75
+   },
+   {
+@@ -2562,5 +2692,5 @@
+     "FR-10"
+    ],
+-   "seq": 72
++   "seq": 76
+   },
+   {
+@@ -2593,5 +2723,5 @@
+     "FR-10"
+    ],
+-   "seq": 73
++   "seq": 77
+   },
+   {
+@@ -2624,5 +2754,5 @@
+     "FR-10"
+    ],
+-   "seq": 74
++   "seq": 78
+   },
+   {
+@@ -2655,5 +2785,5 @@
+     "FR-10"
+    ],
+-   "seq": 75
++   "seq": 79
+   },
+   {
+@@ -2686,5 +2816,5 @@
+     "FR-10"
+    ],
+-   "seq": 76
++   "seq": 80
+   },
+   {
+@@ -2721,5 +2851,5 @@
+    "limit_value": "2999-12-31",
+    "point": "BELOW",
+-   "seq": 77
++   "seq": 81
+   },
+   {
+@@ -2756,5 +2886,5 @@
+    "limit_value": "2999-12-31",
+    "point": "AT",
+-   "seq": 78
++   "seq": 82
+   },
+   {
+@@ -2790,5 +2920,5 @@
+    "limit_value": "2999-12-31",
+    "point": "ABOVE",
+-   "seq": 79
++   "seq": 83
+   },
+   {
+@@ -2822,5 +2952,5 @@
+    ],
+    "stored_as": "location_id",
+-   "seq": 80
++   "seq": 84
+   },
+   {
+@@ -2854,5 +2984,5 @@
+    ],
+    "stored_as": "location_id",
+-   "seq": 81
++   "seq": 85
+   },
+   {
+@@ -2886,5 +3016,5 @@
+    ],
+    "stored_as": "location_id",
+-   "seq": 82
++   "seq": 86
+   },
+   {
+@@ -2917,5 +3047,5 @@
+     "FR-10"
+    ],
+-   "seq": 83
++   "seq": 87
+   },
+   {
+@@ -2948,5 +3078,5 @@
+     "FR-10"
+    ],
+-   "seq": 84
++   "seq": 88
+   },
+   {
+@@ -2979,5 +3109,5 @@
+     "FR-10"
+    ],
+-   "seq": 85
++   "seq": 89
+   },
+   {
+@@ -3014,5 +3144,5 @@
+     "FR-10"
+    ],
+-   "seq": 86
++   "seq": 90
+   },
+   {
+@@ -3045,5 +3175,5 @@
+     "FR-10"
+    ],
+-   "seq": 87
++   "seq": 91
+   },
+   {
+@@ -3076,5 +3206,5 @@
+     "FR-10"
+    ],
+-   "seq": 88
++   "seq": 92
+   },
+   {
+@@ -3110,5 +3240,5 @@
+    "limit_value": 1,
+    "point": "BELOW",
+-   "seq": 89
++   "seq": 93
+   },
+   {
+@@ -3145,5 +3275,5 @@
+    "point": "AT",
+    "domain_note": "location id 1 does not exist in the seed data",
+-   "seq": 90
++   "seq": 94
+   },
+   {
+@@ -3180,5 +3310,5 @@
+    "limit_value": 1,
+    "point": "ABOVE",
+-   "seq": 91
++   "seq": 95
+   },
+   {
+@@ -3212,5 +3342,5 @@
+    ],
+    "stored_as": "note",
+-   "seq": 92
++   "seq": 96
+   },
+   {
+@@ -3244,5 +3374,5 @@
+    ],
+    "stored_as": "note",
+-   "seq": 93
++   "seq": 97
+   },
+   {
+@@ -3279,5 +3409,5 @@
+     "FR-10"
+    ],
+-   "seq": 94
++   "seq": 98
+   },
+   {
+@@ -3311,5 +3441,5 @@
+    ],
+    "stored_as": "price",
+-   "seq": 95
++   "seq": 99
+   },
+   {
+@@ -3343,5 +3473,5 @@
+    ],
+    "stored_as": "price",
+-   "seq": 96
++   "seq": 100
+   },
+   {
+@@ -3374,5 +3504,5 @@
+     "FR-10"
+    ],
+-   "seq": 97
++   "seq": 101
+   },
+   {
+@@ -3405,5 +3535,5 @@
+     "FR-10"
+    ],
+-   "seq": 98
++   "seq": 102
+   },
+   {
+@@ -3440,5 +3570,5 @@
+     "FR-10"
+    ],
+-   "seq": 99
++   "seq": 103
+   },
+   {
+@@ -3475,5 +3605,5 @@
+     "FR-10"
+    ],
+-   "seq": 100
++   "seq": 104
+   },
+   {
+@@ -3506,8 +3636,8 @@
+     "FR-10"
+    ],
+-   "seq": 101
+-  },
+-  {
+-   "id": "API-BVA-ADD-PRICE-MIN-BELOW",
++   "seq": 105
++  },
++  {
++   "id": "API-BVA-ADD-PRICE-XMIN-BELOW",
+    "technique": "BVA",
+    "operation": "addProduct",
+@@ -3516,5 +3646,5 @@
+    "input": "price",
+    "in": "body",
+-   "class": "min-incl 0: below",
++   "class": "min-excl 0: below",
+    "valid": false,
+    "value": -0.01,
+@@ -3526,4 +3656,637 @@
+      "amount": 2,
+      "price": -0.01
++    }
++   },
++   "expected_status": 400,
++   "requirements": [
++    "BR-01",
++    "FR-01",
++    "FR-02",
++    "FR-03",
++    "FR-04",
++    "FR-10"
++   ],
++   "limit": "XMIN",
++   "limit_value": 0,
++   "point": "BELOW",
++   "seq": 106
++  },
++  {
++   "id": "API-BVA-ADD-PRICE-XMIN-AT",
++   "technique": "BVA",
++   "operation": "addProduct",
++   "method": "POST",
++   "path": "/stock/products/{productId}/add",
++   "input": "price",
++   "in": "body",
++   "class": "min-excl 0: at",
++   "valid": false,
++   "value": 0.0,
++   "request": {
++    "path": {
++     "productId": 1
++    },
++    "body": {
++     "amount": 2,
++     "price": 0.0
++    }
++   },
++   "expected_status": 400,
++   "requirements": [
++    "BR-01",
++    "FR-01",
++    "FR-02",
++    "FR-03",
++    "FR-04",
++    "FR-10"
++   ],
++   "limit": "XMIN",
++   "limit_value": 0,
++   "point": "AT",
++   "seq": 107
++  },
++  {
++   "id": "API-BVA-ADD-PRICE-XMIN-ABOVE",
++   "technique": "BVA",
++   "operation": "addProduct",
++   "method": "POST",
++   "path": "/stock/products/{productId}/add",
++   "input": "price",
++   "in": "body",
++   "class": "min-excl 0: above",
++   "valid": true,
++   "value": 0.01,
++   "request": {
++    "path": {
++     "productId": 1
++    },
++    "body": {
++     "amount": 2,
++     "price": 0.01
++    }
++   },
++   "expected_status": 200,
++   "requirements": [
++    "BR-01",
++    "FR-01",
++    "FR-02",
++    "FR-03",
++    "FR-04",
++    "FR-10"
++   ],
++   "stored_as": "price",
++   "limit": "XMIN",
++   "limit_value": 0,
++   "point": "ABOVE",
++   "seq": 108
++  },
++  {
++   "id": "API-EP-ADD-PDATE-V-PAST-DATE",
++   "technique": "EP",
++   "operation": "addProduct",
++   "method": "POST",
++   "path": "/stock/products/{productId}/add",
++   "input": "purchased_date",
++   "in": "body",
++   "class": "past-date",
++   "valid": true,
++   "value": "2026-01-15",
++   "request": {
++    "path": {
++     "productId": 1
++    },
++    "body": {
++     "amount": 2,
++     "purchased_date": "2026-01-15"
++    }
++   },
++   "expected_status": 200,
++   "requirements": [
++    "BR-01",
++    "FR-01",
++    "FR-02",
++    "FR-03",
++    "FR-04",
++    "FR-10"
++   ],
++   "stored_as": "purchased_date",
++   "seq": 109
++  },
++  {
++   "id": "API-EP-ADD-PDATE-V-NULL",
++   "technique": "EP",
++   "operation": "addProduct",
++   "method": "POST",
++   "path": "/stock/products/{productId}/add",
++   "input": "purchased_date",
++   "in": "body",
++   "class": "null",
++   "valid": true,
++   "value": null,
++   "request": {
++    "path": {
++     "productId": 1
++    },
++    "body": {
++     "amount": 2,
++     "purchased_date": null
++    }
++   },
++   "expected_status": 200,
++   "requirements": [
++    "BR-01",
++    "FR-01",
++    "FR-02",
++    "FR-03",
++    "FR-04",
++    "FR-10"
++   ],
++   "stored_as": "purchased_date",
++   "seq": 110
++  },
++  {
++   "id": "API-EP-ADD-PDATE-I-IMPOSSIBLE-DATE-FEB-30",
++   "technique": "EP",
++   "operation": "addProduct",
++   "method": "POST",
++   "path": "/stock/products/{productId}/add",
++   "input": "purchased_date",
++   "in": "body",
++   "class": "impossible-date-feb-30",
++   "valid": false,
++   "value": "2026-02-30",
++   "request": {
++    "path": {
++     "productId": 1
++    },
++    "body": {
++     "amount": 2,
++     "purchased_date": "2026-02-30"
++    }
++   },
++   "expected_status": 400,
++   "requirements": [
++    "BR-01",
++    "FR-01",
++    "FR-02",
++    "FR-03",
++    "FR-04",
++    "FR-10"
++   ],
++   "seq": 111
++  },
++  {
++   "id": "API-EP-ADD-PDATE-I-INVALID-MONTH-13",
++   "technique": "EP",
++   "operation": "addProduct",
++   "method": "POST",
++   "path": "/stock/products/{productId}/add",
++   "input": "purchased_date",
++   "in": "body",
++   "class": "invalid-month-13",
++   "valid": false,
++   "value": "2026-13-01",
++   "request": {
++    "path": {
++     "productId": 1
++    },
++    "body": {
++     "amount": 2,
++     "purchased_date": "2026-13-01"
++    }
++   },
++   "expected_status": 400,
++   "requirements": [
++    "BR-01",
++    "FR-01",
++    "FR-02",
++    "FR-03",
++    "FR-04",
++    "FR-10"
++   ],
++   "seq": 112
++  },
++  {
++   "id": "API-EP-ADD-PDATE-I-WRONG-FORMAT-DD-MM-YYYY",
++   "technique": "EP",
++   "operation": "addProduct",
++   "method": "POST",
++   "path": "/stock/products/{productId}/add",
++   "input": "purchased_date",
++   "in": "body",
++   "class": "wrong-format-dd-mm-yyyy",
++   "valid": false,
++   "value": "31/12/2026",
++   "request": {
++    "path": {
++     "productId": 1
++    },
++    "body": {
++     "amount": 2,
++     "purchased_date": "31/12/2026"
++    }
++   },
++   "expected_status": 400,
++   "requirements": [
++    "BR-01",
++    "FR-01",
++    "FR-02",
++    "FR-03",
++    "FR-04",
++    "FR-10"
++   ],
++   "seq": 113
++  },
++  {
++   "id": "API-EP-ADD-PDATE-I-NOT-A-DATE",
++   "technique": "EP",
++   "operation": "addProduct",
++   "method": "POST",
++   "path": "/stock/products/{productId}/add",
++   "input": "purchased_date",
++   "in": "body",
++   "class": "not-a-date",
++   "valid": false,
++   "value": "not-a-date",
++   "request": {
++    "path": {
++     "productId": 1
++    },
++    "body": {
++     "amount": 2,
++     "purchased_date": "not-a-date"
++    }
++   },
++   "expected_status": 400,
++   "requirements": [
++    "BR-01",
++    "FR-01",
++    "FR-02",
++    "FR-03",
++    "FR-04",
++    "FR-10"
++   ],
++   "seq": 114
++  },
++  {
++   "id": "API-EP-ADD-PDATE-I-NUMBER-INSTEAD-OF-DATE",
++   "technique": "EP",
++   "operation": "addProduct",
++   "method": "POST",
++   "path": "/stock/products/{productId}/add",
++   "input": "purchased_date",
++   "in": "body",
++   "class": "number-instead-of-date",
++   "valid": false,
++   "value": 20261231,
++   "request": {
++    "path": {
++     "productId": 1
++    },
++    "body": {
++     "amount": 2,
++     "purchased_date": 20261231
++    }
++   },
++   "expected_status": 400,
++   "requirements": [
++    "BR-01",
++    "FR-01",
++    "FR-02",
++    "FR-03",
++    "FR-04",
++    "FR-10"
++   ],
++   "seq": 115
++  },
++  {
++   "id": "API-EP-ADD-SLOC-V-NULL",
++   "technique": "EP",
++   "operation": "addProduct",
++   "method": "POST",
++   "path": "/stock/products/{productId}/add",
++   "input": "shopping_location_id",
++   "in": "body",
++   "class": "null",
++   "valid": true,
++   "value": null,
++   "request": {
++    "path": {
++     "productId": 1
++    },
++    "body": {
++     "amount": 2,
++     "shopping_location_id": null
++    }
++   },
++   "expected_status": 200,
++   "requirements": [
++    "BR-01",
++    "FR-01",
++    "FR-02",
++    "FR-03",
++    "FR-04",
++    "FR-10"
++   ],
++   "stored_as": "shopping_location_id",
++   "seq": 116
++  },
++  {
++   "id": "API-EP-ADD-SLOC-I-TYPE-NON-NUMERIC-STRING",
++   "technique": "EP",
++   "operation": "addProduct",
++   "method": "POST",
++   "path": "/stock/products/{productId}/add",
++   "input": "shopping_location_id",
++   "in": "body",
++   "class": "type-non-numeric-string",
++   "valid": false,
++   "value": "abc",
++   "request": {
++    "path": {
++     "productId": 1
++    },
++    "body": {
++     "amount": 2,
++     "shopping_location_id": "abc"
++    }
++   },
++   "expected_status": 400,
++   "requirements": [
++    "BR-01",
++    "FR-01",
++    "FR-02",
++    "FR-03",
++    "FR-04",
++    "FR-10"
++   ],
++   "seq": 117
++  },
++  {
++   "id": "API-EP-ADD-SLOC-I-BELOW-RANGE",
++   "technique": "EP",
++   "operation": "addProduct",
++   "method": "POST",
++   "path": "/stock/products/{productId}/add",
++   "input": "shopping_location_id",
++   "in": "body",
++   "class": "below-range",
++   "valid": false,
++   "value": -99,
++   "request": {
++    "path": {
++     "productId": 1
++    },
++    "body": {
++     "amount": 2,
++     "shopping_location_id": -99
++    }
++   },
++   "expected_status": 400,
++   "requirements": [
++    "BR-01",
++    "FR-01",
++    "FR-02",
++    "FR-03",
++    "FR-04",
++    "FR-10"
++   ],
++   "seq": 118
++  },
++  {
++   "id": "API-EP-ADD-SLOC-I-NON-EXISTING-STORE",
++   "technique": "EP",
++   "operation": "addProduct",
++   "method": "POST",
++   "path": "/stock/products/{productId}/add",
++   "input": "shopping_location_id",
++   "in": "body",
++   "class": "non-existing-store",
++   "valid": false,
++   "value": 999,
++   "request": {
++    "path": {
++     "productId": 1
++    },
++    "body": {
++     "amount": 2,
++     "shopping_location_id": 999
++    }
++   },
++   "expected_status": 400,
++   "requirements": [
++    "BR-01",
++    "FR-01",
++    "FR-02",
++    "FR-03",
++    "FR-04",
++    "FR-10"
++   ],
++   "seq": 119
++  },
++  {
++   "id": "API-EP-ADD-LABEL-V-NO-LABEL",
++   "technique": "EP",
++   "operation": "addProduct",
++   "method": "POST",
++   "path": "/stock/products/{productId}/add",
++   "input": "stock_label_type",
++   "in": "body",
++   "class": "no-label",
++   "valid": true,
++   "value": 0,
++   "request": {
++    "path": {
++     "productId": 1
++    },
++    "body": {
++     "amount": 2,
++     "stock_label_type": 0
++    }
++   },
++   "expected_status": 200,
++   "requirements": [
++    "BR-01",
++    "FR-01",
++    "FR-02",
++    "FR-03",
++    "FR-04",
++    "FR-10"
++   ],
++   "seq": 120
++  },
++  {
++   "id": "API-EP-ADD-LABEL-V-SINGLE-LABEL",
++   "technique": "EP",
++   "operation": "addProduct",
++   "method": "POST",
++   "path": "/stock/products/{productId}/add",
++   "input": "stock_label_type",
++   "in": "body",
++   "class": "single-label",
++   "valid": true,
++   "value": 1,
++   "request": {
++    "path": {
++     "productId": 1
++    },
++    "body": {
++     "amount": 2,
++     "stock_label_type": 1
++    }
++   },
++   "expected_status": 200,
++   "requirements": [
++    "BR-01",
++    "FR-01",
++    "FR-02",
++    "FR-03",
++    "FR-04",
++    "FR-10"
++   ],
++   "seq": 121
++  },
++  {
++   "id": "API-EP-ADD-LABEL-V-LABEL-PER-UNIT",
++   "technique": "EP",
++   "operation": "addProduct",
++   "method": "POST",
++   "path": "/stock/products/{productId}/add",
++   "input": "stock_label_type",
++   "in": "body",
++   "class": "label-per-unit",
++   "valid": true,
++   "value": 2,
++   "request": {
++    "path": {
++     "productId": 1
++    },
++    "body": {
++     "amount": 2,
++     "stock_label_type": 2
++    }
++   },
++   "expected_status": 200,
++   "requirements": [
++    "BR-01",
++    "FR-01",
++    "FR-02",
++    "FR-03",
++    "FR-04",
++    "FR-10"
++   ],
++   "seq": 122
++  },
++  {
++   "id": "API-EP-ADD-LABEL-I-TYPE-NON-NUMERIC-STRING",
++   "technique": "EP",
++   "operation": "addProduct",
++   "method": "POST",
++   "path": "/stock/products/{productId}/add",
++   "input": "stock_label_type",
++   "in": "body",
++   "class": "type-non-numeric-string",
++   "valid": false,
++   "value": "abc",
++   "request": {
++    "path": {
++     "productId": 1
++    },
++    "body": {
++     "amount": 2,
++     "stock_label_type": "abc"
++    }
++   },
++   "expected_status": 400,
++   "requirements": [
++    "BR-01",
++    "FR-01",
++    "FR-02",
++    "FR-03",
++    "FR-04",
++    "FR-10"
++   ],
++   "seq": 123
++  },
++  {
++   "id": "API-EP-ADD-LABEL-I-BELOW-RANGE",
++   "technique": "EP",
++   "operation": "addProduct",
++   "method": "POST",
++   "path": "/stock/products/{productId}/add",
++   "input": "stock_label_type",
++   "in": "body",
++   "class": "below-range",
++   "valid": false,
++   "value": -100,
++   "request": {
++    "path": {
++     "productId": 1
++    },
++    "body": {
++     "amount": 2,
++     "stock_label_type": -100
++    }
++   },
++   "expected_status": 400,
++   "requirements": [
++    "BR-01",
++    "FR-01",
++    "FR-02",
++    "FR-03",
++    "FR-04",
++    "FR-10"
++   ],
++   "seq": 124
++  },
++  {
++   "id": "API-EP-ADD-LABEL-I-ABOVE-RANGE",
++   "technique": "EP",
++   "operation": "addProduct",
++   "method": "POST",
++   "path": "/stock/products/{productId}/add",
++   "input": "stock_label_type",
++   "in": "body",
++   "class": "above-range",
++   "valid": false,
++   "value": 102,
++   "request": {
++    "path": {
++     "productId": 1
++    },
++    "body": {
++     "amount": 2,
++     "stock_label_type": 102
++    }
++   },
++   "expected_status": 400,
++   "requirements": [
++    "BR-01",
++    "FR-01",
++    "FR-02",
++    "FR-03",
++    "FR-04",
++    "FR-10"
++   ],
++   "seq": 125
++  },
++  {
++   "id": "API-BVA-ADD-LABEL-MIN-BELOW",
++   "technique": "BVA",
++   "operation": "addProduct",
++   "method": "POST",
++   "path": "/stock/products/{productId}/add",
++   "input": "stock_label_type",
++   "in": "body",
++   "class": "min-incl 0: below",
++   "valid": false,
++   "value": -1,
++   "request": {
++    "path": {
++     "productId": 1
++    },
++    "body": {
++     "amount": 2,
++     "stock_label_type": -1
+     }
+    },
+@@ -3540,17 +4303,17 @@
+    "limit_value": 0,
+    "point": "BELOW",
+-   "seq": 102
+-  },
+-  {
+-   "id": "API-BVA-ADD-PRICE-MIN-AT",
++   "seq": 126
++  },
++  {
++   "id": "API-BVA-ADD-LABEL-MIN-AT",
+    "technique": "BVA",
+    "operation": "addProduct",
+    "method": "POST",
+    "path": "/stock/products/{productId}/add",
+-   "input": "price",
++   "input": "stock_label_type",
+    "in": "body",
+    "class": "min-incl 0: at",
+    "valid": true,
+-   "value": 0.0,
++   "value": 0,
+    "request": {
+     "path": {
+@@ -3559,33 +4322,32 @@
+     "body": {
+      "amount": 2,
+-     "price": 0.0
+-    }
+-   },
+-   "expected_status": 200,
+-   "requirements": [
+-    "BR-01",
+-    "FR-01",
+-    "FR-02",
+-    "FR-03",
+-    "FR-04",
+-    "FR-10"
+-   ],
+-   "stored_as": "price",
++     "stock_label_type": 0
++    }
++   },
++   "expected_status": 200,
++   "requirements": [
++    "BR-01",
++    "FR-01",
++    "FR-02",
++    "FR-03",
++    "FR-04",
++    "FR-10"
++   ],
+    "limit": "MIN",
+    "limit_value": 0,
+    "point": "AT",
+-   "seq": 103
+-  },
+-  {
+-   "id": "API-BVA-ADD-PRICE-MIN-ABOVE",
++   "seq": 127
++  },
++  {
++   "id": "API-BVA-ADD-LABEL-MIN-ABOVE",
+    "technique": "BVA",
+    "operation": "addProduct",
+    "method": "POST",
+    "path": "/stock/products/{productId}/add",
+-   "input": "price",
++   "input": "stock_label_type",
+    "in": "body",
+    "class": "min-incl 0: above",
+    "valid": true,
+-   "value": 0.01,
++   "value": 1,
+    "request": {
+     "path": {
+@@ -3594,653 +4356,20 @@
+     "body": {
+      "amount": 2,
+-     "price": 0.01
+-    }
+-   },
+-   "expected_status": 200,
+-   "requirements": [
+-    "BR-01",
+-    "FR-01",
+-    "FR-02",
+-    "FR-03",
+-    "FR-04",
+-    "FR-10"
+-   ],
+-   "stored_as": "price",
++     "stock_label_type": 1
++    }
++   },
++   "expected_status": 200,
++   "requirements": [
++    "BR-01",
++    "FR-01",
++    "FR-02",
++    "FR-03",
++    "FR-04",
++    "FR-10"
++   ],
+    "limit": "MIN",
+    "limit_value": 0,
+    "point": "ABOVE",
+-   "seq": 104
+-  },
+-  {
+-   "id": "API-EP-ADD-PDATE-V-PAST-DATE",
+-   "technique": "EP",
+-   "operation": "addProduct",
+-   "method": "POST",
+-   "path": "/stock/products/{productId}/add",
+-   "input": "purchased_date",
+-   "in": "body",
+-   "class": "past-date",
+-   "valid": true,
+-   "value": "2026-01-15",
+-   "request": {
+-    "path": {
+-     "productId": 1
+-    },
+-    "body": {
+-     "amount": 2,
+-     "purchased_date": "2026-01-15"
+-    }
+-   },
+-   "expected_status": 200,
+-   "requirements": [
+-    "BR-01",
+-    "FR-01",
+-    "FR-02",
+-    "FR-03",
+-    "FR-04",
+-    "FR-10"
+-   ],
+-   "stored_as": "purchased_date",
+-   "seq": 105
+-  },
+-  {
+-   "id": "API-EP-ADD-PDATE-V-NULL",
+-   "technique": "EP",
+-   "operation": "addProduct",
+-   "method": "POST",
+-   "path": "/stock/products/{productId}/add",
+-   "input": "purchased_date",
+-   "in": "body",
+-   "class": "null",
+-   "valid": true,
+-   "value": null,
+-   "request": {
+-    "path": {
+-     "productId": 1
+-    },
+-    "body": {
+-     "amount": 2,
+-     "purchased_date": null
+-    }
+-   },
+-   "expected_status": 200,
+-   "requirements": [
+-    "BR-01",
+-    "FR-01",
+-    "FR-02",
+-    "FR-03",
+-    "FR-04",
+-    "FR-10"
+-   ],
+-   "stored_as": "purchased_date",
+-   "seq": 106
+-  },
+-  {
+-   "id": "API-EP-ADD-PDATE-I-IMPOSSIBLE-DATE-FEB-30",
+-   "technique": "EP",
+-   "operation": "addProduct",
+-   "method": "POST",
+-   "path": "/stock/products/{productId}/add",
+-   "input": "purchased_date",
+-   "in": "body",
+-   "class": "impossible-date-feb-30",
+-   "valid": false,
+-   "value": "2026-02-30",
+-   "request": {
+-    "path": {
+-     "productId": 1
+-    },
+-    "body": {
+-     "amount": 2,
+-     "purchased_date": "2026-02-30"
+-    }
+-   },
+-   "expected_status": 400,
+-   "requirements": [
+-    "BR-01",
+-    "FR-01",
+-    "FR-02",
+-    "FR-03",
+-    "FR-04",
+-    "FR-10"
+-   ],
+-   "seq": 107
+-  },
+-  {
+-   "id": "API-EP-ADD-PDATE-I-INVALID-MONTH-13",
+-   "technique": "EP",
+-   "operation": "addProduct",
+-   "method": "POST",
+-   "path": "/stock/products/{productId}/add",
+-   "input": "purchased_date",
+-   "in": "body",
+-   "class": "invalid-month-13",
+-   "valid": false,
+-   "value": "2026-13-01",
+-   "request": {
+-    "path": {
+-     "productId": 1
+-    },
+-    "body": {
+-     "amount": 2,
+-     "purchased_date": "2026-13-01"
+-    }
+-   },
+-   "expected_status": 400,
+-   "requirements": [
+-    "BR-01",
+-    "FR-01",
+-    "FR-02",
+-    "FR-03",
+-    "FR-04",
+-    "FR-10"
+-   ],
+-   "seq": 108
+-  },
+-  {
+-   "id": "API-EP-ADD-PDATE-I-WRONG-FORMAT-DD-MM-YYYY",
+-   "technique": "EP",
+-   "operation": "addProduct",
+-   "method": "POST",
+-   "path": "/stock/products/{productId}/add",
+-   "input": "purchased_date",
+-   "in": "body",
+-   "class": "wrong-format-dd-mm-yyyy",
+-   "valid": false,
+-   "value": "31/12/2026",
+-   "request": {
+-    "path": {
+-     "productId": 1
+-    },
+-    "body": {
+-     "amount": 2,
+-     "purchased_date": "31/12/2026"
+-    }
+-   },
+-   "expected_status": 400,
+-   "requirements": [
+-    "BR-01",
+-    "FR-01",
+-    "FR-02",
+-    "FR-03",
+-    "FR-04",
+-    "FR-10"
+-   ],
+-   "seq": 109
+-  },
+-  {
+-   "id": "API-EP-ADD-PDATE-I-NOT-A-DATE",
+-   "technique": "EP",
+-   "operation": "addProduct",
+-   "method": "POST",
+-   "path": "/stock/products/{productId}/add",
+-   "input": "purchased_date",
+-   "in": "body",
+-   "class": "not-a-date",
+-   "valid": false,
+-   "value": "not-a-date",
+-   "request": {
+-    "path": {
+-     "productId": 1
+-    },
+-    "body": {
+-     "amount": 2,
+-     "purchased_date": "not-a-date"
+-    }
+-   },
+-   "expected_status": 400,
+-   "requirements": [
+-    "BR-01",
+-    "FR-01",
+-    "FR-02",
+-    "FR-03",
+-    "FR-04",
+-    "FR-10"
+-   ],
+-   "seq": 110
+-  },
+-  {
+-   "id": "API-EP-ADD-PDATE-I-NUMBER-INSTEAD-OF-DATE",
+-   "technique": "EP",
+-   "operation": "addProduct",
+-   "method": "POST",
+-   "path": "/stock/products/{productId}/add",
+-   "input": "purchased_date",
+-   "in": "body",
+-   "class": "number-instead-of-date",
+-   "valid": false,
+-   "value": 20261231,
+-   "request": {
+-    "path": {
+-     "productId": 1
+-    },
+-    "body": {
+-     "amount": 2,
+-     "purchased_date": 20261231
+-    }
+-   },
+-   "expected_status": 400,
+-   "requirements": [
+-    "BR-01",
+-    "FR-01",
+-    "FR-02",
+-    "FR-03",
+-    "FR-04",
+-    "FR-10"
+-   ],
+-   "seq": 111
+-  },
+-  {
+-   "id": "API-EP-ADD-SLOC-V-NULL",
+-   "technique": "EP",
+-   "operation": "addProduct",
+-   "method": "POST",
+-   "path": "/stock/products/{productId}/add",
+-   "input": "shopping_location_id",
+-   "in": "body",
+-   "class": "null",
+-   "valid": true,
+-   "value": null,
+-   "request": {
+-    "path": {
+-     "productId": 1
+-    },
+-    "body": {
+-     "amount": 2,
+-     "shopping_location_id": null
+-    }
+-   },
+-   "expected_status": 200,
+-   "requirements": [
+-    "BR-01",
+-    "FR-01",
+-    "FR-02",
+-    "FR-03",
+-    "FR-04",
+-    "FR-10"
+-   ],
+-   "stored_as": "shopping_location_id",
+-   "seq": 112
+-  },
+-  {
+-   "id": "API-EP-ADD-SLOC-I-TYPE-NON-NUMERIC-STRING",
+-   "technique": "EP",
+-   "operation": "addProduct",
+-   "method": "POST",
+-   "path": "/stock/products/{productId}/add",
+-   "input": "shopping_location_id",
+-   "in": "body",
+-   "class": "type-non-numeric-string",
+-   "valid": false,
+-   "value": "abc",
+-   "request": {
+-    "path": {
+-     "productId": 1
+-    },
+-    "body": {
+-     "amount": 2,
+-     "shopping_location_id": "abc"
+-    }
+-   },
+-   "expected_status": 400,
+-   "requirements": [
+-    "BR-01",
+-    "FR-01",
+-    "FR-02",
+-    "FR-03",
+-    "FR-04",
+-    "FR-10"
+-   ],
+-   "seq": 113
+-  },
+-  {
+-   "id": "API-EP-ADD-SLOC-I-BELOW-RANGE",
+-   "technique": "EP",
+-   "operation": "addProduct",
+-   "method": "POST",
+-   "path": "/stock/products/{productId}/add",
+-   "input": "shopping_location_id",
+-   "in": "body",
+-   "class": "below-range",
+-   "valid": false,
+-   "value": -99,
+-   "request": {
+-    "path": {
+-     "productId": 1
+-    },
+-    "body": {
+-     "amount": 2,
+-     "shopping_location_id": -99
+-    }
+-   },
+-   "expected_status": 400,
+-   "requirements": [
+-    "BR-01",
+-    "FR-01",
+-    "FR-02",
+-    "FR-03",
+-    "FR-04",
+-    "FR-10"
+-   ],
+-   "seq": 114
+-  },
+-  {
+-   "id": "API-EP-ADD-SLOC-I-NON-EXISTING-STORE",
+-   "technique": "EP",
+-   "operation": "addProduct",
+-   "method": "POST",
+-   "path": "/stock/products/{productId}/add",
+-   "input": "shopping_location_id",
+-   "in": "body",
+-   "class": "non-existing-store",
+-   "valid": false,
+-   "value": 999,
+-   "request": {
+-    "path": {
+-     "productId": 1
+-    },
+-    "body": {
+-     "amount": 2,
+-     "shopping_location_id": 999
+-    }
+-   },
+-   "expected_status": 400,
+-   "requirements": [
+-    "BR-01",
+-    "FR-01",
+-    "FR-02",
+-    "FR-03",
+-    "FR-04",
+-    "FR-10"
+-   ],
+-   "seq": 115
+-  },
+-  {
+-   "id": "API-EP-ADD-LABEL-V-NO-LABEL",
+-   "technique": "EP",
+-   "operation": "addProduct",
+-   "method": "POST",
+-   "path": "/stock/products/{productId}/add",
+-   "input": "stock_label_type",
+-   "in": "body",
+-   "class": "no-label",
+-   "valid": true,
+-   "value": 0,
+-   "request": {
+-    "path": {
+-     "productId": 1
+-    },
+-    "body": {
+-     "amount": 2,
+-     "stock_label_type": 0
+-    }
+-   },
+-   "expected_status": 200,
+-   "requirements": [
+-    "BR-01",
+-    "FR-01",
+-    "FR-02",
+-    "FR-03",
+-    "FR-04",
+-    "FR-10"
+-   ],
+-   "seq": 116
+-  },
+-  {
+-   "id": "API-EP-ADD-LABEL-V-SINGLE-LABEL",
+-   "technique": "EP",
+-   "operation": "addProduct",
+-   "method": "POST",
+-   "path": "/stock/products/{productId}/add",
+-   "input": "stock_label_type",
+-   "in": "body",
+-   "class": "single-label",
+-   "valid": true,
+-   "value": 1,
+-   "request": {
+-    "path": {
+-     "productId": 1
+-    },
+-    "body": {
+-     "amount": 2,
+-     "stock_label_type": 1
+-    }
+-   },
+-   "expected_status": 200,
+-   "requirements": [
+-    "BR-01",
+-    "FR-01",
+-    "FR-02",
+-    "FR-03",
+-    "FR-04",
+-    "FR-10"
+-   ],
+-   "seq": 117
+-  },
+-  {
+-   "id": "API-EP-ADD-LABEL-V-LABEL-PER-UNIT",
+-   "technique": "EP",
+-   "operation": "addProduct",
+-   "method": "POST",
+-   "path": "/stock/products/{productId}/add",
+-   "input": "stock_label_type",
+-   "in": "body",
+-   "class": "label-per-unit",
+-   "valid": true,
+-   "value": 2,
+-   "request": {
+-    "path": {
+-     "productId": 1
+-    },
+-    "body": {
+-     "amount": 2,
+-     "stock_label_type": 2
+-    }
+-   },
+-   "expected_status": 200,
+-   "requirements": [
+-    "BR-01",
+-    "FR-01",
+-    "FR-02",
+-    "FR-03",
+-    "FR-04",
+-    "FR-10"
+-   ],
+-   "seq": 118
+-  },
+-  {
+-   "id": "API-EP-ADD-LABEL-I-TYPE-NON-NUMERIC-STRING",
+-   "technique": "EP",
+-   "operation": "addProduct",
+-   "method": "POST",
+-   "path": "/stock/products/{productId}/add",
+-   "input": "stock_label_type",
+-   "in": "body",
+-   "class": "type-non-numeric-string",
+-   "valid": false,
+-   "value": "abc",
+-   "request": {
+-    "path": {
+-     "productId": 1
+-    },
+-    "body": {
+-     "amount": 2,
+-     "stock_label_type": "abc"
+-    }
+-   },
+-   "expected_status": 400,
+-   "requirements": [
+-    "BR-01",
+-    "FR-01",
+-    "FR-02",
+-    "FR-03",
+-    "FR-04",
+-    "FR-10"
+-   ],
+-   "seq": 119
+-  },
+-  {
+-   "id": "API-EP-ADD-LABEL-I-BELOW-RANGE",
+-   "technique": "EP",
+-   "operation": "addProduct",
+-   "method": "POST",
+-   "path": "/stock/products/{productId}/add",
+-   "input": "stock_label_type",
+-   "in": "body",
+-   "class": "below-range",
+-   "valid": false,
+-   "value": -100,
+-   "request": {
+-    "path": {
+-     "productId": 1
+-    },
+-    "body": {
+-     "amount": 2,
+-     "stock_label_type": -100
+-    }
+-   },
+-   "expected_status": 400,
+-   "requirements": [
+-    "BR-01",
+-    "FR-01",
+-    "FR-02",
+-    "FR-03",
+-    "FR-04",
+-    "FR-10"
+-   ],
+-   "seq": 120
+-  },
+-  {
+-   "id": "API-EP-ADD-LABEL-I-ABOVE-RANGE",
+-   "technique": "EP",
+-   "operation": "addProduct",
+-   "method": "POST",
+-   "path": "/stock/products/{productId}/add",
+-   "input": "stock_label_type",
+-   "in": "body",
+-   "class": "above-range",
+-   "valid": false,
+-   "value": 102,
+-   "request": {
+-    "path": {
+-     "productId": 1
+-    },
+-    "body": {
+-     "amount": 2,
+-     "stock_label_type": 102
+-    }
+-   },
+-   "expected_status": 400,
+-   "requirements": [
+-    "BR-01",
+-    "FR-01",
+-    "FR-02",
+-    "FR-03",
+-    "FR-04",
+-    "FR-10"
+-   ],
+-   "seq": 121
+-  },
+-  {
+-   "id": "API-BVA-ADD-LABEL-MIN-BELOW",
+-   "technique": "BVA",
+-   "operation": "addProduct",
+-   "method": "POST",
+-   "path": "/stock/products/{productId}/add",
+-   "input": "stock_label_type",
+-   "in": "body",
+-   "class": "min-incl 0: below",
+-   "valid": false,
+-   "value": -1,
+-   "request": {
+-    "path": {
+-     "productId": 1
+-    },
+-    "body": {
+-     "amount": 2,
+-     "stock_label_type": -1
+-    }
+-   },
+-   "expected_status": 400,
+-   "requirements": [
+-    "BR-01",
+-    "FR-01",
+-    "FR-02",
+-    "FR-03",
+-    "FR-04",
+-    "FR-10"
+-   ],
+-   "limit": "MIN",
+-   "limit_value": 0,
+-   "point": "BELOW",
+-   "seq": 122
+-  },
+-  {
+-   "id": "API-BVA-ADD-LABEL-MIN-AT",
+-   "technique": "BVA",
+-   "operation": "addProduct",
+-   "method": "POST",
+-   "path": "/stock/products/{productId}/add",
+-   "input": "stock_label_type",
+-   "in": "body",
+-   "class": "min-incl 0: at",
+-   "valid": true,
+-   "value": 0,
+-   "request": {
+-    "path": {
+-     "productId": 1
+-    },
+-    "body": {
+-     "amount": 2,
+-     "stock_label_type": 0
+-    }
+-   },
+-   "expected_status": 200,
+-   "requirements": [
+-    "BR-01",
+-    "FR-01",
+-    "FR-02",
+-    "FR-03",
+-    "FR-04",
+-    "FR-10"
+-   ],
+-   "limit": "MIN",
+-   "limit_value": 0,
+-   "point": "AT",
+-   "seq": 123
+-  },
+-  {
+-   "id": "API-BVA-ADD-LABEL-MIN-ABOVE",
+-   "technique": "BVA",
+-   "operation": "addProduct",
+-   "method": "POST",
+-   "path": "/stock/products/{productId}/add",
+-   "input": "stock_label_type",
+-   "in": "body",
+-   "class": "min-incl 0: above",
+-   "valid": true,
+-   "value": 1,
+-   "request": {
+-    "path": {
+-     "productId": 1
+-    },
+-    "body": {
+-     "amount": 2,
+-     "stock_label_type": 1
+-    }
+-   },
+-   "expected_status": 200,
+-   "requirements": [
+-    "BR-01",
+-    "FR-01",
+-    "FR-02",
+-    "FR-03",
+-    "FR-04",
+-    "FR-10"
+-   ],
+-   "limit": "MIN",
+-   "limit_value": 0,
+-   "point": "ABOVE",
+-   "seq": 124
++   "seq": 128
+   },
+   {
+@@ -4276,5 +4405,5 @@
+    "limit_value": 2,
+    "point": "BELOW",
+-   "seq": 125
++   "seq": 129
+   },
+   {
+@@ -4310,5 +4439,5 @@
+    "limit_value": 2,
+    "point": "AT",
+-   "seq": 126
++   "seq": 130
+   },
+   {
+@@ -4344,5 +4473,5 @@
+    "limit_value": 2,
+    "point": "ABOVE",
+-   "seq": 127
++   "seq": 131
+   },
+   {
+@@ -4376,5 +4505,5 @@
+    ],
+    "stored_as": "transaction_type",
+-   "seq": 128
++   "seq": 132
+   },
+   {
+@@ -4408,5 +4537,5 @@
+    ],
+    "stored_as": "transaction_type",
+-   "seq": 129
++   "seq": 133
+   },
+   {
+@@ -4440,5 +4569,5 @@
+    ],
+    "stored_as": "transaction_type",
+-   "seq": 130
++   "seq": 134
+   },
+   {
+@@ -4471,5 +4600,5 @@
+     "FR-10"
+    ],
+-   "seq": 131
++   "seq": 135
+   },
+   {
+@@ -4502,5 +4631,5 @@
+     "FR-10"
+    ],
+-   "seq": 132
++   "seq": 136
+   },
+   {
+@@ -4533,5 +4662,5 @@
+     "FR-10"
+    ],
+-   "seq": 133
++   "seq": 137
+   },
+   {
+@@ -4566,5 +4695,5 @@
+     "content_type": "text/plain"
+    },
+-   "seq": 134
++   "seq": 138
+   },
+   {
+@@ -4599,5 +4728,5 @@
+     "content_type": null
+    },
+-   "seq": 135
++   "seq": 139
+   },
+   {
+@@ -4632,5 +4761,5 @@
+     "content_type": "application/json; charset=utf-8"
+    },
+-   "seq": 136
++   "seq": 140
+   },
+   {
+@@ -4665,5 +4794,5 @@
+     "raw_body": "{\"amount\": 2"
+    },
+-   "seq": 137
++   "seq": 141
+   },
+   {
+@@ -4698,5 +4827,5 @@
+     "raw_body": ""
+    },
+-   "seq": 138
++   "seq": 142
+   },
+   {
+@@ -4729,5 +4858,5 @@
+    ],
+    "auth": "none",
+-   "seq": 139
++   "seq": 143
+   },
+   {
+@@ -4760,5 +4889,5 @@
+    ],
+    "auth": "invalid",
+-   "seq": 140
++   "seq": 144
+   },
+   {
+@@ -4791,5 +4920,5 @@
+    ],
+    "auth": "valid",
+-   "seq": 141
++   "seq": 145
+   },
+   {
+@@ -4822,5 +4951,5 @@
+    ],
+    "role": "clerk",
+-   "seq": 142
++   "seq": 146
+   },
+   {
+@@ -4853,5 +4982,5 @@
+    ],
+    "role": "manager",
+-   "seq": 143
++   "seq": 147
+   },
+   {
+@@ -4884,5 +5013,5 @@
+    ],
+    "send_method": "PUT",
+-   "seq": 144
++   "seq": 148
+   },
+   {
+@@ -4914,5 +5043,5 @@
+     "FR-10"
+    ],
+-   "seq": 145
++   "seq": 149
+   },
+   {
+@@ -4944,5 +5073,5 @@
+     "FR-10"
+    ],
+-   "seq": 146
++   "seq": 150
+   },
+   {
+@@ -4974,5 +5103,5 @@
+     "FR-10"
+    ],
+-   "seq": 147
++   "seq": 151
+   },
+   {
+@@ -5004,5 +5133,5 @@
+     "FR-10"
+    ],
+-   "seq": 148
++   "seq": 152
+   },
+   {
+@@ -5034,5 +5163,5 @@
+     "FR-10"
+    ],
+-   "seq": 149
++   "seq": 153
+   },
+   {
+@@ -5064,5 +5193,5 @@
+     "FR-10"
+    ],
+-   "seq": 150
++   "seq": 154
+   },
+   {
+@@ -5094,5 +5223,5 @@
+     "FR-10"
+    ],
+-   "seq": 151
++   "seq": 155
+   },
+   {
+@@ -5124,5 +5253,5 @@
+     "FR-10"
+    ],
+-   "seq": 152
++   "seq": 156
+   },
+   {
+@@ -5157,5 +5286,5 @@
+    "limit_value": 1,
+    "point": "BELOW",
+-   "seq": 153
++   "seq": 157
+   },
+   {
+@@ -5190,5 +5319,5 @@
+    "limit_value": 1,
+    "point": "AT",
+-   "seq": 154
++   "seq": 158
+   },
+   {
+@@ -5223,5 +5352,5 @@
+    "limit_value": 1,
+    "point": "ABOVE",
+-   "seq": 155
++   "seq": 159
+   },
+   {
+@@ -5254,5 +5383,5 @@
+     "FR-10"
+    ],
+-   "seq": 156
++   "seq": 160
+   },
+   {
+@@ -5285,5 +5414,5 @@
+     "FR-10"
+    ],
+-   "seq": 157
++   "seq": 161
+   },
+   {
+@@ -5320,5 +5449,5 @@
+     "FR-10"
+    ],
+-   "seq": 158
++   "seq": 162
+   },
+   {
+@@ -5350,5 +5479,5 @@
+     "FR-10"
+    ],
+-   "seq": 159
++   "seq": 163
+   },
+   {
+@@ -5380,5 +5509,5 @@
+     "FR-10"
+    ],
+-   "seq": 160
++   "seq": 164
+   },
+   {
+@@ -5410,5 +5539,5 @@
+     "FR-10"
+    ],
+-   "seq": 161
++   "seq": 165
+   },
+   {
+@@ -5444,5 +5573,5 @@
+     "FR-10"
+    ],
+-   "seq": 162
++   "seq": 166
+   },
+   {
+@@ -5478,5 +5607,5 @@
+     "FR-10"
+    ],
+-   "seq": 163
++   "seq": 167
+   },
+   {
+@@ -5508,5 +5637,5 @@
+     "FR-10"
+    ],
+-   "seq": 164
++   "seq": 168
+   },
+   {
+@@ -5538,5 +5667,5 @@
+     "FR-10"
+    ],
+-   "seq": 165
++   "seq": 169
+   },
+   {
+@@ -5574,5 +5703,5 @@
+     "FR-10"
+    ],
+-   "seq": 166
++   "seq": 170
+   },
+   {
+@@ -5607,5 +5736,5 @@
+    "limit_value": 0,
+    "point": "BELOW",
+-   "seq": 167
++   "seq": 171
+   },
+   {
+@@ -5640,5 +5769,5 @@
+    "limit_value": 0,
+    "point": "AT",
+-   "seq": 168
++   "seq": 172
+   },
+   {
+@@ -5673,5 +5802,5 @@
+    "limit_value": 0,
+    "point": "ABOVE",
+-   "seq": 169
++   "seq": 173
+   },
+   {
+@@ -5712,5 +5841,5 @@
+    "limit_value": "$stock_amount",
+    "point": "BELOW",
+-   "seq": 170
++   "seq": 174
+   },
+   {
+@@ -5751,5 +5880,5 @@
+    "limit_value": "$stock_amount",
+    "point": "AT",
+-   "seq": 171
++   "seq": 175
+   },
+   {
+@@ -5790,5 +5919,5 @@
+    "limit_value": "$stock_amount",
+    "point": "ABOVE",
+-   "seq": 172
++   "seq": 176
+   },
+   {
+@@ -5818,5 +5947,5 @@
+     "FR-10"
+    ],
+-   "seq": 173
++   "seq": 177
+   },
+   {
+@@ -5850,5 +5979,5 @@
+     "FR-10"
+    ],
+-   "seq": 174
++   "seq": 178
+   },
+   {
+@@ -5882,5 +6011,5 @@
+     "FR-10"
+    ],
+-   "seq": 175
++   "seq": 179
+   },
+   {
+@@ -5918,5 +6047,5 @@
+     "FR-10"
+    ],
+-   "seq": 176
++   "seq": 180
+   },
+   {
+@@ -5950,5 +6079,5 @@
+    ],
+    "stored_as": "location_id",
+-   "seq": 177
++   "seq": 181
+   },
+   {
+@@ -5982,5 +6111,5 @@
+    ],
+    "stored_as": "location_id",
+-   "seq": 178
++   "seq": 182
+   },
+   {
+@@ -6013,5 +6142,5 @@
+     "FR-10"
+    ],
+-   "seq": 179
++   "seq": 183
+   },
+   {
+@@ -6044,5 +6173,5 @@
+     "FR-10"
+    ],
+-   "seq": 180
++   "seq": 184
+   },
+   {
+@@ -6075,5 +6204,5 @@
+     "FR-10"
+    ],
+-   "seq": 181
++   "seq": 185
+   },
+   {
+@@ -6110,5 +6239,5 @@
+     "FR-10"
+    ],
+-   "seq": 182
++   "seq": 186
+   },
+   {
+@@ -6141,5 +6270,5 @@
+     "FR-10"
+    ],
+-   "seq": 183
++   "seq": 187
+   },
+   {
+@@ -6172,5 +6301,5 @@
+     "FR-10"
+    ],
+-   "seq": 184
++   "seq": 188
+   },
+   {
+@@ -6203,5 +6332,5 @@
+     "FR-10"
+    ],
+-   "seq": 185
++   "seq": 189
+   },
+   {
+@@ -6237,5 +6366,5 @@
+    "limit_value": 1,
+    "point": "BELOW",
+-   "seq": 186
++   "seq": 190
+   },
+   {
+@@ -6272,5 +6401,5 @@
+    "point": "AT",
+    "domain_note": "location id 1 does not exist in the seed data",
+-   "seq": 187
++   "seq": 191
+   },
+   {
+@@ -6307,5 +6436,5 @@
+    "point": "ABOVE",
+    "domain_note": "no stock of the product at location 2 (Fridge)",
+-   "seq": 188
++   "seq": 192
+   },
+   {
+@@ -6339,5 +6468,5 @@
+    ],
+    "stored_as": "spoiled",
+-   "seq": 189
++   "seq": 193
+   },
+   {
+@@ -6371,5 +6500,5 @@
+    ],
+    "stored_as": "spoiled",
+-   "seq": 190
++   "seq": 194
+   },
+   {
+@@ -6402,5 +6531,5 @@
+     "FR-10"
+    ],
+-   "seq": 191
++   "seq": 195
+   },
+   {
+@@ -6437,5 +6566,5 @@
+     "FR-10"
+    ],
+-   "seq": 192
++   "seq": 196
+   },
+   {
+@@ -6473,5 +6602,5 @@
+    ],
+    "stored_as": "stock_id",
+-   "seq": 193
++   "seq": 197
+   },
+   {
+@@ -6504,5 +6633,5 @@
+     "FR-10"
+    ],
+-   "seq": 194
++   "seq": 198
+   },
+   {
+@@ -6536,5 +6665,5 @@
+    ],
+    "stored_as": "transaction_type",
+-   "seq": 195
++   "seq": 199
+   },
+   {
+@@ -6568,5 +6697,5 @@
+    ],
+    "stored_as": "transaction_type",
+-   "seq": 196
++   "seq": 200
+   },
+   {
+@@ -6599,5 +6728,5 @@
+     "FR-10"
+    ],
+-   "seq": 197
++   "seq": 201
+   },
+   {
+@@ -6630,5 +6759,5 @@
+     "FR-10"
+    ],
+-   "seq": 198
++   "seq": 202
+   },
+   {
+@@ -6663,5 +6792,5 @@
+     "content_type": "text/plain"
+    },
+-   "seq": 199
++   "seq": 203
+   },
+   {
+@@ -6696,5 +6825,5 @@
+     "content_type": null
+    },
+-   "seq": 200
++   "seq": 204
+   },
+   {
+@@ -6729,5 +6858,5 @@
+     "content_type": "application/json; charset=utf-8"
+    },
+-   "seq": 201
++   "seq": 205
+   },
+   {
+@@ -6762,5 +6891,5 @@
+     "raw_body": "{\"amount\": 1"
+    },
+-   "seq": 202
++   "seq": 206
+   },
+   {
+@@ -6795,5 +6924,5 @@
+     "raw_body": ""
+    },
+-   "seq": 203
++   "seq": 207
+   },
+   {
+@@ -6826,5 +6955,5 @@
+    ],
+    "auth": "none",
+-   "seq": 204
++   "seq": 208
+   },
+   {
+@@ -6857,5 +6986,5 @@
+    ],
+    "auth": "invalid",
+-   "seq": 205
++   "seq": 209
+   },
+   {
+@@ -6888,5 +7017,5 @@
+    ],
+    "auth": "valid",
+-   "seq": 206
++   "seq": 210
+   },
+   {
+@@ -6919,5 +7048,5 @@
+    ],
+    "role": "clerk",
+-   "seq": 207
++   "seq": 211
+   },
+   {
+@@ -6950,5 +7079,5 @@
+    ],
+    "role": "manager",
+-   "seq": 208
++   "seq": 212
+   },
+   {
+@@ -6981,5 +7110,5 @@
+    ],
+    "send_method": "PUT",
+-   "seq": 209
++   "seq": 213
+   },
+   {
+@@ -7004,5 +7133,5 @@
+     "FR-11"
+    ],
+-   "seq": 210
++   "seq": 214
+   },
+   {
+@@ -7027,5 +7156,5 @@
+     "FR-11"
+    ],
+-   "seq": 211
++   "seq": 215
+   },
+   {
+@@ -7050,5 +7179,5 @@
+     "FR-11"
+    ],
+-   "seq": 212
++   "seq": 216
+   },
+   {
+@@ -7073,5 +7202,5 @@
+     "FR-11"
+    ],
+-   "seq": 213
++   "seq": 217
+   },
+   {
+@@ -7096,5 +7225,5 @@
+     "FR-11"
+    ],
+-   "seq": 214
++   "seq": 218
+   },
+   {
+@@ -7119,5 +7248,5 @@
+     "FR-11"
+    ],
+-   "seq": 215
++   "seq": 219
+   },
+   {
+@@ -7142,5 +7271,5 @@
+     "FR-11"
+    ],
+-   "seq": 216
++   "seq": 220
+   },
+   {
+@@ -7168,5 +7297,5 @@
+    "limit_value": 1,
+    "point": "BELOW",
+-   "seq": 217
++   "seq": 221
+   },
+   {
+@@ -7194,5 +7323,5 @@
+    "limit_value": 1,
+    "point": "AT",
+-   "seq": 218
++   "seq": 222
+   },
+   {
+@@ -7220,5 +7349,5 @@
+    "limit_value": 1,
+    "point": "ABOVE",
+-   "seq": 219
++   "seq": 223
+   },
+   {
+@@ -7244,5 +7373,5 @@
+    ],
+    "auth": "none",
+-   "seq": 220
++   "seq": 224
+   },
+   {
+@@ -7268,5 +7397,5 @@
+    ],
+    "auth": "invalid",
+-   "seq": 221
++   "seq": 225
+   },
+   {
+@@ -7292,5 +7421,5 @@
+    ],
+    "auth": "valid",
+-   "seq": 222
++   "seq": 226
+   },
+   {
+@@ -7316,5 +7445,5 @@
+    ],
+    "role": "clerk",
+-   "seq": 223
++   "seq": 227
+   },
+   {
+@@ -7340,5 +7469,5 @@
+    ],
+    "role": "manager",
+-   "seq": 224
++   "seq": 228
+   },
+   {
+@@ -7364,5 +7493,5 @@
+    ],
+    "send_method": "PUT",
+-   "seq": 225
++   "seq": 229
+   },
+   {
+@@ -7389,5 +7518,5 @@
+     "FR-11"
+    ],
+-   "seq": 226
++   "seq": 230
+   },
+   {
+@@ -7416,5 +7545,5 @@
+     "FR-11"
+    ],
+-   "seq": 227
++   "seq": 231
+   },
+   {
+@@ -7439,5 +7568,5 @@
+     "FR-11"
+    ],
+-   "seq": 228
++   "seq": 232
+   },
+   {
+@@ -7462,5 +7591,5 @@
+     "FR-11"
+    ],
+-   "seq": 229
++   "seq": 233
+   },
+   {
+@@ -7488,5 +7617,5 @@
+    ],
+    "auth": "none",
+-   "seq": 230
++   "seq": 234
+   },
+   {
+@@ -7514,5 +7643,5 @@
+    ],
+    "auth": "invalid",
+-   "seq": 231
++   "seq": 235
+   },
+   {
+@@ -7540,5 +7669,5 @@
+    ],
+    "auth": "valid",
+-   "seq": 232
++   "seq": 236
+   },
+   {
+@@ -7566,5 +7695,5 @@
+    ],
+    "role": "clerk",
+-   "seq": 233
++   "seq": 237
+   },
+   {
+@@ -7592,5 +7721,5 @@
+    ],
+    "role": "manager",
+-   "seq": 234
++   "seq": 238
+   },
+   {
+@@ -7618,5 +7747,5 @@
+    ],
+    "send_method": "PUT",
+-   "seq": 235
++   "seq": 239
+   },
+   {
+@@ -7644,5 +7773,5 @@
+     "FR-10"
+    ],
+-   "seq": 236
++   "seq": 240
+   },
+   {
+@@ -7672,5 +7801,5 @@
+     "FR-10"
+    ],
+-   "seq": 237
++   "seq": 241
+   },
+   {
+@@ -7696,5 +7825,5 @@
+     "FR-10"
+    ],
+-   "seq": 238
++   "seq": 242
+   },
+   {
+@@ -7720,5 +7849,5 @@
+     "FR-10"
+    ],
+-   "seq": 239
++   "seq": 243
+   },
+   {
+@@ -7748,5 +7877,5 @@
+     "FR-10"
+    ],
+-   "seq": 240
++   "seq": 244
+   },
+   {
+@@ -7775,5 +7904,5 @@
+    ],
+    "auth": "none",
+-   "seq": 241
++   "seq": 245
+   },
+   {
+@@ -7802,5 +7931,5 @@
+    ],
+    "auth": "invalid",
+-   "seq": 242
++   "seq": 246
+   },
+   {
+@@ -7829,5 +7958,5 @@
+    ],
+    "auth": "valid",
+-   "seq": 243
++   "seq": 247
+   },
+   {
+@@ -7856,5 +7985,5 @@
+    ],
+    "role": "clerk",
+-   "seq": 244
++   "seq": 248
+   },
+   {
+@@ -7883,5 +8012,5 @@
+    ],
+    "role": "manager",
+-   "seq": 245
++   "seq": 249
+   },
+   {
+@@ -7910,5 +8039,5 @@
+    ],
+    "send_method": "PUT",
+-   "seq": 246
++   "seq": 250
+   }
+  ]

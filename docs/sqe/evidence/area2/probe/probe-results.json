@@ -1,0 +1,4833 @@
+[
+ {
+  "probe": "auth none GET product",
+  "request": {
+   "method": "GET",
+   "template": "/stock/products/{productId}",
+   "path": {
+    "productId": 1
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "none",
+   "role": "manager"
+  },
+  "status": 401,
+  "content_type": "text/html; charset=UTF-8",
+  "body": ""
+ },
+ {
+  "probe": "auth invalid GET product",
+  "request": {
+   "method": "GET",
+   "template": "/stock/products/{productId}",
+   "path": {
+    "productId": 1
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "invalid",
+   "role": "manager"
+  },
+  "status": 401,
+  "content_type": "text/html; charset=UTF-8",
+  "body": ""
+ },
+ {
+  "probe": "auth none POST add",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "none",
+   "role": "manager"
+  },
+  "status": 401,
+  "content_type": "text/html; charset=UTF-8",
+  "body": "",
+  "readback": {
+   "stock_amount": 0.0,
+   "booking_count": 0,
+   "entries": []
+  }
+ },
+ {
+  "probe": "clerk add",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "clerk"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf14b07132\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf14b0712c\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":3,\"row_created_timestamp\":\"2026-11-29 14:32:59\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "clerk consume",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 2
+   },
+   "body": {
+    "amount": 1
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "clerk"
+  },
+  "status": 403,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Permission missing: STOCK_CONSUME\",\"error_details\":{\"stack_trace\":\"#0 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\controllers\\\\Api\\\\StockApiController.php(259): Grocy\\\\Controllers\\\\Users\\\\User::CheckPermission(Object(Slim\\\\Http\\\\ServerRequest), 'STOCK_CONSUME')\\n#1 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\Handlers\\\\Strategies\\\\RequestResponse.php(39): Grocy\\\\Controllers\\\\Api\\\\StockApiController->ConsumeProduct(Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\Http\\\\Response), Array)\\n#2 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\Routing\\\\Route.php(362): Slim\\\\Handlers\\\\Strategies\\\\RequestResponse->__invoke(Array, Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\Http\\\\Response), Array)\\n#3 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\MiddlewareDispatcher.php(73): Slim\\\\Routing\\\\Route->handle(Object(Slim\\\\Http\\\\ServerRequest))\\n#4 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\middleware\\\\CorsMiddleware.php(22): Slim\\\\MiddlewareDispatcher->handle(Object(Slim\\\\Http\\\\ServerRequest))\\n#5 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\MiddlewareDispatcher.php(283): Grocy\\\\Middleware\\\\CorsMiddleware->__invoke(Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\MiddlewareDispatcher))\\n#6 E:\\\\Fast_Univ",
+  "readback": {
+   "stock_amount": 5.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     5,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "clerk undo booking",
+  "request": {
+   "method": "POST",
+   "template": "/stock/bookings/{bookingId}/undo",
+   "path": {
+    "bookingId": 3
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "clerk"
+  },
+  "status": 403,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Permission missing: STOCK_EDIT\",\"error_details\":{\"stack_trace\":\"#0 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\controllers\\\\Api\\\\StockApiController.php(888): Grocy\\\\Controllers\\\\Users\\\\User::CheckPermission(Object(Slim\\\\Http\\\\ServerRequest), 'STOCK_EDIT')\\n#1 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\Handlers\\\\Strategies\\\\RequestResponse.php(39): Grocy\\\\Controllers\\\\Api\\\\StockApiController->UndoBooking(Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\Http\\\\Response), Array)\\n#2 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\Routing\\\\Route.php(362): Slim\\\\Handlers\\\\Strategies\\\\RequestResponse->__invoke(Array, Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\Http\\\\Response), Array)\\n#3 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\MiddlewareDispatcher.php(73): Slim\\\\Routing\\\\Route->handle(Object(Slim\\\\Http\\\\ServerRequest))\\n#4 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\middleware\\\\CorsMiddleware.php(22): Slim\\\\MiddlewareDispatcher->handle(Object(Slim\\\\Http\\\\ServerRequest))\\n#5 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\MiddlewareDispatcher.php(283): Grocy\\\\Middleware\\\\CorsMiddleware->__invoke(Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\MiddlewareDispatcher))\\n#6 E:\\\\Fast_University\\\\S",
+  "readback": {
+   "stock_amount": 10.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     10,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "clerk undo transaction",
+  "request": {
+   "method": "POST",
+   "template": "/stock/transactions/{transactionId}/undo",
+   "path": {
+    "transactionId": "6b0bf14bb9b3b"
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "clerk"
+  },
+  "status": 403,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Permission missing: STOCK_EDIT\",\"error_details\":{\"stack_trace\":\"#0 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\controllers\\\\Api\\\\StockApiController.php(903): Grocy\\\\Controllers\\\\Users\\\\User::CheckPermission(Object(Slim\\\\Http\\\\ServerRequest), 'STOCK_EDIT')\\n#1 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\Handlers\\\\Strategies\\\\RequestResponse.php(39): Grocy\\\\Controllers\\\\Api\\\\StockApiController->UndoTransaction(Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\Http\\\\Response), Array)\\n#2 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\Routing\\\\Route.php(362): Slim\\\\Handlers\\\\Strategies\\\\RequestResponse->__invoke(Array, Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\Http\\\\Response), Array)\\n#3 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\MiddlewareDispatcher.php(73): Slim\\\\Routing\\\\Route->handle(Object(Slim\\\\Http\\\\ServerRequest))\\n#4 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\middleware\\\\CorsMiddleware.php(22): Slim\\\\MiddlewareDispatcher->handle(Object(Slim\\\\Http\\\\ServerRequest))\\n#5 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\MiddlewareDispatcher.php(283): Grocy\\\\Middleware\\\\CorsMiddleware->__invoke(Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\MiddlewareDispatcher))\\n#6 E:\\\\Fast_Universit",
+  "readback": {
+   "stock_amount": 10.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     10,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "clerk GET product",
+  "request": {
+   "method": "GET",
+   "template": "/stock/products/{productId}",
+   "path": {
+    "productId": 2
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "clerk"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"product\":{\"id\":2,\"name\":\"SQE Mouse\",\"description\":null,\"product_group_id\":null,\"active\":1,\"location_id\":3,\"shopping_location_id\":null,\"qu_id_purchase\":2,\"qu_id_stock\":2,\"min_stock_amount\":0,\"default_best_before_days\":-1,\"default_best_before_days_after_open\":0,\"default_best_before_days_after_freezing\":0,\"default_best_before_days_after_thawing\":0,\"picture_file_name\":null,\"enable_tare_weight_handling\":0,\"tare_weight\":0,\"not_check_stock_fulfillment_for_recipes\":0,\"parent_product_id\":null,\"calories\":null,\"cumulate_min_stock_amount_of_sub_products\":0,\"due_type\":1,\"quick_consume_amount\":1,\"hide_on_stock_overview\":0,\"default_stock_label_type\":0,\"should_not_be_frozen\":0,\"treat_opened_as_out_of_stock\":1,\"no_own_stock\":0,\"default_consume_location_id\":null,\"move_on_open\":0,\"row_created_timestamp\":\"2026-11-29 14:27:25\",\"qu_id_consume\":2,\"auto_reprint_stock_label\":0,\"quick_open_amount\":1,\"qu_id_price\":2,\"disable_open\":0,\"default_purchase_price_type\":1},\"product_barcodes\":[],\"last_purchased\":\"2026-11-29\",\"last_used\":null,\"stock_amount\":5,\"stock_value\":62.5,\"stock_amount_opened\":0,\"stock_amount_aggregated\":5,\"stock_amount_opened_aggregated\":0,\"quantity_unit_stock\":{\"id\":2,\"name\":\"Piece\",\"description\":null,\"row_created_timestamp\":\"2026-11-29 14:27:20\",\"name_plural\":\"Pieces\",\"plural_forms\":null,\"active\":1},\"default_quantity_unit_purchase\":{\"id\":2,\"name\":\"Piece\",\"description\":null,\"row_created_timestamp\":\"2026-11-29 14:27:20\",\"name_plural\":\"Pieces\",\"plural_forms\":null,\"active\":1},\"default_qua"
+ },
+ {
+  "probe": "clerk GET booking",
+  "request": {
+   "method": "GET",
+   "template": "/stock/bookings/{bookingId}",
+   "path": {
+    "bookingId": 1
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "clerk"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"id\":1,\"product_id\":2,\"amount\":5,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0beffd63c90\",\"transaction_type\":\"purchase\",\"price\":12.5,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0beffd63c8d\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":1,\"row_created_timestamp\":\"2026-11-29 14:27:25\",\"note\":null}"
+ },
+ {
+  "probe": "add amount=10",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 10
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":10,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf14c12a41\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf14c12a3b\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:00\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 10.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     10,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add amount=0.01",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 0.01
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":0.01,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf14c411d3\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf14c411cf\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:00\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 0.01,
+   "booking_count": 1,
+   "entries": [
+    [
+     0.01,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add amount=0",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 0
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Amount can't be <= 0\"}",
+  "readback": {
+   "stock_amount": 0.0,
+   "booking_count": 0,
+   "entries": []
+  }
+ },
+ {
+  "probe": "add amount=-1",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": -1
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Amount can't be <= 0\"}",
+  "readback": {
+   "stock_amount": 0.0,
+   "booking_count": 0,
+   "entries": []
+  }
+ },
+ {
+  "probe": "add amount='5'",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": "5"
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":5,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf14cc07c8\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf14cc07c3\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:00\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 5.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     5,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add amount='abc'",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": "abc"
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 500,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Grocy\\\\Services\\\\StockService::AddProduct(): Argument #2 ($amount) must be of type float, string given, called in E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\controllers\\\\Api\\\\StockApiController.php on line 151\",\"error_details\":{\"stack_trace\":\"#0 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\controllers\\\\Api\\\\StockApiController.php(151): Grocy\\\\Services\\\\StockService->AddProduct(1, 'abc', NULL, 'purchase', '2026-11-29', NULL, NULL, NULL, NULL, 0, false, NULL)\\n#1 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\Handlers\\\\Strategies\\\\RequestResponse.php(39): Grocy\\\\Controllers\\\\Api\\\\StockApiController->AddProduct(Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\Http\\\\Response), Array)\\n#2 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\Routing\\\\Route.php(362): Slim\\\\Handlers\\\\Strategies\\\\RequestResponse->__invoke(Array, Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\Http\\\\Response), Array)\\n#3 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\MiddlewareDispatcher.php(73): Slim\\\\Routing\\\\Route->handle(Object(Slim\\\\Http\\\\ServerRequest))\\n#4 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\middleware\\\\CorsMiddleware.php(22): Slim\\\\MiddlewareDispatcher->handle(Object(Slim\\\\Http\\\\ServerRequest))\\n#5 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\F",
+  "readback": {
+   "stock_amount": 0.0,
+   "booking_count": 0,
+   "entries": []
+  }
+ },
+ {
+  "probe": "add amount='5abc'",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": "5abc"
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 500,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Grocy\\\\Services\\\\StockService::AddProduct(): Argument #2 ($amount) must be of type float, string given, called in E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\controllers\\\\Api\\\\StockApiController.php on line 151\",\"error_details\":{\"stack_trace\":\"#0 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\controllers\\\\Api\\\\StockApiController.php(151): Grocy\\\\Services\\\\StockService->AddProduct(1, '5abc', NULL, 'purchase', '2026-11-29', NULL, NULL, NULL, NULL, 0, false, NULL)\\n#1 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\Handlers\\\\Strategies\\\\RequestResponse.php(39): Grocy\\\\Controllers\\\\Api\\\\StockApiController->AddProduct(Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\Http\\\\Response), Array)\\n#2 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\Routing\\\\Route.php(362): Slim\\\\Handlers\\\\Strategies\\\\RequestResponse->__invoke(Array, Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\Http\\\\Response), Array)\\n#3 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\MiddlewareDispatcher.php(73): Slim\\\\Routing\\\\Route->handle(Object(Slim\\\\Http\\\\ServerRequest))\\n#4 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\middleware\\\\CorsMiddleware.php(22): Slim\\\\MiddlewareDispatcher->handle(Object(Slim\\\\Http\\\\ServerRequest))\\n#5 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\",
+  "readback": {
+   "stock_amount": 0.0,
+   "booking_count": 0,
+   "entries": []
+  }
+ },
+ {
+  "probe": "add amount=None",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": null
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 500,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Grocy\\\\Services\\\\StockService::AddProduct(): Argument #2 ($amount) must be of type float, string given, called in E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\controllers\\\\Api\\\\StockApiController.php on line 151\",\"error_details\":{\"stack_trace\":\"#0 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\controllers\\\\Api\\\\StockApiController.php(151): Grocy\\\\Services\\\\StockService->AddProduct(1, '', NULL, 'purchase', '2026-11-29', NULL, NULL, NULL, NULL, 0, false, NULL)\\n#1 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\Handlers\\\\Strategies\\\\RequestResponse.php(39): Grocy\\\\Controllers\\\\Api\\\\StockApiController->AddProduct(Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\Http\\\\Response), Array)\\n#2 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\Routing\\\\Route.php(362): Slim\\\\Handlers\\\\Strategies\\\\RequestResponse->__invoke(Array, Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\Http\\\\Response), Array)\\n#3 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\MiddlewareDispatcher.php(73): Slim\\\\Routing\\\\Route->handle(Object(Slim\\\\Http\\\\ServerRequest))\\n#4 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\middleware\\\\CorsMiddleware.php(22): Slim\\\\MiddlewareDispatcher->handle(Object(Slim\\\\Http\\\\ServerRequest))\\n#5 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Fina",
+  "readback": {
+   "stock_amount": 0.0,
+   "booking_count": 0,
+   "entries": []
+  }
+ },
+ {
+  "probe": "add amount=True",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": true
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf14d84a46\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf14d84a42\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:01\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add amount=False",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": false
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Amount can't be <= 0\"}",
+  "readback": {
+   "stock_amount": 0.0,
+   "booking_count": 0,
+   "entries": []
+  }
+ },
+ {
+  "probe": "add amount=[1]",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": [
+     1
+    ]
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 500,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Grocy\\\\Services\\\\StockService::AddProduct(): Argument #2 ($amount) must be of type float, array given, called in E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\controllers\\\\Api\\\\StockApiController.php on line 151\",\"error_details\":{\"stack_trace\":\"#0 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\controllers\\\\Api\\\\StockApiController.php(151): Grocy\\\\Services\\\\StockService->AddProduct(1, Array, NULL, 'purchase', '2026-11-29', NULL, NULL, NULL, NULL, 0, false, NULL)\\n#1 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\Handlers\\\\Strategies\\\\RequestResponse.php(39): Grocy\\\\Controllers\\\\Api\\\\StockApiController->AddProduct(Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\Http\\\\Response), Array)\\n#2 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\Routing\\\\Route.php(362): Slim\\\\Handlers\\\\Strategies\\\\RequestResponse->__invoke(Array, Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\Http\\\\Response), Array)\\n#3 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\MiddlewareDispatcher.php(73): Slim\\\\Routing\\\\Route->handle(Object(Slim\\\\Http\\\\ServerRequest))\\n#4 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\middleware\\\\CorsMiddleware.php(22): Slim\\\\MiddlewareDispatcher->handle(Object(Slim\\\\Http\\\\ServerRequest))\\n#5 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Fi",
+  "readback": {
+   "stock_amount": 0.0,
+   "booking_count": 0,
+   "entries": []
+  }
+ },
+ {
+  "probe": "add amount=1e+300",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1e+300
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1.0e+300,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf14e11e3c\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf14e11e35\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:02\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1e+300,
+   "booking_count": 1,
+   "entries": [
+    [
+     1e+300,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add amount=1e400 (raw)",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": null,
+   "raw": "{\"amount\": 1e400}",
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 500,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Grocy\\\\Services\\\\StockService::AddProduct(): Argument #2 ($amount) must be of type float, string given, called in E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\controllers\\\\Api\\\\StockApiController.php on line 151\",\"error_details\":{\"stack_trace\":\"#0 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\controllers\\\\Api\\\\StockApiController.php(151): Grocy\\\\Services\\\\StockService->AddProduct(1, 'INF', NULL, 'purchase', '2026-11-29', NULL, NULL, NULL, NULL, 0, false, NULL)\\n#1 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\Handlers\\\\Strategies\\\\RequestResponse.php(39): Grocy\\\\Controllers\\\\Api\\\\StockApiController->AddProduct(Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\Http\\\\Response), Array)\\n#2 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\Routing\\\\Route.php(362): Slim\\\\Handlers\\\\Strategies\\\\RequestResponse->__invoke(Array, Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\Http\\\\Response), Array)\\n#3 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\MiddlewareDispatcher.php(73): Slim\\\\Routing\\\\Route->handle(Object(Slim\\\\Http\\\\ServerRequest))\\n#4 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\middleware\\\\CorsMiddleware.php(22): Slim\\\\MiddlewareDispatcher->handle(Object(Slim\\\\Http\\\\ServerRequest))\\n#5 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\F",
+  "readback": {
+   "stock_amount": 0.0,
+   "booking_count": 0,
+   "entries": []
+  }
+ },
+ {
+  "probe": "add amount missing",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "price": 1
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"An amount is required\"}",
+  "readback": {
+   "stock_amount": 0.0,
+   "booking_count": 0,
+   "entries": []
+  }
+ },
+ {
+  "probe": "add empty object",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {},
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"An amount is required\"}",
+  "readback": {
+   "stock_amount": 0.0,
+   "booking_count": 0,
+   "entries": []
+  }
+ },
+ {
+  "probe": "add malformed json",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": null,
+   "raw": "{\"amount\": 1",
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Request body could not be parsed (probably invalid JSON format or missing\\/wrong Content-Type header)\"}",
+  "readback": {
+   "stock_amount": 0.0,
+   "booking_count": 0,
+   "entries": []
+  }
+ },
+ {
+  "probe": "add json array body",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": null,
+   "raw": "[1]",
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"An amount is required\"}",
+  "readback": {
+   "stock_amount": 0.0,
+   "booking_count": 0,
+   "entries": []
+  }
+ },
+ {
+  "probe": "add text/plain",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1
+   },
+   "raw": null,
+   "content_type": "text/plain",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Bad Content-Type\",\"error_details\":{\"stack_trace\":\"#0 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\controllers\\\\Api\\\\StockApiController.php(89): Grocy\\\\Controllers\\\\Api\\\\BaseApiController->GetParsedAndFilteredRequestBody(Object(Slim\\\\Http\\\\ServerRequest))\\n#1 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\Handlers\\\\Strategies\\\\RequestResponse.php(39): Grocy\\\\Controllers\\\\Api\\\\StockApiController->AddProduct(Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\Http\\\\Response), Array)\\n#2 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\Routing\\\\Route.php(362): Slim\\\\Handlers\\\\Strategies\\\\RequestResponse->__invoke(Array, Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\Http\\\\Response), Array)\\n#3 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\MiddlewareDispatcher.php(73): Slim\\\\Routing\\\\Route->handle(Object(Slim\\\\Http\\\\ServerRequest))\\n#4 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\middleware\\\\CorsMiddleware.php(22): Slim\\\\MiddlewareDispatcher->handle(Object(Slim\\\\Http\\\\ServerRequest))\\n#5 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\MiddlewareDispatcher.php(283): Grocy\\\\Middleware\\\\CorsMiddleware->__invoke(Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\MiddlewareDispatcher))\\n#6 E:\\\\Fast_University\\\\Seme",
+  "readback": {
+   "stock_amount": 0.0,
+   "booking_count": 0,
+   "entries": []
+  }
+ },
+ {
+  "probe": "add no content-type",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1
+   },
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Bad Content-Type\",\"error_details\":{\"stack_trace\":\"#0 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\controllers\\\\Api\\\\StockApiController.php(89): Grocy\\\\Controllers\\\\Api\\\\BaseApiController->GetParsedAndFilteredRequestBody(Object(Slim\\\\Http\\\\ServerRequest))\\n#1 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\Handlers\\\\Strategies\\\\RequestResponse.php(39): Grocy\\\\Controllers\\\\Api\\\\StockApiController->AddProduct(Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\Http\\\\Response), Array)\\n#2 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\Routing\\\\Route.php(362): Slim\\\\Handlers\\\\Strategies\\\\RequestResponse->__invoke(Array, Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\Http\\\\Response), Array)\\n#3 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\MiddlewareDispatcher.php(73): Slim\\\\Routing\\\\Route->handle(Object(Slim\\\\Http\\\\ServerRequest))\\n#4 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\middleware\\\\CorsMiddleware.php(22): Slim\\\\MiddlewareDispatcher->handle(Object(Slim\\\\Http\\\\ServerRequest))\\n#5 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\MiddlewareDispatcher.php(283): Grocy\\\\Middleware\\\\CorsMiddleware->__invoke(Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\MiddlewareDispatcher))\\n#6 E:\\\\Fast_University\\\\Seme",
+  "readback": {
+   "stock_amount": 0.0,
+   "booking_count": 0,
+   "entries": []
+  }
+ },
+ {
+  "probe": "add json+charset",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1
+   },
+   "raw": null,
+   "content_type": "application/json; charset=utf-8",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Bad Content-Type\",\"error_details\":{\"stack_trace\":\"#0 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\controllers\\\\Api\\\\StockApiController.php(89): Grocy\\\\Controllers\\\\Api\\\\BaseApiController->GetParsedAndFilteredRequestBody(Object(Slim\\\\Http\\\\ServerRequest))\\n#1 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\Handlers\\\\Strategies\\\\RequestResponse.php(39): Grocy\\\\Controllers\\\\Api\\\\StockApiController->AddProduct(Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\Http\\\\Response), Array)\\n#2 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\Routing\\\\Route.php(362): Slim\\\\Handlers\\\\Strategies\\\\RequestResponse->__invoke(Array, Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\Http\\\\Response), Array)\\n#3 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\MiddlewareDispatcher.php(73): Slim\\\\Routing\\\\Route->handle(Object(Slim\\\\Http\\\\ServerRequest))\\n#4 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\middleware\\\\CorsMiddleware.php(22): Slim\\\\MiddlewareDispatcher->handle(Object(Slim\\\\Http\\\\ServerRequest))\\n#5 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\MiddlewareDispatcher.php(283): Grocy\\\\Middleware\\\\CorsMiddleware->__invoke(Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\MiddlewareDispatcher))\\n#6 E:\\\\Fast_University\\\\Seme",
+  "readback": {
+   "stock_amount": 0.0,
+   "booking_count": 0,
+   "entries": []
+  }
+ },
+ {
+  "probe": "add productId=0",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 0
+   },
+   "body": {
+    "amount": 1
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Product does not exist or is inactive\"}"
+ },
+ {
+  "probe": "add productId=-1",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": -1
+   },
+   "body": {
+    "amount": 1
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Product does not exist or is inactive\"}"
+ },
+ {
+  "probe": "add productId=999999",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 999999
+   },
+   "body": {
+    "amount": 1
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Product does not exist or is inactive\"}"
+ },
+ {
+  "probe": "add productId=6",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 6
+   },
+   "body": {
+    "amount": 1
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Product does not exist or is inactive\"}"
+ },
+ {
+  "probe": "add productId='abc'",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": "abc"
+   },
+   "body": {
+    "amount": 1
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 500,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Grocy\\\\Services\\\\StockService::AddProduct(): Argument #1 ($productId) must be of type int, string given, called in E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\controllers\\\\Api\\\\StockApiController.php on line 151\",\"error_details\":{\"stack_trace\":\"#0 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\controllers\\\\Api\\\\StockApiController.php(151): Grocy\\\\Services\\\\StockService->AddProduct('abc', '1', NULL, 'purchase', '2026-11-29', NULL, NULL, NULL, NULL, 0, false, NULL)\\n#1 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\Handlers\\\\Strategies\\\\RequestResponse.php(39): Grocy\\\\Controllers\\\\Api\\\\StockApiController->AddProduct(Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\Http\\\\Response), Array)\\n#2 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\Routing\\\\Route.php(362): Slim\\\\Handlers\\\\Strategies\\\\RequestResponse->__invoke(Array, Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\Http\\\\Response), Array)\\n#3 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\MiddlewareDispatcher.php(73): Slim\\\\Routing\\\\Route->handle(Object(Slim\\\\Http\\\\ServerRequest))\\n#4 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\middleware\\\\CorsMiddleware.php(22): Slim\\\\MiddlewareDispatcher->handle(Object(Slim\\\\Http\\\\ServerRequest))\\n#5 E:\\\\Fast_University\\\\Semester 6\\\\SQE"
+ },
+ {
+  "probe": "add productId='1.5'",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": "1.5"
+   },
+   "body": {
+    "amount": 1
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf14ff0f61\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf14ff0f5e\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:03\",\"note\":null}]"
+ },
+ {
+  "probe": "add productId='1e1'",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": "1e1"
+   },
+   "body": {
+    "amount": 1
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Product does not exist or is inactive\"}"
+ },
+ {
+  "probe": "add best_before_date='2999-12-31'",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "best_before_date": "2999-12-31"
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf15017144\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf1501713d\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:04\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add best_before_date='3000-01-01'",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "best_before_date": "3000-01-01"
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"3000-01-01\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf15044d05\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf15044d00\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:04\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "3000-01-01",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add best_before_date='2026-02-30'",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "best_before_date": "2026-02-30"
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf15073f99\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf15073f96\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:04\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add best_before_date='2028-02-29'",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "best_before_date": "2028-02-29"
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2028-02-29\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf150a1466\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf150a1462\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:04\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2028-02-29",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add best_before_date='2026-13-01'",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "best_before_date": "2026-13-01"
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf150d3c4c\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf150d3c46\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:04\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add best_before_date='31/12/2026'",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "best_before_date": "31/12/2026"
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf15111fb8\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf15111fb2\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:05\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add best_before_date=''",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "best_before_date": ""
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf1514621a\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf15146214\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:05\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add best_before_date='not-a-date'",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "best_before_date": "not-a-date"
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf151831b9\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf151831b6\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:05\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add best_before_date='1900-01-01'",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "best_before_date": "1900-01-01"
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"1900-01-01\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf151ba48a\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf151ba484\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:05\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "1900-01-01",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add best_before_date=20261231",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "best_before_date": 20261231
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf151e92ce\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf151e92ca\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:05\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add purchased_date='2026-01-01'",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "purchased_date": "2026-01-01"
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-01-01\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf15228b98\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf15228b92\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:06\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add purchased_date='2026-02-30'",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "purchased_date": "2026-02-30"
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf15257ba5\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf15257ba1\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:06\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add purchased_date='2999-12-31'",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "purchased_date": "2999-12-31"
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2999-12-31\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf15288145\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf1528813f\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:06\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add purchased_date='x'",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "purchased_date": "x"
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf152c0100\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf152c00fb\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:06\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add price=0",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "price": 0
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf152f1dac\",\"transaction_type\":\"purchase\",\"price\":0,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf152f1da9\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:06\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add price=1.5",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "price": 1.5
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf1532cd40\",\"transaction_type\":\"purchase\",\"price\":1.5,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf1532cd3b\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:07\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add price=-0.01",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "price": -0.01
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf1535abaa\",\"transaction_type\":\"purchase\",\"price\":-0.01,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf1535aba5\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:07\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add price=-1",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "price": -1
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf153883d9\",\"transaction_type\":\"purchase\",\"price\":-1,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf153883d4\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:07\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add price='abc'",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "price": "abc"
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf153c6db5\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf153c6db0\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:07\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add price=1000000000000.0",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "price": 1000000000000.0
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf15407171\",\"transaction_type\":\"purchase\",\"price\":1000000000000,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf1540716c\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:08\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add price=None",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "price": null
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf15443bd7\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf15443bd2\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:08\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add location_id=3",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "location_id": 3
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf15480190\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf1548018d\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:08\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add location_id=3 + date",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "location_id": 3,
+    "best_before_date": "2030-01-01"
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2030-01-01\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf154ae1f2\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf154ae1eb\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:08\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2030-01-01",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add location_id=5",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "location_id": 5
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2026-11-29\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf154d9ea9\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":5,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf154d9ea6\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:08\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2026-11-29",
+     5
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add location_id=5 + date",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "location_id": 5,
+    "best_before_date": "2030-01-01"
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2030-01-01\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf15516af3\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":5,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf15516aec\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:09\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2030-01-01",
+     5
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add location_id=999",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "location_id": 999
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Location does not exist\"}",
+  "readback": {
+   "stock_amount": 0.0,
+   "booking_count": 0,
+   "entries": []
+  }
+ },
+ {
+  "probe": "add location_id=999 + date",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "location_id": 999,
+    "best_before_date": "2030-01-01"
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2030-01-01\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf15583a0f\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":999,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf15583a09\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:09\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2030-01-01",
+     999
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add location_id=0",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "location_id": 0
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Location does not exist\"}",
+  "readback": {
+   "stock_amount": 0.0,
+   "booking_count": 0,
+   "entries": []
+  }
+ },
+ {
+  "probe": "add location_id=0 + date",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "location_id": 0,
+    "best_before_date": "2030-01-01"
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2030-01-01\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf156026f3\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":0,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf156026ec\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:10\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2030-01-01",
+     0
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add location_id=-1",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "location_id": -1
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Location does not exist\"}",
+  "readback": {
+   "stock_amount": 0.0,
+   "booking_count": 0,
+   "entries": []
+  }
+ },
+ {
+  "probe": "add location_id=-1 + date",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "location_id": -1,
+    "best_before_date": "2030-01-01"
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2030-01-01\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf156852f5\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":-1,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf156852f0\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:10\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2030-01-01",
+     -1
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add location_id='abc'",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "location_id": "abc"
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf156c246a\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf156c2464\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:10\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add location_id='abc' + date",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "location_id": "abc",
+    "best_before_date": "2030-01-01"
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2030-01-01\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf15715ac7\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf15715ac0\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:11\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2030-01-01",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add shopping_location_id=999",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "shopping_location_id": 999
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf15758a33\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf15758a2e\",\"stock_row_id\":null,\"shopping_location_id\":999,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:11\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add transaction_type='purchase'",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "transaction_type": "purchase"
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf1578ee92\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf1578ee8d\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:11\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add transaction_type='inventory-correction'",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "transaction_type": "inventory-correction"
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf157c9ab3\",\"transaction_type\":\"inventory-correction\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf157c9aad\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:11\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add transaction_type='self-production'",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "transaction_type": "self-production"
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf1581593a\",\"transaction_type\":\"self-production\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf15815934\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:12\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add transaction_type='consume'",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "transaction_type": "consume"
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Transaction type consume is not valid (StockService.AddProduct)\"}",
+  "readback": {
+   "stock_amount": 0.0,
+   "booking_count": 0,
+   "entries": []
+  }
+ },
+ {
+  "probe": "add transaction_type='bogus'",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "transaction_type": "bogus"
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Transaction type bogus is not valid (StockService.AddProduct)\"}",
+  "readback": {
+   "stock_amount": 0.0,
+   "booking_count": 0,
+   "entries": []
+  }
+ },
+ {
+  "probe": "add transaction_type=''",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "transaction_type": ""
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf158bee3a\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf158bee33\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:12\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add stock_label_type=0 amount=2.5",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 2.5,
+    "stock_label_type": 0
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":2.5,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf1590bfdc\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf1590bfd7\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:13\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 2.5,
+   "booking_count": 1,
+   "entries": [
+    [
+     2.5,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add stock_label_type=1 amount=2.5",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 2.5,
+    "stock_label_type": 1
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":2.5,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf1594798b\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf15947982\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:13\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 2.5,
+   "booking_count": 1,
+   "entries": [
+    [
+     2.5,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add stock_label_type=2 amount=2.5",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 2.5,
+    "stock_label_type": 2
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"x6b0bf15986eb8\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf15986eb1\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:13\",\"note\":null},{\"id\":4,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"x6b0bf1598ccef\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf15986eb1\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:13\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 2.0,
+   "booking_count": 2,
+   "entries": [
+    [
+     1,
+     "2999-12-31",
+     3
+    ],
+    [
+     1,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add stock_label_type=3 amount=2.5",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 2.5,
+    "stock_label_type": 3
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":2.5,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf159cfe54\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf159cfe4e\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:13\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 2.5,
+   "booking_count": 1,
+   "entries": [
+    [
+     2.5,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add stock_label_type=-1 amount=2.5",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 2.5,
+    "stock_label_type": -1
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":2.5,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf15a1b0e5\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf15a1b0df\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:14\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 2.5,
+   "booking_count": 1,
+   "entries": [
+    [
+     2.5,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "add note html",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "note": "<script>alert(1)</script>ok"
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf15a5612d\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf15a56127\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:14\",\"note\":\"ok\"}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "BR-02 add product 3 location None",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 3
+   },
+   "body": {
+    "amount": 1
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":3,\"amount\":1,\"best_before_date\":\"2026-12-06\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf15a95279\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":2,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf15a95274\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:14\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2026-12-06",
+     2
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "BR-02 add product 3 location 5",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 3
+   },
+   "body": {
+    "amount": 1,
+    "location_id": 5
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":3,\"amount\":1,\"best_before_date\":\"2026-12-29\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf15acb18d\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":5,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf15acb188\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:14\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2026-12-29",
+     5
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "BR-02 add product 4 location None",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 4
+   },
+   "body": {
+    "amount": 1
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":4,\"amount\":1,\"best_before_date\":\"2026-12-04\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf15b0bec5\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":5,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf15b0bebf\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:15\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2026-12-04",
+     5
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "BR-02 add product 4 location 2",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 4
+   },
+   "body": {
+    "amount": 1,
+    "location_id": 2
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":4,\"amount\":1,\"best_before_date\":\"2026-12-04\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf15b49c08\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":2,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf15b49c04\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:15\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2026-12-04",
+     2
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "BR-02 add product 4 location 5",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 4
+   },
+   "body": {
+    "amount": 1,
+    "location_id": 5
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":4,\"amount\":1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf15b89575\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":5,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf15b89570\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:15\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2999-12-31",
+     5
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "BR-02 add product 1 location None",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf15bbde57\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf15bbde54\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:15\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "BR-02 add product 1 location 5",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1,
+    "location_id": 5
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":1,\"best_before_date\":\"2026-11-29\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf15bec433\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":5,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf15bec42e\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:15\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1,
+     "2026-11-29",
+     5
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "BR-03 add flour gross=1199",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 5
+   },
+   "body": {
+    "amount": 1199
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"The amount cannot be lower or equal than the defined tare weight + current stock amount\"}",
+  "readback": {
+   "stock_amount": 1000.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1000,
+     "2999-12-31",
+     4
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "BR-03 add flour gross=1200",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 5
+   },
+   "body": {
+    "amount": 1200
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"The amount cannot be lower or equal than the defined tare weight + current stock amount\"}",
+  "readback": {
+   "stock_amount": 1000.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1000,
+     "2999-12-31",
+     4
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "BR-03 add flour gross=1201",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 5
+   },
+   "body": {
+    "amount": 1201
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":5,\"amount\":1,\"best_before_date\":\"2027-05-28\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf15c88d33\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":4,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf15c88d30\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:16\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1001.0,
+   "booking_count": 2,
+   "entries": [
+    [
+     1,
+     "2027-05-28",
+     4
+    ],
+    [
+     1000,
+     "2999-12-31",
+     4
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "BR-03 add flour gross=1300",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 5
+   },
+   "body": {
+    "amount": 1300
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":5,\"amount\":100,\"best_before_date\":\"2027-05-28\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf15cbc211\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":4,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf15cbc20e\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:16\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 1100.0,
+   "booking_count": 2,
+   "entries": [
+    [
+     100,
+     "2027-05-28",
+     4
+    ],
+    [
+     1000,
+     "2999-12-31",
+     4
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "BR-03 add flour gross=200",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 5
+   },
+   "body": {
+    "amount": 200
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"The amount cannot be lower or equal than the defined tare weight + current stock amount\"}",
+  "readback": {
+   "stock_amount": 1000.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1000,
+     "2999-12-31",
+     4
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "BR-03 add flour gross=100",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 5
+   },
+   "body": {
+    "amount": 100
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"The amount cannot be lower or equal than the defined tare weight + current stock amount\"}",
+  "readback": {
+   "stock_amount": 1000.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1000,
+     "2999-12-31",
+     4
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "consume amount=1",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 2
+   },
+   "body": {
+    "amount": 1
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":2,\"amount\":-1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":\"2026-11-29\",\"spoiled\":0,\"stock_id\":\"6b0beffd63c90\",\"transaction_type\":\"consume\",\"price\":12.5,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf15d6040f\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:17\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 4.0,
+   "booking_count": 2,
+   "entries": [
+    [
+     4,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "consume amount=5",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 2
+   },
+   "body": {
+    "amount": 5
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":2,\"amount\":-5,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":\"2026-11-29\",\"spoiled\":0,\"stock_id\":\"6b0beffd63c90\",\"transaction_type\":\"consume\",\"price\":12.5,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf15d91457\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:17\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 0.0,
+   "booking_count": 2,
+   "entries": []
+  }
+ },
+ {
+  "probe": "consume amount=4.99",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 2
+   },
+   "body": {
+    "amount": 4.99
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":2,\"amount\":-4.99,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":\"2026-11-29\",\"spoiled\":0,\"stock_id\":\"6b0beffd63c90\",\"transaction_type\":\"consume\",\"price\":12.5,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf15e42ebf\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:18\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 0.0099999999999998,
+   "booking_count": 2,
+   "entries": [
+    [
+     0.0099999999999998,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "consume amount=5.01",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 2
+   },
+   "body": {
+    "amount": 5.01
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Amount to be consumed cannot be > current unopened stock amount (if supplied, at the desired location)\"}",
+  "readback": {
+   "stock_amount": 5.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     5,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "consume amount=6",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 2
+   },
+   "body": {
+    "amount": 6
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Amount to be consumed cannot be > current unopened stock amount (if supplied, at the desired location)\"}",
+  "readback": {
+   "stock_amount": 5.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     5,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "consume amount=0",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 2
+   },
+   "body": {
+    "amount": 0
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Amount can't be <= 0\"}",
+  "readback": {
+   "stock_amount": 5.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     5,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "consume amount=-1",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 2
+   },
+   "body": {
+    "amount": -1
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Amount can't be <= 0\"}",
+  "readback": {
+   "stock_amount": 5.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     5,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "consume amount='abc'",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 2
+   },
+   "body": {
+    "amount": "abc"
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 500,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Grocy\\\\Services\\\\StockService::ConsumeProduct(): Argument #2 ($amount) must be of type float, string given, called in E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\controllers\\\\Api\\\\StockApiController.php on line 318\",\"error_details\":{\"stack_trace\":\"#0 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\controllers\\\\Api\\\\StockApiController.php(318): Grocy\\\\Services\\\\StockService->ConsumeProduct(2, 'abc', false, 'consume', 'default', NULL, NULL, NULL, false, false)\\n#1 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\Handlers\\\\Strategies\\\\RequestResponse.php(39): Grocy\\\\Controllers\\\\Api\\\\StockApiController->ConsumeProduct(Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\Http\\\\Response), Array)\\n#2 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\Routing\\\\Route.php(362): Slim\\\\Handlers\\\\Strategies\\\\RequestResponse->__invoke(Array, Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\Http\\\\Response), Array)\\n#3 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\MiddlewareDispatcher.php(73): Slim\\\\Routing\\\\Route->handle(Object(Slim\\\\Http\\\\ServerRequest))\\n#4 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\middleware\\\\CorsMiddleware.php(22): Slim\\\\MiddlewareDispatcher->handle(Object(Slim\\\\Http\\\\ServerRequest))\\n#5 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\",
+  "readback": {
+   "stock_amount": 5.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     5,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "consume amount=None",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 2
+   },
+   "body": {
+    "amount": null
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 500,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Grocy\\\\Services\\\\StockService::ConsumeProduct(): Argument #2 ($amount) must be of type float, string given, called in E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\controllers\\\\Api\\\\StockApiController.php on line 318\",\"error_details\":{\"stack_trace\":\"#0 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\controllers\\\\Api\\\\StockApiController.php(318): Grocy\\\\Services\\\\StockService->ConsumeProduct(2, '', false, 'consume', 'default', NULL, NULL, NULL, false, false)\\n#1 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\Handlers\\\\Strategies\\\\RequestResponse.php(39): Grocy\\\\Controllers\\\\Api\\\\StockApiController->ConsumeProduct(Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\Http\\\\Response), Array)\\n#2 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\Routing\\\\Route.php(362): Slim\\\\Handlers\\\\Strategies\\\\RequestResponse->__invoke(Array, Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\Http\\\\Response), Array)\\n#3 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\MiddlewareDispatcher.php(73): Slim\\\\Routing\\\\Route->handle(Object(Slim\\\\Http\\\\ServerRequest))\\n#4 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\middleware\\\\CorsMiddleware.php(22): Slim\\\\MiddlewareDispatcher->handle(Object(Slim\\\\Http\\\\ServerRequest))\\n#5 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Fin",
+  "readback": {
+   "stock_amount": 5.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     5,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "consume amount=True",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 2
+   },
+   "body": {
+    "amount": true
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":2,\"amount\":-1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":\"2026-11-29\",\"spoiled\":0,\"stock_id\":\"6b0beffd63c90\",\"transaction_type\":\"consume\",\"price\":12.5,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf1620f82d\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:22\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 4.0,
+   "booking_count": 2,
+   "entries": [
+    [
+     4,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "consume missing amount",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 2
+   },
+   "body": {
+    "spoiled": true
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"An amount is required\"}",
+  "readback": {
+   "stock_amount": 5.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     5,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "consume keyboard (stock 0)",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 1
+   },
+   "body": {
+    "amount": 1
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Amount to be consumed cannot be > current unopened stock amount (if supplied, at the desired location)\"}",
+  "readback": {
+   "stock_amount": 0.0,
+   "booking_count": 0,
+   "entries": []
+  }
+ },
+ {
+  "probe": "consume productId=0",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 0
+   },
+   "body": {
+    "amount": 1
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Product does not exist or is inactive\"}"
+ },
+ {
+  "probe": "consume productId=-1",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": -1
+   },
+   "body": {
+    "amount": 1
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Product does not exist or is inactive\"}"
+ },
+ {
+  "probe": "consume productId=999999",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 999999
+   },
+   "body": {
+    "amount": 1
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Product does not exist or is inactive\"}"
+ },
+ {
+  "probe": "consume productId=6",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 6
+   },
+   "body": {
+    "amount": 1
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Product does not exist or is inactive\"}"
+ },
+ {
+  "probe": "consume productId='abc'",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": "abc"
+   },
+   "body": {
+    "amount": 1
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 500,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Grocy\\\\Services\\\\StockService::ConsumeProduct(): Argument #1 ($productId) must be of type int, string given, called in E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\controllers\\\\Api\\\\StockApiController.php on line 318\",\"error_details\":{\"stack_trace\":\"#0 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\controllers\\\\Api\\\\StockApiController.php(318): Grocy\\\\Services\\\\StockService->ConsumeProduct('abc', '1', false, 'consume', 'default', NULL, NULL, NULL, false, false)\\n#1 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\Handlers\\\\Strategies\\\\RequestResponse.php(39): Grocy\\\\Controllers\\\\Api\\\\StockApiController->ConsumeProduct(Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\Http\\\\Response), Array)\\n#2 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\Routing\\\\Route.php(362): Slim\\\\Handlers\\\\Strategies\\\\RequestResponse->__invoke(Array, Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\Http\\\\Response), Array)\\n#3 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\MiddlewareDispatcher.php(73): Slim\\\\Routing\\\\Route->handle(Object(Slim\\\\Http\\\\ServerRequest))\\n#4 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\middleware\\\\CorsMiddleware.php(22): Slim\\\\MiddlewareDispatcher->handle(Object(Slim\\\\Http\\\\ServerRequest))\\n#5 E:\\\\Fast_University\\\\Semester 6\\\\SQ"
+ },
+ {
+  "probe": "consume spoiled=True",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 2
+   },
+   "body": {
+    "amount": 1,
+    "spoiled": true
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":2,\"amount\":-1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":\"2026-11-29\",\"spoiled\":1,\"stock_id\":\"6b0beffd63c90\",\"transaction_type\":\"consume\",\"price\":12.5,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf16327340\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:23\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 4.0,
+   "booking_count": 2,
+   "entries": [
+    [
+     4,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "consume spoiled=False",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 2
+   },
+   "body": {
+    "amount": 1,
+    "spoiled": false
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":2,\"amount\":-1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":\"2026-11-29\",\"spoiled\":0,\"stock_id\":\"6b0beffd63c90\",\"transaction_type\":\"consume\",\"price\":12.5,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf16365c34\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:23\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 4.0,
+   "booking_count": 2,
+   "entries": [
+    [
+     4,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "consume spoiled=1",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 2
+   },
+   "body": {
+    "amount": 1,
+    "spoiled": 1
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":2,\"amount\":-1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":\"2026-11-29\",\"spoiled\":1,\"stock_id\":\"6b0beffd63c90\",\"transaction_type\":\"consume\",\"price\":12.5,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf163b0066\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:23\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 4.0,
+   "booking_count": 2,
+   "entries": [
+    [
+     4,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "consume spoiled=0",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 2
+   },
+   "body": {
+    "amount": 1,
+    "spoiled": 0
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":2,\"amount\":-1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":\"2026-11-29\",\"spoiled\":0,\"stock_id\":\"6b0beffd63c90\",\"transaction_type\":\"consume\",\"price\":12.5,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf16412793\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:24\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 4.0,
+   "booking_count": 2,
+   "entries": [
+    [
+     4,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "consume spoiled='yes'",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 2
+   },
+   "body": {
+    "amount": 1,
+    "spoiled": "yes"
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":2,\"amount\":-1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":\"2026-11-29\",\"spoiled\":1,\"stock_id\":\"6b0beffd63c90\",\"transaction_type\":\"consume\",\"price\":12.5,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf1644f57f\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:24\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 4.0,
+   "booking_count": 2,
+   "entries": [
+    [
+     4,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "consume spoiled=[1]",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 2
+   },
+   "body": {
+    "amount": 1,
+    "spoiled": [
+     1
+    ]
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 500,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Grocy\\\\Services\\\\StockService::ConsumeProduct(): Argument #3 ($spoiled) must be of type bool, array given, called in E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\controllers\\\\Api\\\\StockApiController.php on line 318\",\"error_details\":{\"stack_trace\":\"#0 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\controllers\\\\Api\\\\StockApiController.php(318): Grocy\\\\Services\\\\StockService->ConsumeProduct(2, 1.0, Array, 'consume', 'default', NULL, NULL, NULL, false, false)\\n#1 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\Handlers\\\\Strategies\\\\RequestResponse.php(39): Grocy\\\\Controllers\\\\Api\\\\StockApiController->ConsumeProduct(Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\Http\\\\Response), Array)\\n#2 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\Routing\\\\Route.php(362): Slim\\\\Handlers\\\\Strategies\\\\RequestResponse->__invoke(Array, Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\Http\\\\Response), Array)\\n#3 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\MiddlewareDispatcher.php(73): Slim\\\\Routing\\\\Route->handle(Object(Slim\\\\Http\\\\ServerRequest))\\n#4 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\middleware\\\\CorsMiddleware.php(22): Slim\\\\MiddlewareDispatcher->handle(Object(Slim\\\\Http\\\\ServerRequest))\\n#5 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Fin",
+  "readback": {
+   "stock_amount": 5.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     5,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "consume location_id=3",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 2
+   },
+   "body": {
+    "amount": 1,
+    "location_id": 3
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":2,\"amount\":-1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":\"2026-11-29\",\"spoiled\":0,\"stock_id\":\"6b0beffd63c90\",\"transaction_type\":\"consume\",\"price\":12.5,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf164bce51\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:24\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 4.0,
+   "booking_count": 2,
+   "entries": [
+    [
+     4,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "consume location_id=2",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 2
+   },
+   "body": {
+    "amount": 1,
+    "location_id": 2
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Amount to be consumed cannot be > current unopened stock amount (if supplied, at the desired location)\"}",
+  "readback": {
+   "stock_amount": 5.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     5,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "consume location_id=999",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 2
+   },
+   "body": {
+    "amount": 1,
+    "location_id": 999
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Location does not exist\"}",
+  "readback": {
+   "stock_amount": 5.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     5,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "consume location_id=0",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 2
+   },
+   "body": {
+    "amount": 1,
+    "location_id": 0
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":2,\"amount\":-1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":\"2026-11-29\",\"spoiled\":0,\"stock_id\":\"6b0beffd63c90\",\"transaction_type\":\"consume\",\"price\":12.5,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf16561047\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:25\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 4.0,
+   "booking_count": 2,
+   "entries": [
+    [
+     4,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "consume location_id='abc'",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 2
+   },
+   "body": {
+    "amount": 1,
+    "location_id": "abc"
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":2,\"amount\":-1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":\"2026-11-29\",\"spoiled\":0,\"stock_id\":\"6b0beffd63c90\",\"transaction_type\":\"consume\",\"price\":12.5,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf1659427d\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:25\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 4.0,
+   "booking_count": 2,
+   "entries": [
+    [
+     4,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "consume stock_entry_id=nonexistent",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 2
+   },
+   "body": {
+    "amount": 1,
+    "stock_entry_id": "nope"
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"No transaction was found by the given transaction id\"}",
+  "readback": {
+   "stock_amount": 5.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     5,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "consume transaction_type=inventory-correction",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 2
+   },
+   "body": {
+    "amount": 1,
+    "transaction_type": "inventory-correction"
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":2,\"amount\":-1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":\"2026-11-29\",\"spoiled\":0,\"stock_id\":\"6b0beffd63c90\",\"transaction_type\":\"consume\",\"price\":12.5,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf165ecebf\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:25\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 4.0,
+   "booking_count": 2,
+   "entries": [
+    [
+     4,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "consume transaction_type=bogus",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 2
+   },
+   "body": {
+    "amount": 1,
+    "transaction_type": "bogus"
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":2,\"amount\":-1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":\"2026-11-29\",\"spoiled\":0,\"stock_id\":\"6b0beffd63c90\",\"transaction_type\":\"consume\",\"price\":12.5,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf16624101\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:26\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 4.0,
+   "booking_count": 2,
+   "entries": [
+    [
+     4,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "consume text/plain",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 2
+   },
+   "body": {
+    "amount": 1
+   },
+   "raw": null,
+   "content_type": "text/plain",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Bad Content-Type\",\"error_details\":{\"stack_trace\":\"#0 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\controllers\\\\Api\\\\StockApiController.php(261): Grocy\\\\Controllers\\\\Api\\\\BaseApiController->GetParsedAndFilteredRequestBody(Object(Slim\\\\Http\\\\ServerRequest))\\n#1 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\Handlers\\\\Strategies\\\\RequestResponse.php(39): Grocy\\\\Controllers\\\\Api\\\\StockApiController->ConsumeProduct(Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\Http\\\\Response), Array)\\n#2 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\Routing\\\\Route.php(362): Slim\\\\Handlers\\\\Strategies\\\\RequestResponse->__invoke(Array, Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\Http\\\\Response), Array)\\n#3 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\MiddlewareDispatcher.php(73): Slim\\\\Routing\\\\Route->handle(Object(Slim\\\\Http\\\\ServerRequest))\\n#4 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\middleware\\\\CorsMiddleware.php(22): Slim\\\\MiddlewareDispatcher->handle(Object(Slim\\\\Http\\\\ServerRequest))\\n#5 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\MiddlewareDispatcher.php(283): Grocy\\\\Middleware\\\\CorsMiddleware->__invoke(Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\MiddlewareDispatcher))\\n#6 E:\\\\Fast_University\\",
+  "readback": {
+   "stock_amount": 5.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     5,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "consume malformed json",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 2
+   },
+   "body": null,
+   "raw": "{\"amount\":",
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Request body could not be parsed (probably invalid JSON format or missing\\/wrong Content-Type header)\"}",
+  "readback": {
+   "stock_amount": 5.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     5,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "BR-03 consume flour gross=1300",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 5
+   },
+   "body": {
+    "amount": 1300
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":5,\"amount\":-100,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":\"2026-11-29\",\"spoiled\":0,\"stock_id\":\"6b0beffdda328\",\"transaction_type\":\"consume\",\"price\":0.01,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":4,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf166a603d\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:26\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 900.0,
+   "booking_count": 2,
+   "entries": [
+    [
+     900,
+     "2999-12-31",
+     4
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "BR-03 consume flour gross=1201",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 5
+   },
+   "body": {
+    "amount": 1201
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":5,\"amount\":-1,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":\"2026-11-29\",\"spoiled\":0,\"stock_id\":\"6b0beffdda328\",\"transaction_type\":\"consume\",\"price\":0.01,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":4,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf166cb2cc\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:26\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 999.0,
+   "booking_count": 2,
+   "entries": [
+    [
+     999,
+     "2999-12-31",
+     4
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "BR-03 consume flour gross=1200",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 5
+   },
+   "body": {
+    "amount": 1200
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"No transaction was found by the given transaction id\"}",
+  "readback": {
+   "stock_amount": 1000.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1000,
+     "2999-12-31",
+     4
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "BR-03 consume flour gross=1100",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 5
+   },
+   "body": {
+    "amount": 1100
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":5,\"amount\":-100,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":\"2026-11-29\",\"spoiled\":0,\"stock_id\":\"6b0beffdda328\",\"transaction_type\":\"consume\",\"price\":0.01,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":4,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf1672d493\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:27\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 900.0,
+   "booking_count": 2,
+   "entries": [
+    [
+     900,
+     "2999-12-31",
+     4
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "BR-03 consume flour gross=200",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 5
+   },
+   "body": {
+    "amount": 200
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":5,\"amount\":-1000,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":\"2026-11-29\",\"spoiled\":0,\"stock_id\":\"6b0beffdda328\",\"transaction_type\":\"consume\",\"price\":0.01,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":4,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf167599bb\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:27\",\"note\":null}]",
+  "readback": {
+   "stock_amount": 0.0,
+   "booking_count": 2,
+   "entries": []
+  }
+ },
+ {
+  "probe": "BR-03 consume flour gross=199",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 5
+   },
+   "body": {
+    "amount": 199
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"The amount cannot be lower than the defined tare weight\"}",
+  "readback": {
+   "stock_amount": 1000.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1000,
+     "2999-12-31",
+     4
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "BR-03 consume flour gross=0",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 5
+   },
+   "body": {
+    "amount": 0
+   },
+   "raw": null,
+   "content_type": "application/json",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Amount can't be <= 0\"}",
+  "readback": {
+   "stock_amount": 1000.0,
+   "booking_count": 1,
+   "entries": [
+    [
+     1000,
+     "2999-12-31",
+     4
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "GET product 1",
+  "request": {
+   "method": "GET",
+   "template": "/stock/products/{productId}",
+   "path": {
+    "productId": 1
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"product\":{\"id\":1,\"name\":\"SQE Keyboard\",\"description\":null,\"product_group_id\":null,\"active\":1,\"location_id\":3,\"shopping_location_id\":null,\"qu_id_purchase\":2,\"qu_id_stock\":2,\"min_stock_amount\":2,\"default_best_before_days\":-1,\"default_best_before_days_after_open\":0,\"default_best_before_days_after_freezing\":0,\"default_best_before_days_after_thawing\":0,\"picture_file_name\":null,\"enable_tare_weight_handling\":0,\"tare_weight\":0,\"not_check_stock_fulfillment_for_recipes\":0,\"parent_product_id\":null,\"calories\":null,\"cumulate_min_stock_amount_of_sub_products\":0,\"due_type\":1,\"quick_consume_amount\":1,\"hide_on_stock_overview\":0,\"default_stock_label_type\":0,\"should_not_be_frozen\":0,\"treat_opened_as_out_of_stock\":1,\"no_own_stock\":0,\"default_consume_location_id\":null,\"move_on_open\":0,\"row_created_timestamp\":\"2026-11-29 14:27:25\",\"qu_id_consume\":2,\"auto_reprint_stock_label\":0,\"quick_open_amount\":1,\"qu_id_price\":2,\"disable_open\":0,\"default_purchase_price_type\":1},\"product_barcodes\":[],\"last_purchased\":null,\"last_used\":null,\"stock_amount\":0,\"stock_value\":0,\"stock_amount_opened\":0,\"stock_amount_aggregated\":0,\"stock_amount_opened_aggregated\":0,\"quantity_unit_stock\":{\"id\":2,\"name\":\"Piece\",\"description\":null,\"row_created_timestamp\":\"2026-11-29 14:27:20\",\"name_plural\":\"Pieces\",\"plural_forms\":null,\"active\":1},\"default_quantity_unit_purchase\":{\"id\":2,\"name\":\"Piece\",\"description\":null,\"row_created_timestamp\":\"2026-11-29 14:27:20\",\"name_plural\":\"Pieces\",\"plural_forms\":null,\"active\":1},\"default_quantity_un"
+ },
+ {
+  "probe": "GET entries 1",
+  "request": {
+   "method": "GET",
+   "template": "/stock/products/{productId}/entries",
+   "path": {
+    "productId": 1
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[]"
+ },
+ {
+  "probe": "GET product 2",
+  "request": {
+   "method": "GET",
+   "template": "/stock/products/{productId}",
+   "path": {
+    "productId": 2
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"product\":{\"id\":2,\"name\":\"SQE Mouse\",\"description\":null,\"product_group_id\":null,\"active\":1,\"location_id\":3,\"shopping_location_id\":null,\"qu_id_purchase\":2,\"qu_id_stock\":2,\"min_stock_amount\":0,\"default_best_before_days\":-1,\"default_best_before_days_after_open\":0,\"default_best_before_days_after_freezing\":0,\"default_best_before_days_after_thawing\":0,\"picture_file_name\":null,\"enable_tare_weight_handling\":0,\"tare_weight\":0,\"not_check_stock_fulfillment_for_recipes\":0,\"parent_product_id\":null,\"calories\":null,\"cumulate_min_stock_amount_of_sub_products\":0,\"due_type\":1,\"quick_consume_amount\":1,\"hide_on_stock_overview\":0,\"default_stock_label_type\":0,\"should_not_be_frozen\":0,\"treat_opened_as_out_of_stock\":1,\"no_own_stock\":0,\"default_consume_location_id\":null,\"move_on_open\":0,\"row_created_timestamp\":\"2026-11-29 14:27:25\",\"qu_id_consume\":2,\"auto_reprint_stock_label\":0,\"quick_open_amount\":1,\"qu_id_price\":2,\"disable_open\":0,\"default_purchase_price_type\":1},\"product_barcodes\":[],\"last_purchased\":\"2026-11-29\",\"last_used\":null,\"stock_amount\":5,\"stock_value\":62.5,\"stock_amount_opened\":0,\"stock_amount_aggregated\":5,\"stock_amount_opened_aggregated\":0,\"quantity_unit_stock\":{\"id\":2,\"name\":\"Piece\",\"description\":null,\"row_created_timestamp\":\"2026-11-29 14:27:20\",\"name_plural\":\"Pieces\",\"plural_forms\":null,\"active\":1},\"default_quantity_unit_purchase\":{\"id\":2,\"name\":\"Piece\",\"description\":null,\"row_created_timestamp\":\"2026-11-29 14:27:20\",\"name_plural\":\"Pieces\",\"plural_forms\":null,\"active\":1},\"default_qua"
+ },
+ {
+  "probe": "GET entries 2",
+  "request": {
+   "method": "GET",
+   "template": "/stock/products/{productId}/entries",
+   "path": {
+    "productId": 2
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"priority\":-1,\"id\":1,\"product_id\":2,\"amount\":5,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"stock_id\":\"6b0beffd63c90\",\"price\":12.5,\"open\":0,\"opened_date\":null,\"row_created_timestamp\":\"2026-11-29 14:27:25\",\"location_id\":3,\"shopping_location_id\":null,\"note\":null}]"
+ },
+ {
+  "probe": "GET product 0",
+  "request": {
+   "method": "GET",
+   "template": "/stock/products/{productId}",
+   "path": {
+    "productId": 0
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Product does not exist or is inactive\"}"
+ },
+ {
+  "probe": "GET entries 0",
+  "request": {
+   "method": "GET",
+   "template": "/stock/products/{productId}/entries",
+   "path": {
+    "productId": 0
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[]"
+ },
+ {
+  "probe": "GET product 999999",
+  "request": {
+   "method": "GET",
+   "template": "/stock/products/{productId}",
+   "path": {
+    "productId": 999999
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Product does not exist or is inactive\"}"
+ },
+ {
+  "probe": "GET entries 999999",
+  "request": {
+   "method": "GET",
+   "template": "/stock/products/{productId}/entries",
+   "path": {
+    "productId": 999999
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[]"
+ },
+ {
+  "probe": "GET product 6",
+  "request": {
+   "method": "GET",
+   "template": "/stock/products/{productId}",
+   "path": {
+    "productId": 6
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Product does not exist or is inactive\"}"
+ },
+ {
+  "probe": "GET entries 6",
+  "request": {
+   "method": "GET",
+   "template": "/stock/products/{productId}/entries",
+   "path": {
+    "productId": 6
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[]"
+ },
+ {
+  "probe": "GET product 'abc'",
+  "request": {
+   "method": "GET",
+   "template": "/stock/products/{productId}",
+   "path": {
+    "productId": "abc"
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 500,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Grocy\\\\Services\\\\StockService::GetProductDetails(): Argument #1 ($productId) must be of type int, string given, called in E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\controllers\\\\Api\\\\StockApiController.php on line 616\",\"error_details\":{\"stack_trace\":\"#0 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\controllers\\\\Api\\\\StockApiController.php(616): Grocy\\\\Services\\\\StockService->GetProductDetails('abc')\\n#1 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\Handlers\\\\Strategies\\\\RequestResponse.php(39): Grocy\\\\Controllers\\\\Api\\\\StockApiController->ProductDetails(Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\Http\\\\Response), Array)\\n#2 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\Routing\\\\Route.php(362): Slim\\\\Handlers\\\\Strategies\\\\RequestResponse->__invoke(Array, Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\Http\\\\Response), Array)\\n#3 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\MiddlewareDispatcher.php(73): Slim\\\\Routing\\\\Route->handle(Object(Slim\\\\Http\\\\ServerRequest))\\n#4 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\middleware\\\\CorsMiddleware.php(22): Slim\\\\MiddlewareDispatcher->handle(Object(Slim\\\\Http\\\\ServerRequest))\\n#5 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\S"
+ },
+ {
+  "probe": "GET entries 'abc'",
+  "request": {
+   "method": "GET",
+   "template": "/stock/products/{productId}/entries",
+   "path": {
+    "productId": "abc"
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 500,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Grocy\\\\Services\\\\StockService::GetProductStockEntries(): Argument #1 ($productId) must be of type int, string given, called in E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\controllers\\\\Api\\\\StockApiController.php on line 657\",\"error_details\":{\"stack_trace\":\"#0 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\controllers\\\\Api\\\\StockApiController.php(657): Grocy\\\\Services\\\\StockService->GetProductStockEntries('abc', NULL, false, false)\\n#1 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\Handlers\\\\Strategies\\\\RequestResponse.php(39): Grocy\\\\Controllers\\\\Api\\\\StockApiController->ProductStockEntries(Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\Http\\\\Response), Array)\\n#2 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\Routing\\\\Route.php(362): Slim\\\\Handlers\\\\Strategies\\\\RequestResponse->__invoke(Array, Object(Slim\\\\Http\\\\ServerRequest), Object(Slim\\\\Http\\\\Response), Array)\\n#3 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\packages\\\\slim\\\\slim\\\\Slim\\\\MiddlewareDispatcher.php(73): Slim\\\\Routing\\\\Route->handle(Object(Slim\\\\Http\\\\ServerRequest))\\n#4 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-sqe-project\\\\middleware\\\\CorsMiddleware.php(22): Slim\\\\MiddlewareDispatcher->handle(Object(Slim\\\\Http\\\\ServerRequest))\\n#5 E:\\\\Fast_University\\\\Semester 6\\\\SQE\\\\Final_Project\\\\grocy-s"
+ },
+ {
+  "probe": "GET product -1",
+  "request": {
+   "method": "GET",
+   "template": "/stock/products/{productId}",
+   "path": {
+    "productId": -1
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Product does not exist or is inactive\"}"
+ },
+ {
+  "probe": "GET entries -1",
+  "request": {
+   "method": "GET",
+   "template": "/stock/products/{productId}/entries",
+   "path": {
+    "productId": -1
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[]"
+ },
+ {
+  "probe": "GET booking 1",
+  "request": {
+   "method": "GET",
+   "template": "/stock/bookings/{bookingId}",
+   "path": {
+    "bookingId": 1
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"id\":1,\"product_id\":2,\"amount\":5,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0beffd63c90\",\"transaction_type\":\"purchase\",\"price\":12.5,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0beffd63c8d\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":1,\"row_created_timestamp\":\"2026-11-29 14:27:25\",\"note\":null}"
+ },
+ {
+  "probe": "undo booking 1",
+  "request": {
+   "method": "POST",
+   "template": "/stock/bookings/{bookingId}/undo",
+   "path": {
+    "bookingId": 1
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 204,
+  "content_type": "application/json",
+  "body": ""
+ },
+ {
+  "probe": "GET booking 0",
+  "request": {
+   "method": "GET",
+   "template": "/stock/bookings/{bookingId}",
+   "path": {
+    "bookingId": 0
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Stock booking does not exist\"}"
+ },
+ {
+  "probe": "undo booking 0",
+  "request": {
+   "method": "POST",
+   "template": "/stock/bookings/{bookingId}/undo",
+   "path": {
+    "bookingId": 0
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Booking does not exist or was already undone\"}"
+ },
+ {
+  "probe": "GET booking 999999",
+  "request": {
+   "method": "GET",
+   "template": "/stock/bookings/{bookingId}",
+   "path": {
+    "bookingId": 999999
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Stock booking does not exist\"}"
+ },
+ {
+  "probe": "undo booking 999999",
+  "request": {
+   "method": "POST",
+   "template": "/stock/bookings/{bookingId}/undo",
+   "path": {
+    "bookingId": 999999
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Booking does not exist or was already undone\"}"
+ },
+ {
+  "probe": "GET booking 'abc'",
+  "request": {
+   "method": "GET",
+   "template": "/stock/bookings/{bookingId}",
+   "path": {
+    "bookingId": "abc"
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Stock booking does not exist\"}"
+ },
+ {
+  "probe": "undo booking 'abc'",
+  "request": {
+   "method": "POST",
+   "template": "/stock/bookings/{bookingId}/undo",
+   "path": {
+    "bookingId": "abc"
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Booking does not exist or was already undone\"}"
+ },
+ {
+  "probe": "GET booking -1",
+  "request": {
+   "method": "GET",
+   "template": "/stock/bookings/{bookingId}",
+   "path": {
+    "bookingId": -1
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Stock booking does not exist\"}"
+ },
+ {
+  "probe": "undo booking -1",
+  "request": {
+   "method": "POST",
+   "template": "/stock/bookings/{bookingId}/undo",
+   "path": {
+    "bookingId": -1
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Booking does not exist or was already undone\"}"
+ },
+ {
+  "probe": "GET transaction 'nope'",
+  "request": {
+   "method": "GET",
+   "template": "/stock/transactions/{transactionId}",
+   "path": {
+    "transactionId": "nope"
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"No transaction was found by the given transaction id\"}"
+ },
+ {
+  "probe": "undo transaction 'nope'",
+  "request": {
+   "method": "POST",
+   "template": "/stock/transactions/{transactionId}/undo",
+   "path": {
+    "transactionId": "nope"
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"This transaction was not found or already undone\"}"
+ },
+ {
+  "probe": "GET transaction '0'",
+  "request": {
+   "method": "GET",
+   "template": "/stock/transactions/{transactionId}",
+   "path": {
+    "transactionId": "0"
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"No transaction was found by the given transaction id\"}"
+ },
+ {
+  "probe": "undo transaction '0'",
+  "request": {
+   "method": "POST",
+   "template": "/stock/transactions/{transactionId}/undo",
+   "path": {
+    "transactionId": "0"
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"This transaction was not found or already undone\"}"
+ },
+ {
+  "probe": "GET transaction \"abc'--\"",
+  "request": {
+   "method": "GET",
+   "template": "/stock/transactions/{transactionId}",
+   "path": {
+    "transactionId": "abc'--"
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"No transaction was found by the given transaction id\"}"
+ },
+ {
+  "probe": "undo transaction \"abc'--\"",
+  "request": {
+   "method": "POST",
+   "template": "/stock/transactions/{transactionId}/undo",
+   "path": {
+    "transactionId": "abc'--"
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"This transaction was not found or already undone\"}"
+ },
+ {
+  "probe": "undo purchase booking",
+  "request": {
+   "method": "POST",
+   "template": "/stock/bookings/{bookingId}/undo",
+   "path": {
+    "bookingId": 3
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 204,
+  "content_type": "application/json",
+  "body": "",
+  "readback": {
+   "stock_amount": 0.0,
+   "booking_count": 1,
+   "entries": []
+  }
+ },
+ {
+  "probe": "undo purchase booking twice",
+  "request": {
+   "method": "POST",
+   "template": "/stock/bookings/{bookingId}/undo",
+   "path": {
+    "bookingId": 3
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 400,
+  "content_type": "application/json",
+  "body": "{\"error_message\":\"Booking does not exist or was already undone\"}",
+  "readback": {
+   "stock_amount": 0.0,
+   "booking_count": 1,
+   "entries": []
+  }
+ },
+ {
+  "probe": "GET undone booking",
+  "request": {
+   "method": "GET",
+   "template": "/stock/bookings/{bookingId}",
+   "path": {
+    "bookingId": 3
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"id\":3,\"product_id\":1,\"amount\":10,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf16b9cb5c\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":1,\"undone_timestamp\":\"2026-11-29 09:33:31\",\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf16b9cb55\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:31\",\"note\":null}"
+ },
+ {
+  "probe": "undo purchase after partial consume (A-02)",
+  "request": {
+   "method": "POST",
+   "template": "/stock/bookings/{bookingId}/undo",
+   "path": {
+    "bookingId": 3
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 204,
+  "content_type": "application/json",
+  "body": "",
+  "readback": {
+   "stock_amount": 0.0,
+   "booking_count": 2,
+   "entries": []
+  }
+ },
+ {
+  "probe": "undo consume booking",
+  "request": {
+   "method": "POST",
+   "template": "/stock/bookings/{bookingId}/undo",
+   "path": {
+    "bookingId": 4
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 204,
+  "content_type": "application/json",
+  "body": "",
+  "readback": {
+   "stock_amount": 10.0,
+   "booking_count": 2,
+   "entries": [
+    [
+     4,
+     "2999-12-31",
+     3
+    ],
+    [
+     6,
+     "2999-12-31",
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "probe": "undo purchase transaction",
+  "request": {
+   "method": "POST",
+   "template": "/stock/transactions/{transactionId}/undo",
+   "path": {
+    "transactionId": "6b0bf16cc825f"
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 204,
+  "content_type": "application/json",
+  "body": "",
+  "readback": {
+   "stock_amount": 0.0,
+   "booking_count": 1,
+   "entries": []
+  }
+ },
+ {
+  "probe": "GET transaction",
+  "request": {
+   "method": "GET",
+   "template": "/stock/transactions/{transactionId}",
+   "path": {
+    "transactionId": "6b0bf16d113cf"
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":3,\"product_id\":1,\"amount\":10,\"best_before_date\":\"2999-12-31\",\"purchased_date\":\"2026-11-29\",\"used_date\":null,\"spoiled\":0,\"stock_id\":\"6b0bf16d113d3\",\"transaction_type\":\"purchase\",\"price\":null,\"undone\":0,\"undone_timestamp\":null,\"opened_date\":null,\"location_id\":3,\"recipe_id\":null,\"correlation_id\":null,\"transaction_id\":\"6b0bf16d113cf\",\"stock_row_id\":null,\"shopping_location_id\":null,\"user_id\":2,\"row_created_timestamp\":\"2026-11-29 14:33:33\",\"note\":null}]"
+ },
+ {
+  "probe": "undo with body text/plain",
+  "request": {
+   "method": "POST",
+   "template": "/stock/bookings/{bookingId}/undo",
+   "path": {
+    "bookingId": 3
+   },
+   "body": {
+    "x": 1
+   },
+   "raw": null,
+   "content_type": "text/plain",
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 204,
+  "content_type": "application/json",
+  "body": "",
+  "readback": {
+   "stock_amount": 0.0,
+   "booking_count": 1,
+   "entries": []
+  }
+ },
+ {
+  "probe": "GET /stock/products/{productId}/add",
+  "request": {
+   "method": "GET",
+   "template": "/stock/products/{productId}/add",
+   "path": {
+    "productId": 1,
+    "bookingId": 1,
+    "transactionId": "x"
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "body": ""
+ },
+ {
+  "probe": "PUT /stock/products/{productId}/consume",
+  "request": {
+   "method": "PUT",
+   "template": "/stock/products/{productId}/consume",
+   "path": {
+    "productId": 1,
+    "bookingId": 1,
+    "transactionId": "x"
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "body": ""
+ },
+ {
+  "probe": "DELETE /stock/products/{productId}",
+  "request": {
+   "method": "DELETE",
+   "template": "/stock/products/{productId}",
+   "path": {
+    "productId": 1,
+    "bookingId": 1,
+    "transactionId": "x"
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "body": ""
+ },
+ {
+  "probe": "POST /stock/products/{productId}/entries",
+  "request": {
+   "method": "POST",
+   "template": "/stock/products/{productId}/entries",
+   "path": {
+    "productId": 1,
+    "bookingId": 1,
+    "transactionId": "x"
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "body": ""
+ },
+ {
+  "probe": "DELETE /stock/bookings/{bookingId}",
+  "request": {
+   "method": "DELETE",
+   "template": "/stock/bookings/{bookingId}",
+   "path": {
+    "productId": 1,
+    "bookingId": 1,
+    "transactionId": "x"
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "body": ""
+ },
+ {
+  "probe": "GET /stock/bookings/{bookingId}/undo",
+  "request": {
+   "method": "GET",
+   "template": "/stock/bookings/{bookingId}/undo",
+   "path": {
+    "productId": 1,
+    "bookingId": 1,
+    "transactionId": "x"
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "body": ""
+ },
+ {
+  "probe": "PUT /stock/transactions/{transactionId}",
+  "request": {
+   "method": "PUT",
+   "template": "/stock/transactions/{transactionId}",
+   "path": {
+    "productId": 1,
+    "bookingId": 1,
+    "transactionId": "x"
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "body": ""
+ },
+ {
+  "probe": "GET /stock/transactions/{transactionId}/undo",
+  "request": {
+   "method": "GET",
+   "template": "/stock/transactions/{transactionId}/undo",
+   "path": {
+    "productId": 1,
+    "bookingId": 1,
+    "transactionId": "x"
+   },
+   "body": null,
+   "raw": null,
+   "content_type": null,
+   "auth": "valid",
+   "role": "manager"
+  },
+  "status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "body": ""
+ },
+ {
+  "probe": "duplicate purchase twice",
+  "status": [
+   200,
+   200
+  ],
+  "readback": {
+   "stock_amount": 20.0,
+   "booking_count": 2,
+   "entries": 1
+  }
+ }
+]
