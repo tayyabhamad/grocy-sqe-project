@@ -284,4 +284,18 @@ final class UndoStateTest extends StockTestCase
 
 		$this->assertRejectedWithoutChange($p, self::HAS_DEPENDENTS, fn () => $this->stock()->UndoTransaction($tid));
 	}
+
+	#[Test]
+	#[TestDox('UT-BR04-25 (DEF fix, D-A1-01, A-02): undo of a purchase whose stock entry was partly consumed is rejected (ACTIVE with dependent consume --undo--> rejected)')]
+	public function undoPurchaseAfterPartialConsumeIsRejected(): void
+	{
+		$p = $this->fx->product();
+		$this->purchase($p, 10);
+		$purchase = $this->lastBookingId($p);
+		$this->consume($p, 4); // consume booking on the same stock_id, correlation_id = NULL
+
+		$this->assertRejectedWithoutChange($p, self::HAS_DEPENDENTS, fn () => $this->stock()->UndoBooking($purchase));
+		$this->assertSame($this->journalBalance($p), $this->stockAmount($p), 'stock and journal must agree');
+		$this->assertEquals(0, $this->fx->scalar('SELECT undone FROM stock_log WHERE id = ?', [$purchase]), 'purchase must stay active');
+	}
 }
