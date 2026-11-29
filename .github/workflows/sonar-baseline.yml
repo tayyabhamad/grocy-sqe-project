@@ -38,12 +38,14 @@ jobs:
           docker run --rm --network host --user "$(id -u):$(id -g)" \
             -e SONAR_HOST_URL=http://localhost:9000 -e SONAR_TOKEN -e SONAR_USER_HOME="$GITHUB_WORKSPACE/.sonar" \
             -v "$GITHUB_WORKSPACE:$GITHUB_WORKSPACE" -w "$GITHUB_WORKSPACE" sonarsource/sonar-scanner-cli \
+            -Dsonar.projectBaseDir="$GITHUB_WORKSPACE" -Dsonar.working.directory="$GITHUB_WORKSPACE/.scannerwork" \
             -Dsonar.qualitygate.wait=true -Dsonar.qualitygate.timeout=900
       - name: Function complexity side analysis (StockService.php)
         run: |
           docker run --rm --network host --user "$(id -u):$(id -g)" \
             -e SONAR_HOST_URL=http://localhost:9000 -e SONAR_TOKEN -e SONAR_USER_HOME="$GITHUB_WORKSPACE/.sonar" \
             -v "$GITHUB_WORKSPACE:$GITHUB_WORKSPACE" -w "$GITHUB_WORKSPACE" sonarsource/sonar-scanner-cli \
+            -Dsonar.projectBaseDir="$GITHUB_WORKSPACE" -Dsonar.working.directory="$GITHUB_WORKSPACE/.scannerwork" \
             -Dsonar.projectKey=grocy-sqe-complexity -Dsonar.sources=services/StockService.php -Dsonar.tests=tests/team/ci \
             -Dsonar.qualitygate.wait=true -Dsonar.qualitygate.timeout=900 -Dsonar.coverage.exclusions=**/*
       - name: Export metrics
